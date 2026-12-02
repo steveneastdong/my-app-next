@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { alertModal } from "@/features/shell/modal";
 import { fileUrl } from "@/lib/h5/files";
 import { useGameContext } from "./context";
@@ -9,32 +8,17 @@ import { useGameEntry } from "./use-game-entry";
 import { CATEGORY_ORDER, type GameCategory, type GameCategoryData, type GameSupplier } from "./types";
 import styles from "./sections.module.scss";
 
-/** 厂商入口图：图片加载完成前显示骨架闪烁（对应 h5 ProgressiveImage + Skeleton） */
+/**
+ * 厂商入口图：图片加载完成前显示骨架闪烁（对应 h5 ProgressiveImage + Skeleton）。
+ * 纯 CSS 实现：骨架在底层，图片盖在上面，图片加载完自然盖住骨架。
+ * 不依赖 JS 判断加载状态，服务端返回的 HTML 里就是完整图片，脚本加载前也能显示。
+ */
 function SupplierTile({ item, onClick }: { item: GameSupplier; onClick: () => void }) {
-  const src = fileUrl(item.icon);
-  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
-  const loaded = loadedSrc === src;
   const maintenance = item.status === 0;
 
   return (
-    <div
-      className={`${styles.item} ${maintenance ? styles.maintenance : ""} ${loaded ? "" : styles.skeleton}`}
-      style={loaded ? { backgroundImage: `url(${src})` } : undefined}
-      onClick={maintenance ? undefined : onClick}
-    >
-      {/* 隐藏的 img 用于探测图片加载完成 */}
-      {!loaded && (
-        <img
-          className={styles.probe}
-          src={src}
-          alt=""
-          // 预渲染的 img 可能在水合前就加载完，onLoad 不会再触发，挂载时补查一次
-          ref={(el) => {
-            if (el?.complete && el.naturalWidth) setLoadedSrc(src);
-          }}
-          onLoad={() => setLoadedSrc(src)}
-        />
-      )}
+    <div className={`${styles.item} ${maintenance ? styles.maintenance : ""}`} onClick={maintenance ? undefined : onClick}>
+      <img className={styles.cover} src={fileUrl(item.icon)} alt="" />
       {maintenance && <div className={styles.btnMaintenance} />}
     </div>
   );
