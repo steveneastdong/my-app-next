@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { GameProvider } from "@/features/games/context";
 import { GameList } from "@/features/games/game-list";
 import { getLobbyData, getSupplierGames } from "@/features/games/server";
+import { FullPageLoading } from "@/features/shell/loading";
 import type { GameCategory } from "@/features/games/types";
 import { ListQueryProvider } from "@/features/games/use-game-query";
 import styles from "@/features/games/games-view.module.scss";
@@ -22,21 +24,37 @@ export async function generateStaticParams() {
   return params.length ? params : [{ category: "1", gameType: "1", platform: "PG" }];
 }
 
+type Params = PageProps<"/games/list/[category]/[gameType]/[platform]">["params"];
+
 /**
- * 厂商游戏列表。浏览器地址是 h5 的 /games?category=1&supplier=1/PG，由 next.config.ts 改写到这里，
- * 菜单、第一页游戏、今日热门都在服务端取数，整页服务端渲染。
+ * 厂商游戏列表。浏览器地址是 h5 的 /games?category=1&supplier=1/PG，由 next.config.ts 改写到这里。
+ *
+ * 与地址无关的部分（游戏菜单、页面容器）放在 Suspense 外，属于所有厂商共用的页面外壳，站内跳转时立即显示；
+ * 读取路由参数和取列表数据放在 Suspense 里。构建时预渲染的厂商页面会直接带上完整列表，
+ * 站内跳转则先显示加载动画，再流式填入列表。
  */
 export default async function GameListPage({ params }: PageProps<"/games/list/[category]/[gameType]/[platform]">) {
-  const { category, gameType, platform } = await params;
-  const [lobby, data] = await Promise.all([getLobbyData(), getSupplierGames(gameType, platform)]);
+  const lobby = await getLobbyData();
 
   return (
     <GameProvider initialGames={lobby.games}>
-      <ListQueryProvider category={category as GameCategory} supplier={`${gameType}/${platform}`}>
-        <div className={styles.gamesPage}>
-          <GameList initial={data.first} initialHot={data.hot} />
-        </div>
-      </ListQueryProvider>
+      <div className={styles.gamesPage}>
+        <Suspense fallback={<FullPageLoading />}>
+          <SupplierGameList params={params} />
+        </Suspense>
+      </div>
     </GameProvider>
+  );
+}
+
+/** 读取路由参数，取第一页游戏和今日热门（均有缓存）后渲染列表 */
+async function SupplierGameList({ params }: { params: Params }) {
+  const { category, gameType, platform } = await params;
+  const data = await getSupplierGames(gameType, platform);
+
+  return (
+    <ListQueryProvider category={category as GameCategory} supplier={`${gameType}/${platform}`}>
+      <GameList initial={data.first} initialHot={data.hot} />
+    </ListQueryProvider>
   );
 }
