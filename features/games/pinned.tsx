@@ -8,21 +8,27 @@ import { useGameEntry } from "./use-game-entry";
 import { useGameQuery } from "./use-game-query";
 import styles from "./pinned.module.scss";
 
-/** 列表页顶部的“今日热门”前两名，对应 h5 pages/game/List/components/Pinned */
-export function Pinned() {
+/**
+ * 列表页顶部的“今日热门”前两名，对应 h5 pages/game/List/components/Pinned。
+ * initialList 来自服务端；为 null（服务端取数失败）时在浏览器里再请求。
+ */
+export function Pinned({ initialList }: { initialList: GameItem[] | null }) {
   const { currentSupplier } = useGameQuery();
   const { doGameEntry } = useGameEntry();
   const gameType = currentSupplier?.gameType;
-  const [hot, setHot] = useState<{ gameType: string; list: GameItem[] } | null>(null);
+  const [hot, setHot] = useState<{ gameType: string; list: GameItem[] } | null>(() =>
+    initialList && gameType !== undefined ? { gameType, list: initialList } : null,
+  );
+  const hasHot = hot?.gameType === gameType;
 
   useEffect(() => {
-    if (gameType === undefined) return;
+    if (gameType === undefined || hasHot) return;
     const controller = new AbortController();
     getHotGames(gameType, controller.signal)
       .then((res) => setHot({ gameType, list: res.data ?? [] }))
       .catch(() => {});
     return () => controller.abort();
-  }, [gameType]);
+  }, [gameType, hasHot]);
 
   const list = hot && hot.gameType === gameType ? hot.list : [];
 

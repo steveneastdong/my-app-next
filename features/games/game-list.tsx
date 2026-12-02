@@ -8,24 +8,38 @@ import { ListHeader } from "./list-header";
 import { Pinned } from "./pinned";
 import type { GameItem } from "./types";
 import { useGameEntry } from "./use-game-entry";
-import { useGameQuery } from "./use-game-query";
+import { useGameQuery, useListKeywords } from "./use-game-query";
 import styles from "./game-list.module.scss";
 
 const PAGE_SIZE = 16;
 
 type ListState = { key: string; list: GameItem[]; page: number; noMore: boolean; loading: boolean };
 
-/** 某厂商的游戏列表：搜索 + 滚动加载，对应 h5 pages/game/List */
-export function GameList() {
+const emptyState = (key: string): ListState => ({ key, list: [], page: 0, noMore: false, loading: false });
+
+/**
+ * 某厂商的游戏列表：搜索 + 滚动加载，对应 h5 pages/game/List。
+ * initial 是服务端取好的第一页（无搜索词），首屏直接渲染；搜索和后续分页在浏览器里请求。
+ */
+export function GameList({
+  initial,
+  initialHot,
+}: {
+  initial: { list: GameItem[]; noMore: boolean } | null;
+  initialHot: GameItem[] | null;
+}) {
   const { category, supplier, currentSupplier } = useGameQuery();
+  const { keywords, setKeywords } = useListKeywords();
   const { doGameEntry } = useGameEntry();
-  const [keywords, setKeywords] = useState("");
   const sentinel = useRef<HTMLDivElement>(null);
 
-  // 条件变化（切换厂商或搜索）时重新从第一页加载
-  const queryKey = `${category}|${supplier}|${keywords.trim()}`;
-  const [state, setState] = useState<ListState>({ key: queryKey, list: [], page: 0, noMore: false, loading: false });
-  const current = state.key === queryKey ? state : { key: queryKey, list: [], page: 0, noMore: false, loading: false };
+  // 条件变化（搜索）时重新从第一页加载；服务端数据对应“无搜索词”的第一页
+  const baseKey = `${category}|${supplier}|`;
+  const queryKey = `${baseKey}${keywords.trim()}`;
+  const [state, setState] = useState<ListState>(() =>
+    initial ? { key: baseKey, list: initial.list, page: 1, noMore: initial.noMore, loading: false } : emptyState(baseKey),
+  );
+  const current = state.key === queryKey ? state : emptyState(queryKey);
   const controller = useRef<AbortController | null>(null);
 
   const loadPage = useCallback(
@@ -58,11 +72,13 @@ export function GameList() {
     [category, supplier, keywords, queryKey],
   );
 
-  // 第一页（加载中无需标记：page 为 0 时不会触发加载下一页）
+  // 当前条件还没有数据（搜索词变化，或服务端取数失败）时加载第一页
+  const needFirstPage = current.page === 0;
   useEffect(() => {
+    if (!needFirstPage) return;
     loadPage(1);
     return () => controller.current?.abort();
-  }, [loadPage]);
+  }, [needFirstPage, loadPage]);
 
   // 滚到底部时加载下一页
   useEffect(() => {
@@ -85,7 +101,7 @@ export function GameList() {
   return (
     <div className={styles.wrapper}>
       <ListHeader keywords={keywords} onKeywordsChange={setKeywords} />
-      <Pinned />
+      <Pinned initialList={initialHot} />
       <div className={styles.list}>
         {current.list.map((el) => (
           <div key={el.gameCode} className={styles.item} onClick={() => handleClick(el)}>

@@ -23,10 +23,25 @@ const nextConfig: NextConfig = {
   },
   // 与 h5 的线上部署一致：浏览器始终请求同源的 /member、/file，由服务端转发到后端
   async rewrites() {
-    return [
-      ...(member ? [{ source: "/member/:path*", destination: `${member}/member/:path*` }] : []),
-      ...(files ? [{ source: "/file/:path*", destination: `${files}/:path*` }] : []),
-    ];
+    return {
+      // 游戏列表沿用 h5 的地址 /games?category=1&supplier=1/PG，
+      // 在服务端改写到 /games/list/1/1/PG，这样列表页能按参数整页服务端渲染（大厅 /games 仍是静态页）
+      beforeFiles: [
+        {
+          source: "/games",
+          has: [
+            { type: "query", key: "category", value: "(?<category>[^/]+)" },
+            { type: "query", key: "supplier", value: "(?<gameType>[^/]+)/(?<platform>[^/]+)" },
+          ],
+          destination: "/games/list/:category/:gameType/:platform",
+        },
+      ],
+      afterFiles: [
+        ...(member ? [{ source: "/member/:path*", destination: `${member}/member/:path*` }] : []),
+        ...(files ? [{ source: "/file/:path*", destination: `${files}/:path*` }] : []),
+      ],
+      fallback: [],
+    };
   },
 };
 
