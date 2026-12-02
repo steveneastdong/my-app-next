@@ -1,0 +1,34 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { serverPost } from "@/lib/h5/server";
+import type { Pagination } from "@/lib/h5/types";
+
+export type Notice = { id: string; radioTxt: string };
+
+export type ShellData = {
+  /** 页头 logo 图片路径 */
+  logoUrl: string | null;
+  /** 跑马灯公告 */
+  notices: Notice[];
+  /** 底部导航 Live 入口的外部直播地址 */
+  liveUrl: string | null;
+};
+
+/** 页头、底部导航用到的公开数据：都不依赖登录态，服务端取数并缓存几分钟 */
+export async function getShellData(): Promise<ShellData> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("h5-shell");
+
+  const [banners, marquee, config] = await Promise.all([
+    serverPost<{ picUrl: string; isMain: number; type: number }[]>("/system/app/appPreview/list"),
+    serverPost<Pagination<Notice>>("/system/getMarqueeList", { page: 1, size: 50 }),
+    serverPost<{ configKey: string; configValue: string }[]>("/member/configure/list"),
+  ]);
+
+  return {
+    logoUrl: banners?.find((it) => it.isMain == 1 && it.type == 1)?.picUrl ?? null,
+    notices: (marquee?.list ?? []).map(({ id, radioTxt }) => ({ id, radioTxt })),
+    liveUrl: config?.find((it) => it.configKey === "external_live_link")?.configValue || null,
+  };
+}

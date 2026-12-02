@@ -1,0 +1,71 @@
+.user {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.button {
+    min-width: 177px;
+    border-radius: 29px;
+    padding-left: 24px;
+    padding-right: 20px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 57px;
+    text-align: center;
+    background: linear-gradient(0deg, #2CCC59 -14.06%, #89E810 148.44%);
+    box-shadow: 13px 4px 30px 0px rgba(40, 238, 155, 1) inset, -7px 4px 8px 0px rgba(215, 250, 255, 0.55) inset;
+    color: #fff;
+}
+
+.regButton {
+    width: 177px;
+    height: 57px;
+    object-fit: contain;
+}
+
+.buttonBlue {
+    background: linear-gradient(0deg, #02B7F0 -14.06%, #8CC4F8 148.44%);
+    box-shadow: 18px 4px 30px 0px rgba(186, 252, 248, 0.75) inset, -7px 4px 8px 0px rgba(215, 250, 255, 0.55) inset;
+}
+
+.wallet {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 12px;
+
+    @keyframes rotation {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .icon {
+        width: 39px;
+        height: 30px;
+        margin-right: 5px;
+    }
+
+    .amount {
+        margin-right: 5px;
+        font-size: 32px;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .refresh {
+        width: 15px;
+        height: 15px;
+
+        &.refreshing {
+            animation: rotation 1s linear infinite;
+        }
+    }
+
+}

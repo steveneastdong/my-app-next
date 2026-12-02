@@ -1,0 +1,125 @@
+// 对应 h5 components/Tabs/tabs.scss（节日主题部分暂未迁移）
+.wrap {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 666;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    height: 97px;
+    min-height: 97px;
+    filter: drop-shadow(0 4px 21px rgb(0 133 255 / 68%));
+}
+
+.footer {
+    position: relative;
+    width: 100%;
+    height: 97px;
+    min-height: 97px;
+}
+
+.bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    padding: 0 10PX;
+}
+
+.tabItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    height: 100%;
+
+    .navImg {
+        position: relative;
+
+        img {
+            display: block;
+            width: auto;
+        }
+    }
+
+    .title {
+        font-size: 24px;
+        font-weight: 600;
+        color: #49677b;
+    }
+
+    &.active .title {
+        color: #49c9e7;
+    }
+}
+
+.games {
+    margin-right: 78px;
+}
+
+.notes {
+    margin-left: 78px;
+}
+
+.live {
+    position: relative;
+
+    &::after {
+        position: absolute;
+        right: 17%;
+        bottom: 72%;
+        width: 49px;
+        height: 23px;
+        content: '';
+        background-image: url('../../assets/h5/sports/img/SportsList/soonCome.gif');
+        background-size: cover;
+        transform: translateX(50%);
+    }
+}
+
+.main {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    width: 136px;
+    height: 136px;
+    transform: translateX(-50%);
+
+    .mainIcon {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        width: 54px !important;
+        height: 54px;
+        transform: translateX(-50%);
+    }
+
+    .mainTitle {
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        font-family: var(--font-roboto), Roboto, sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: white;
+        text-shadow: 0 2px 2px rgba(0, 143, 204, 0.25);
+        white-space: nowrap;
+        transform: translateX(-50%);
+    }
+}

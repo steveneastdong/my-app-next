@@ -1,0 +1,22 @@
+// 对应 h5 pages/game/style.module.scss
+.gamesPage {
+    display: flex;
+    flex-direction: column;
+    min-height: var(--app-height);
+}
+
+.toast {
+    margin-top: 80px;
+    font-size: 24px;
+}
+
+.toastContent {
+    display: flex;
+    align-items: center;
+
+    img {
+        width: 30px;
+        height: 30px;
+        margin-right: 10px;
+    }
+}

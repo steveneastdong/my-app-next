@@ -1,0 +1,60 @@
+$color-secondary: #ff6f00;
+$color-primary: #35c0ff;
+
+
+
+$light-blue: #35c0ff;
+$xnah-title: #6c7aab;
+$text-thuong: #5a5a5a;
+$bg-chung: #f0faff;
+$green-2Q: #00b31d;
+$red-2Q: #d40000;
+$blue-2Q: #4098d8;
+$xanh-xam-title: #484c6f;
+
+@mixin flex-row-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+@mixin flex-column-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin fontStyle($size: 24, $weight: 500, $lineHeight: 30) {
+    font-size: $size + px;
+    font-weight: $weight;
+    line-height: $lineHeight + px;
+}
+
+// 超出显示省略号
+@mixin txtEllipsis($wid: 300px) {
+    width: $wid;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@mixin ellipsis($lines: 2, $height: 24px) {
+    display: -webkit-box; /* 兼容 Webkit 内核 */
+    -webkit-box-orient: vertical; /* 设定为垂直布局 */
+    -webkit-line-clamp: $lines; /* 控制显示行数 */
+    overflow: hidden; /* 隐藏超出内容 */
+    text-overflow: ellipsis; /* 显示省略号 */
+    max-height: ($height); /* 根据行数和行高设置最大高度 */
+}
+
+@function iPath($url) {
+    @return '' + $url;
+}
+
+@function remoteImgPage($url) {
+    @return url('https://thang.2qwin.top/file' + $url);
+}
+
+//渐变色
+$background-linear: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);

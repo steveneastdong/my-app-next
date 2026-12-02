@@ -1,0 +1,23 @@
+// 对应 h5 pages/game/style.module.scss 中的 spinnerBox / center
+.spinnerBox,
+.mask {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spinnerBox {
+    background: rgba($color: #000000, $alpha: 0.56);
+}
+
+.mask {
+    background: #fff;
+}
+
+.loadingImg {
+    width: 180px;
+    height: 180px;
+}
