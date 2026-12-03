@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import fireSvg from "@/assets/h5/common/svg/fire.svg";
 import iconAlert from "@/assets/h5/sports/img/icon-alert.png";
 import iconInformation from "@/assets/h5/sports/img/icon-information.png";
@@ -336,10 +336,28 @@ export function MatchInfo() {
     setFloating(false);
   };
 
+  // 离开详情页时关闭播放器：Next 不卸载离开的页面，而是用 <Activity> 隐藏（display: none），
+  // 播放器 iframe 留在页面里会继续播放。页面被隐藏时这里的 cleanup 会执行：
+  // 先清空 iframe 地址立即停止播放，再重置状态，回到页面时显示比分而不是播放器
+  const playerRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const root = playerRef.current;
+    return () => {
+      root?.querySelectorAll("iframe, video").forEach((el) => {
+        if (el instanceof HTMLIFrameElement) el.src = "about:blank";
+        else if (el instanceof HTMLVideoElement) el.pause();
+      });
+      setIframe(undefined);
+      setFloating(false);
+    };
+  }, []);
+
   if (iframe && !floating) {
     return (
-      <div id="J_matchInfo">
-        <InlinePlayer {...iframe} onClose={hideIframe} onFloat={() => setFloating(true)} />
+      <div ref={playerRef}>
+        <div id="J_matchInfo">
+          <InlinePlayer {...iframe} onClose={hideIframe} onFloat={() => setFloating(true)} />
+        </div>
       </div>
     );
   }
@@ -388,7 +406,7 @@ export function MatchInfo() {
   };
 
   return (
-    <>
+    <div ref={playerRef}>
       <div className={styles.matchInfo} id="J_matchInfo">
         <div className={styles.parties}>
           {team(0)}
@@ -458,6 +476,6 @@ export function MatchInfo() {
           }}
         />
       )}
-    </>
+    </div>
   );
 }
