@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { setTabbarVisible } from "@/features/shell/tabbar-visibility";
 import { useSession } from "@/lib/h5/session";
 import { getMatchStatistical } from "./api";
@@ -11,6 +11,7 @@ import { HotMatch } from "./hot-match";
 import { LeagueFilter } from "./league-filter";
 import { MatchList } from "./match-list";
 import { NavBar } from "./nav-bar";
+import { usePolling } from "./polling";
 import type { SportsInitial } from "./server";
 import { SportsStoreProvider, useSports } from "./store";
 import type { SportsLanguage } from "./types";
@@ -20,7 +21,7 @@ import "./styles/lists.scss";
 import "./styles/item-header.scss";
 import "./styles/item-content.scss";
 
-/** 赛事统计每 10 秒刷新一次；体育维护时跳回游戏大厅并提示，对应 h5 context/SportsProvider */
+/** 赛事统计每 10 秒刷新一次（后台时暂停）；体育维护时跳回游戏大厅并提示，对应 h5 context/SportsProvider */
 function StatisticsPoller() {
   const router = useRouter();
   const setStatistics = useSports((s) => s.setStatistics);
@@ -28,27 +29,26 @@ function StatisticsPoller() {
   const hasInitial = useRef(useSports((s) => !!s.statistics));
   const { isLogin } = useSession();
 
+  const load = useCallback(async () => {
+    const res = await getMatchStatistical();
+    if (res.code === 27) router.replace("/games?showMaintenance=true");
+    else if (res.code === 0 && res.data) setStatistics(res.data);
+    else return false;
+    return true;
+  }, [router, setStatistics]);
+  const runNow = usePolling(load, 10_000);
+
+  // 服务端给的是未登录视角的数据，已登录或服务端没取到时进页面先刷新一次
   useEffect(() => {
-    let cancelled = false;
-    const load = () =>
-      getMatchStatistical()
-        .then((res) => {
-          if (cancelled) return;
-          if (res.code === 27) router.replace("/games?showMaintenance=true");
-          else if (res.code === 0 && res.data) setStatistics(res.data);
-        })
-        .catch(() => {});
-    // 关注等操作后稍等一下再刷新，给后端留出处理时间（与 h5 一致）；
-    // 服务端给的是未登录视角的数据，已登录或服务端没取到时进页面先刷新一次
-    const needNow = isLogin || !hasInitial.current;
-    const first = setTimeout(load, refetchSeq ? 300 : needNow ? 0 : 10_000);
-    const timer = setInterval(load, 10_000);
-    return () => {
-      cancelled = true;
-      clearTimeout(first);
-      clearInterval(timer);
-    };
-  }, [refetchSeq, router, setStatistics, isLogin]);
+    if (isLogin || !hasInitial.current) void runNow();
+  }, [isLogin, runNow]);
+
+  // 关注等操作后稍等一下再刷新，给后端留出处理时间（与 h5 一致）
+  useEffect(() => {
+    if (!refetchSeq) return;
+    const t = setTimeout(() => void runNow(), 300);
+    return () => clearTimeout(t);
+  }, [refetchSeq, runNow]);
 
   return null;
 }

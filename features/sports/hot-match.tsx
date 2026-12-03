@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import starIcon from "@/assets/h5/hotMatch/star.png";
 import starNoSubscribeIcon from "@/assets/h5/hotMatch/starNoSubscribe.png";
 import vsImg from "@/assets/h5/hotMatch/vs.png";
@@ -13,6 +13,7 @@ import { useSession } from "@/lib/h5/session";
 import { getConfigHotMatchList } from "./api";
 import { COMPANY_LOGO, HOT_MTY_HANDICAP, hotSportOptions, sportImg } from "./constants";
 import { useAddBet, useMatchTimer, useToggleSubscribe } from "./hooks";
+import { usePolling } from "./polling";
 import { useSports } from "./store";
 import type { MarketGroup, MatchItem } from "./types";
 import styles from "./hot-match.module.scss";
@@ -86,31 +87,46 @@ export function HotMatch({ initial }: { initial: MatchItem[] | null }) {
   const [prevGroups, setPrevGroups] = useState<Map<number, MarketGroup | undefined>>(new Map());
   const dataRef = useRef(data);
 
+  // 卡片区滚出屏幕后暂停刷新，滚回来时（距上次超过 5 秒）立即补刷
+  const [inView, setInView] = useState(true);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const hasData = data.length > 0;
   useEffect(() => {
-    let cancelled = false;
-    const load = () =>
-      getConfigHotMatchList(userName)
-        .then((res) => {
-          if (cancelled) return;
-          setPrevGroups(new Map(dataRef.current.map((el) => [el.id, handicapGroup(el)])));
-          dataRef.current = res.data ?? [];
-          setData(dataRef.current);
-        })
-        .catch(() => {});
-    // 服务端给的是未登录视角（没有关注状态），已登录或没取到时立即刷新
-    const first = setTimeout(load, refetchSeq ? 300 : isLogin || !initial ? 0 : 5000);
-    const timer = setInterval(load, 5000);
+    const el = wrapRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver((entries) => setInView(!!entries[0]?.isIntersecting));
+    observer.observe(el);
     return () => {
-      cancelled = true;
-      clearTimeout(first);
-      clearInterval(timer);
+      observer.disconnect();
+      setInView(true);
     };
-  }, [refetchSeq, isLogin, userName, initial]);
+  }, [hasData]);
+
+  const load = useCallback(async () => {
+    const res = await getConfigHotMatchList(userName);
+    if (res.code !== 0) return false;
+    setPrevGroups(new Map(dataRef.current.map((el) => [el.id, handicapGroup(el)])));
+    dataRef.current = res.data ?? [];
+    setData(dataRef.current);
+    return true;
+  }, [userName]);
+  const runNow = usePolling(load, 5000, { enabled: inView });
+
+  // 服务端给的是未登录视角（没有关注状态），已登录或没取到时立即刷新
+  useEffect(() => {
+    if (isLogin || !initial) void runNow();
+  }, [isLogin, userName, initial, runNow]);
+
+  useEffect(() => {
+    if (!refetchSeq) return;
+    const t = setTimeout(() => void runNow(), 300);
+    return () => clearTimeout(t);
+  }, [refetchSeq, runNow]);
 
   if (!data.length) return null;
 
   return (
-    <div className={styles.hotMatchWrap}>
+    <div className={styles.hotMatchWrap} ref={wrapRef}>
       {data.map((item) => (
         <div key={item.id} className={styles.matchItem} onClick={() => router.push(`/sport-detail/${item.id}?type=${type}&currentMenu=bet`)}>
           <div className={styles.hotMatchHeader}>

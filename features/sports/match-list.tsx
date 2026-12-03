@@ -7,6 +7,7 @@ import emptySvg from "@/assets/h5/common/svg/empty.svg";
 import { useSession } from "@/lib/h5/session";
 import { getMatchList, oddsType } from "./api";
 import { ItemContent, ItemHeader } from "./match-item";
+import { usePolling } from "./polling";
 import { useSports } from "./store";
 import type { MatchItem, MatchListPage, MatchQuery } from "./types";
 
@@ -42,7 +43,7 @@ const flatten = (pages: Map<number, MatchListPage>) =>
   [...pages.entries()].sort(([a], [b]) => a - b).flatMap(([page, data]) => data.list.map((el) => ({ ...el, page })));
 
 /**
- * 分页加载赛事并定时刷新（滚球、串关 5 秒，其余 10 秒，只刷新屏幕上能看到的页和最后一页），
+ * 分页加载赛事并定时刷新（滚球、串关 5 秒，其余 10 秒，只刷新屏幕上能看到的页），
  * 对应 h5 Lists/useMatchListApi
  */
 function useMatchPages(initialPage: MatchListPage | null, initialQuery: MatchQuery) {
@@ -67,17 +68,28 @@ function useMatchPages(initialPage: MatchListPage | null, initialQuery: MatchQue
     latestKey.current = key;
   }, [key]);
 
+  // 每个查询条件一个 AbortController：条件一变，旧条件还没回来的请求直接取消，不再占用流量
+  const abortRef = useRef<{ key: string; controller: AbortController } | null>(null);
+  useEffect(() => () => abortRef.current?.controller.abort(), []);
+
+  /** 请求若干页并合并进列表；返回 false 表示全部失败（供轮询退避用） */
   const fetchPages = useCallback(
     async (pageNos: number[]) => {
       const forKey = JSON.stringify(query);
+      if (abortRef.current?.key !== forKey) {
+        abortRef.current?.controller.abort();
+        abortRef.current = { key: forKey, controller: new AbortController() };
+      }
+      const { signal } = abortRef.current.controller;
       const results = await Promise.all(
         pageNos.map((page) =>
-          getMatchList({ ...query, page })
+          getMatchList({ ...query, page }, signal)
             .then((res) => (res.code === 0 && res.data ? res.data : null))
             .catch(() => null),
         ),
       );
-      if (latestKey.current !== forKey) return;
+      // 条件已经变了，这批结果作废（不算失败）
+      if (latestKey.current !== forKey) return true;
       setData((prev) => {
         const fresh = prev.key !== forKey;
         // 首次加载失败也要结束骨架屏（按空列表显示）
@@ -91,6 +103,7 @@ function useMatchPages(initialPage: MatchListPage | null, initialQuery: MatchQue
         });
         return { key: forKey, pages, totalPage };
       });
+      return results.some(Boolean);
     },
     [query],
   );
@@ -113,39 +126,31 @@ function useMatchPages(initialPage: MatchListPage | null, initialQuery: MatchQue
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, isLogin]);
 
-  // 上一轮刷新还没回来时跳过这一轮，避免后台慢时请求越积越多
-  const refreshing = useRef(false);
+  /**
+   * 定时刷新：只刷新屏幕上看得到的页（h5 还会固定刷新最后一页，用来更新总页数；
+   * 总页数在加载下一页时自然会拿到，这里省掉）。列表是空的就刷新第一页，等新赛事出现
+   */
   const refetchVisible = useCallback(async () => {
-    if (document.visibilityState !== "visible" || loading || refreshing.current) return;
+    const rows = document.querySelectorAll<HTMLElement>(".accordContainer[data-page]");
     const visible = new Set<number>();
-    document.querySelectorAll<HTMLElement>(".accordContainer[data-page]").forEach((el) => {
+    rows.forEach((el) => {
       const rect = el.getBoundingClientRect();
       if (rect.bottom > 0 && rect.top < window.innerHeight) visible.add(Number(el.dataset.page));
     });
-    if (lastPage) visible.add(lastPage);
-    refreshing.current = true;
-    try {
-      await fetchPages([...visible]);
-    } finally {
-      refreshing.current = false;
-    }
-  }, [fetchPages, loading, lastPage]);
+    if (rows.length === 0) visible.add(1);
+    if (visible.size === 0) return true;
+    return fetchPages([...visible]);
+  }, [fetchPages]);
 
-  useEffect(() => {
-    const timer = setInterval(() => void refetchVisible(), [1, 2].includes(query.type) ? 5000 : 10000);
-    return () => clearInterval(timer);
-  }, [refetchVisible, query.type]);
+  // 滚球、串关 5 秒，其余 10 秒；后台暂停、回前台补刷、失败退避、防重叠见 usePolling
+  const refetchNow = usePolling(refetchVisible, [1, 2].includes(query.type) ? 5000 : 10000, { enabled: !loading, resetKey: key });
 
-  // 关注 / 取消关注后立即刷新
-  const refetchRef = useRef(refetchVisible);
-  useEffect(() => {
-    refetchRef.current = refetchVisible;
-  }, [refetchVisible]);
+  // 关注 / 取消关注后稍等一下再刷新
   useEffect(() => {
     if (!refetchSeq) return;
-    const t = setTimeout(() => void refetchRef.current(), 300);
+    const t = setTimeout(() => void refetchNow(), 300);
     return () => clearTimeout(t);
-  }, [refetchSeq]);
+  }, [refetchSeq, refetchNow]);
 
   const hasNextPage = !loading && lastPage < data.totalPage;
   const loadMore = useCallback(async () => {
