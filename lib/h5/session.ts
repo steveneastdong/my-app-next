@@ -22,10 +22,18 @@ const read = (key: string) => () => {
   }
 };
 
+const noopSubscribe = () => () => {};
+
+/**
+ * ready：登录信息是否已从 localStorage 读到。
+ * 水合时用的是服务端快照（未登录），水合完成后才换成真实值；
+ * 依赖登录态发请求的 effect 应等 ready 再发，否则登录用户会先按未登录请求一次
+ */
 export function useSession() {
   const userName = useSyncExternalStore(subscribe, read("userName"), () => null);
   const token = useSyncExternalStore(subscribe, read("token"), () => null);
-  return { userName, token, isLogin: !!token };
+  const ready = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  return { userName, token, isLogin: !!token, ready };
 }
 
 export const getToken = () => read("token")();

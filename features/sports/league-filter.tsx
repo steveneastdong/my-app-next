@@ -189,7 +189,7 @@ function LeaguesPopup({ items, selected, onChange, onClose }: { items: OnSaleLea
 
 /** 取当前条件下在售的联赛，并在打开筛选时显示弹窗，对应 h5 SportsList/components/LeagueFilter */
 export function LeagueFilter() {
-  const { isLogin } = useSession();
+  const { isLogin, ready } = useSession();
   const open = useSports((s) => s.leagueFilterOpen);
   const setOpen = useSports((s) => s.setLeagueFilterOpen);
   const setLeaguesTotal = useSports((s) => s.setLeaguesTotal);
@@ -202,7 +202,8 @@ export function LeagueFilter() {
   const [selected, setSelected] = useState<number[]>([]);
 
   useEffect(() => {
-    if ((!isLogin && type === 200) || type === 7 || !sportId) return;
+    // 等登录态读完，避免登录用户水合时先按未登录请求一次
+    if (!ready || (!isLogin && type === 200) || type === 7 || !sportId) return;
     let cancelled = false;
     getOnSaleLeagues({ type, sportId, beginTime, endTime })
       .then((res) => {
@@ -216,7 +217,7 @@ export function LeagueFilter() {
     return () => {
       cancelled = true;
     };
-  }, [type, sportId, isLogin, beginTime, endTime, setLeaguesTotal]);
+  }, [ready, type, sportId, isLogin, beginTime, endTime, setLeaguesTotal]);
 
   if (!open) return null;
   return (
