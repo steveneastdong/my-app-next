@@ -2,9 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { createContext, useContext, type ReactNode } from "react";
-import { useGames } from "./context";
-import { gameListHref } from "./shared";
-import type { GameCategory } from "./types";
+import { useGames } from "../core/context";
+import { gameListHref } from "../core/shared";
+import type { GameCategory } from "../core/types";
 
 type ListQuery = { category: GameCategory; gameType: string; platform: string };
 

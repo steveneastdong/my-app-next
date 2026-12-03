@@ -2,14 +2,14 @@
 
 import { useRef } from "react";
 import { fileUrl } from "@/lib/h5/files";
-import { getGamePage } from "./api";
+import { getGamePage } from "../core/api";
 import { ListHeader } from "./list-header";
 import { useListKeywords } from "./list-keywords";
 import { useGameQuery } from "./list-query";
 import { Pinned } from "./pinned";
-import type { Page } from "./shared";
-import type { GameItem } from "./types";
-import { useGameEntry } from "./use-game-entry";
+import type { Page } from "../core/shared";
+import type { GameItem } from "../core/types";
+import { useGameEntry } from "../play/use-game-entry";
 import { usePagedList } from "./use-paged-list";
 import styles from "./game-list.module.scss";
 

@@ -2,10 +2,10 @@
 
 import { fileUrl } from "@/lib/h5/files";
 import { useFallbackData } from "@/lib/h5/hooks";
-import { getHotGames } from "./api";
+import { getHotGames } from "../core/api";
 import { useGameQuery } from "./list-query";
-import type { GameItem } from "./types";
-import { useGameEntry } from "./use-game-entry";
+import type { GameItem } from "../core/types";
+import { useGameEntry } from "../play/use-game-entry";
 import styles from "./pinned.module.scss";
 
 /**

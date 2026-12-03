@@ -6,7 +6,7 @@ import { useFallbackData } from "@/lib/h5/hooks";
 import { getGameMenu } from "./api";
 import { buildGames } from "./build-games";
 import type { Games } from "./types";
-import { useGameEntryLoading } from "./use-game-entry";
+import { useGameEntryLoading } from "./entry-loading";
 
 const GamesContext = createContext<Games | null>(null);
 

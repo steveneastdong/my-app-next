@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 import betLimitAlert from "@/assets/h5/sports/img/betLimit-alert.jpg";
-import styles from "./games-view.module.scss";
+import styles from "./maintenance-toast.module.scss";
 
 /** 从体育页因维护跳转过来时（?showMaintenance=true）的提示 */
 export function MaintenanceToast() {

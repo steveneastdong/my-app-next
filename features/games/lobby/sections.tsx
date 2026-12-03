@@ -2,11 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { fileUrl } from "@/lib/h5/files";
-import { CATEGORY_ORDER } from "./build-games";
-import { useGames } from "./context";
-import { gameListHref, hasSubList, isSelfSports } from "./shared";
-import type { GameCategory, GameCategoryData, GameSupplier } from "./types";
-import { useGameEntry } from "./use-game-entry";
+import { CATEGORY_ORDER } from "../core/build-games";
+import { useGames } from "../core/context";
+import { gameListHref, hasSubList, isSelfSports } from "../core/shared";
+import type { GameCategory, GameCategoryData, GameSupplier } from "../core/types";
+import { useGameEntry } from "../play/use-game-entry";
 import styles from "./sections.module.scss";
 
 /**

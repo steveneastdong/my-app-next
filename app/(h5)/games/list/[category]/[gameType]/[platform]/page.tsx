@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { GameProvider } from "@/features/games/context";
-import { GameList } from "@/features/games/game-list";
-import { getLobbyData, getSupplierGames } from "@/features/games/server";
+import { GameProvider } from "@/features/games/core/context";
+import { GamesPage } from "@/features/games/core/games-page";
+import { getLobbyData, getSupplierGames } from "@/features/games/core/server";
+import { hasSubList, isSelfSports } from "@/features/games/core/shared";
+import type { GameCategory } from "@/features/games/core/types";
+import { GameList } from "@/features/games/list/game-list";
+import { ListQueryProvider } from "@/features/games/list/list-query";
 import { FullPageLoading } from "@/features/shell/loading";
-import type { GameCategory } from "@/features/games/types";
-import { ListQueryProvider } from "@/features/games/list-query";
-import { hasSubList, isSelfSports } from "@/features/games/shared";
-import styles from "@/features/games/games-view.module.scss";
 
 export const metadata: Metadata = { title: "Sảnh Game - 2Q" };
 
@@ -39,11 +39,11 @@ export default async function GameListPage({ params }: PageProps<"/games/list/[c
 
   return (
     <GameProvider initialGames={lobby.games}>
-      <div className={styles.gamesPage}>
+      <GamesPage>
         <Suspense fallback={<FullPageLoading />}>
           <SupplierGameList params={params} />
         </Suspense>
-      </div>
+      </GamesPage>
     </GameProvider>
   );
 }

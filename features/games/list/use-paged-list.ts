@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import type { Page } from "./shared";
+import type { Page } from "../core/shared";
 
 type State<T> = Page<T> & { key: string; page: number; loading: boolean };
 

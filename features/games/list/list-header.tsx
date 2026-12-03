@@ -6,7 +6,7 @@ import iconMenu from "@/assets/h5/common/svg/icon-menu.svg";
 import searchSvg from "@/assets/h5/common/svg/search.svg";
 import { fileUrl } from "@/lib/h5/files";
 import { useLockBodyScroll } from "@/lib/h5/hooks";
-import type { GameCategoryData } from "./types";
+import type { GameCategoryData } from "../core/types";
 import { useGameQuery } from "./list-query";
 import styles from "./list-header.module.scss";
 

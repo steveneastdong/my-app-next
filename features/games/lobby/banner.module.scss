@@ -1,5 +1,3 @@
-// 对应 h5 pages/game/components/Banner/style.module.scss
-// Turbopack 的 CSS Modules 不支持裸 `:global { }` 块，这里改成 `:global(...)` 写法，效果相同
 .wrapper {
     position: relative;
     height: 360px;

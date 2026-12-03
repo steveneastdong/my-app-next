@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GameStage } from "@/features/games/game-stage";
+import { GameStage } from "@/features/games/play/game-stage";
 
 export const metadata: Metadata = { title: "2Q" };
 

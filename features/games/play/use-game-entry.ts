@@ -2,21 +2,18 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
-import { create } from "zustand";
 import { alertModal } from "@/features/shell/modal";
 import { hasUser } from "@/lib/h5/session";
-import { getGameEntry } from "./api";
+import { getGameEntry } from "../core/api";
+import { useGameEntryLoading } from "../core/entry-loading";
 import { saveStageHtml, saveStageUrl, setStagePlatform } from "./stage-store";
-import type { GameEntryRes, GameItem, GameSupplier } from "./types";
+import type { GameEntryRes, GameItem, GameSupplier } from "../core/types";
 
 type EntryConfig = {
   /** 从二级列表进入时所属的厂商 */
   parent?: GameSupplier;
   item: GameItem;
 };
-
-/** 正在请求进入游戏的地址：全局只允许一个，并显示全屏加载（GameProvider 里渲染） */
-export const useGameEntryLoading = create<boolean>(() => false);
 
 const isMobileUserAgent = () => /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 

@@ -9,8 +9,8 @@ import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 import { fileUrl } from "@/lib/h5/files";
 import { useFallbackData, useHydrated } from "@/lib/h5/hooks";
-import { getBanners } from "./api";
-import type { BannerItem } from "./types";
+import { getBanners } from "../core/api";
+import type { BannerItem } from "../core/types";
 import styles from "./banner.module.scss";
 
 /** 图片宽度（设计稿 px），与 banner.module.scss 里 .swiper-slide / .item 的 674px 一致 */
