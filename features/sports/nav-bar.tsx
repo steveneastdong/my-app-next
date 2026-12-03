@@ -3,7 +3,20 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import backLeft from "@/assets/h5/sports/img/back-left.png";
 import sportTypeSwitch from "@/assets/h5/sports/img/SportsList/sportTypeSwitch.png";
-import { ALL_SPORTS, EMPTY_SUBSCRIBE_PNG, ESPORTS_ORDER, PlayType, SPORTS_ORDER, STAT_TABS, sportImg, sportImgLarge, VIRTUAL_SPORTS_ORDER, type StatTab } from "./constants";
+import {
+  ALL_SPORTS,
+  EMPTY_SUBSCRIBE_PNG,
+  ESPORTS_ORDER,
+  PlayType,
+  SPORTS_ORDER,
+  SportId,
+  STAT_TABS,
+  sportImg,
+  sportImgLarge,
+  VIRTUAL_SPORTS_ORDER,
+  type StatTab,
+} from "./constants";
+import { pickSportId } from "./shared";
 import { useSports } from "./store";
 import type { SportCount } from "./types";
 import { sportName } from "./utils";
@@ -30,7 +43,8 @@ function useSportName() {
 function TabContent({ item }: { item: NavTab }) {
   const sportId = useSports((s) => s.query.sportId);
   const type = useSports((s) => s.query.type);
-  const updateQuery = useSports((s) => s.updateQuery);
+  const selectSport = useSports((s) => s.selectSport);
+  const selectSportGroup = useSports((s) => s.selectSportGroup);
   const getSportName = useSportName();
   const [showFilter, setShowFilter] = useState(false);
   const [step, setStep] = useState<1 | 2>(1);
@@ -53,8 +67,8 @@ function TabContent({ item }: { item: NavTab }) {
         list = list.concat({ sid: groupSid, c: children.reduce((t, el) => t + el.c, 0), img: sportImgLarge(groupSid), imgSmall: sportImg(groupSid), children });
       }
     };
-    group(pick(VIRTUAL_SPORTS_ORDER), VIRTUAL_SPORTS_ORDER, 10000);
-    group(pick(ESPORTS_ORDER), ESPORTS_ORDER, 10001);
+    group(pick(VIRTUAL_SPORTS_ORDER), VIRTUAL_SPORTS_ORDER, SportId.VirtualGroup);
+    group(pick(ESPORTS_ORDER), ESPORTS_ORDER, SportId.EsportsGroup);
     return list;
   }, [item.ssl, sportId]);
 
@@ -68,8 +82,6 @@ function TabContent({ item }: { item: NavTab }) {
   useEffect(() => {
     scrollChildToCenter(listRef.current, activeIndex);
   }, [activeIndex]);
-
-  const selectSport = (sid: number) => updateQuery({ sportId: sid, leagueIds: [], sportIds: [] });
 
   if (sslList.length === 0 && type === PlayType.Favorite) {
     return (
@@ -139,10 +151,10 @@ function TabContent({ item }: { item: NavTab }) {
                     className={`all-sports-item${sportId === el.sid ? " active" : ""}${el.isActive ? "" : " disabled"}${el.children.length ? " isHasSenondSeries" : ""}`}
                     onClick={() => {
                       if (!el.isActive) return;
-                      if (el.sid === 10000 || el.sid === 10001) {
+                      if (el.sid === SportId.VirtualGroup || el.sid === SportId.EsportsGroup) {
                         setSecondSeries(el.children);
                         setStep(2);
-                        updateQuery({ sportId: null, sportIds: el.children.filter((c) => c.isActive).map((c) => c.sid), leagueIds: [] });
+                        selectSportGroup(el.children.filter((c) => c.isActive).map((c) => c.sid));
                       } else {
                         selectSport(el.sid);
                       }
@@ -169,7 +181,8 @@ export function NavBar() {
   const statistics = useSports((s) => s.statistics);
   const type = useSports((s) => s.query.type);
   const sportId = useSports((s) => s.query.sportId);
-  const updateQuery = useSports((s) => s.updateQuery);
+  const selectType = useSports((s) => s.selectType);
+  const selectSport = useSports((s) => s.selectSport);
   const tabListRef = useRef<HTMLDivElement>(null);
 
   const tabs = useMemo<NavTab[]>(
@@ -181,15 +194,12 @@ export function NavBar() {
     [statistics],
   );
 
-  // 当前运动在该分类下没有赛事时，自动切到排序最靠前的有赛事的运动
+  // 统计刷新后，当前运动在该分类下没有赛事了：切到排序最靠前的有赛事的运动（切换分类时 store 已经选好）
   useEffect(() => {
     if (!sportId) return;
-    const tab = tabs.find((el) => el.type === type);
-    if (!tab || tab.ssl.some((el) => el.sid === sportId && el.c > 0)) return;
-    const active = new Set(tab.ssl.filter((el) => el.c > 0).map((el) => el.sid));
-    const first = SPORTS_ORDER.find((sid) => active.has(sid));
-    if (first) updateQuery({ sportId: first });
-  }, [sportId, type, tabs, updateQuery]);
+    const next = pickSportId(statistics, type, sportId);
+    if (next !== sportId) selectSport(next);
+  }, [statistics, sportId, type, selectSport]);
 
   const activeIndex = tabs.findIndex((el) => el.type === type);
   useEffect(() => {
@@ -210,8 +220,7 @@ export function NavBar() {
                   aria-selected={tab.type === type}
                   className={`adm-tabs-tab${tab.type === type ? " adm-tabs-tab-active" : ""}`}
                   onClick={() => {
-                    if (tab.type === type) return;
-                    updateQuery({ type: tab.type, sportId: tab.ssl[0]?.sid || 1, leagueIds: [], leagueId: null });
+                    if (tab.type !== type) selectType(tab.type);
                   }}
                 >
                   <div className="tab-header">

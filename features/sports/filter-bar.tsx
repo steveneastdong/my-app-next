@@ -24,17 +24,21 @@ export function FilterBar() {
   const sportId = useSports((s) => s.query.sportId);
   const showAll = useSports((s) => s.showAll);
   const leaguesTotal = useSports((s) => s.leaguesTotal);
-  const updateQuery = useSports((s) => s.updateQuery);
+  const selectType = useSports((s) => s.selectType);
+  const setDateRange = useSports((s) => s.setDateRange);
+  const setOrderBy = useSports((s) => s.setOrderBy);
   const toggleShowAll = useSports((s) => s.toggleShowAll);
   const setLeagueFilterOpen = useSports((s) => s.setLeagueFilterOpen);
 
-  const [date, setDate] = useState("");
-  const [days, setDays] = useState<{ key: string; list: DayCount[]; other: { c: number; bt: number | null } } | null>(null);
   const withDate = (type === PlayType.Parlay || type === PlayType.Early) && isLogin;
+  // 日期选项和选中的日期都按“分类 + 运动”区分，切换后自然回到“全部”（查询条件里的日期由 store 的切换方法清空）
   const daysKey = `${type}-${sportId}`;
+  const [days, setDays] = useState<{ key: string; list: DayCount[]; other: { c: number; bt: number | null } } | null>(null);
+  const [picked, setPicked] = useState({ key: daysKey, label: "" });
+  const date = picked.key === daysKey ? picked.label : "";
   const showDate = withDate && days?.key === daysKey;
 
-  // 切换分类或运动时清空日期；串关、早盘登录后取按天的赛事数量
+  // 串关、早盘登录后取按天的赛事数量
   useEffect(() => {
     if (!withDate) return;
     let cancelled = false;
@@ -44,27 +48,21 @@ export function FilterBar() {
         setDays({ key: daysKey, list: res.data.dl.map((el) => ({ date: formatDay(el.bt), total: el.c, perDay: el.bt })), other: res.data.o });
       })
       .catch(() => {
-        if (!cancelled) updateQuery({ type: 1 });
+        // 与 h5 一致：取不到（比如登录过期）时回到滚球
+        if (!cancelled) selectType(PlayType.Live);
       });
     return () => {
       cancelled = true;
     };
-  }, [withDate, sportId, daysKey, updateQuery]);
-
-  useEffect(() => {
-    return () => {
-      setDate("");
-      updateQuery({ beginTime: null, endTime: null, leagueIds: [] });
-    };
-  }, [type, sportId, updateQuery]);
+  }, [withDate, sportId, daysKey, selectType]);
 
   const isAllSelect = leagueIds.length ? leagueIds.length === leaguesTotal : true;
 
   if (type === PlayType.Outright) return null;
 
   const pickDate = (label: string, beginTime: number | null, endTime: number | null) => {
-    setDate(label);
-    updateQuery({ beginTime, endTime, leagueIds: [] });
+    setPicked({ key: daysKey, label });
+    setDateRange(beginTime, endTime);
   };
 
   return (
@@ -74,11 +72,11 @@ export function FilterBar() {
           <div className="filter-item">
             <img className="filter-toogle-search" src={searchIcon.src} alt="" onClick={() => router.push("/searchMatch")} />
             <span className="filter-toogle-divider" />
-            <span className={`fliter-toogle${orderBy === 1 ? " is-active" : ""}`} onClick={() => updateQuery({ orderBy: 1 })}>
+            <span className={`fliter-toogle${orderBy === 1 ? " is-active" : ""}`} onClick={() => setOrderBy(1)}>
               GIẢI ĐẤU
             </span>
             <span className="fliter-toogle-line">/</span>
-            <span className={`fliter-toogle right${orderBy === 0 ? " is-active" : ""}`} onClick={() => updateQuery({ orderBy: 0 })}>
+            <span className={`fliter-toogle right${orderBy === 0 ? " is-active" : ""}`} onClick={() => setOrderBy(0)}>
               THỜI GIAN
             </span>
           </div>

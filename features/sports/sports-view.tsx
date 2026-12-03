@@ -6,13 +6,15 @@ import { setTabbarVisible } from "@/features/shell/tabbar-visibility";
 import { useSession } from "@/lib/h5/session";
 import { getMatchStatistical } from "./api";
 import { Champion } from "./champion";
+import { PlayType } from "./constants";
 import { FilterBar } from "./filter-bar";
 import { HotMatch } from "./hot-match";
 import { LeagueFilter } from "./league-filter";
-import { MatchList } from "./match-list";
+import { MatchList, MatchSkeleton } from "./match-list";
 import { NavBar } from "./nav-bar";
 import { usePolling } from "./polling";
 import type { SportsInitial } from "./server";
+import { queryKey } from "./shared";
 import { SportsStoreProvider, useSports } from "./store";
 import type { SportsLanguage } from "./types";
 import "./styles/sports-list.scss";
@@ -36,19 +38,12 @@ function StatisticsPoller() {
     else return false;
     return true;
   }, [router, setStatistics]);
-  const runNow = usePolling(load, 10_000);
+  const runNow = usePolling(load, 10_000, { refetchSignal: refetchSeq });
 
   // 服务端给的是未登录视角的数据，已登录或服务端没取到时进页面先刷新一次
   useEffect(() => {
     if (isLogin || !hasInitial.current) void runNow();
   }, [isLogin, runNow]);
-
-  // 关注等操作后稍等一下再刷新，给后端留出处理时间（与 h5 一致）
-  useEffect(() => {
-    if (!refetchSeq) return;
-    const t = setTimeout(() => void runNow(), 300);
-    return () => clearTimeout(t);
-  }, [refetchSeq, runNow]);
 
   return null;
 }
@@ -74,10 +69,10 @@ function useTabbarAutoHide() {
   }, []);
 }
 
-/** 冠军（type 7）显示冠军盘列表，其余显示赛事列表，对应 h5 components/index.tsx 的 RenderList */
-function RenderList({ initial }: { initial: SportsInitial }) {
+/** 冠军分类显示冠军盘列表，其余显示赛事列表，对应 h5 components/index.tsx 的 RenderList */
+function RenderList() {
   const type = useSports((s) => s.query.type);
-  return type === 7 ? <Champion /> : <MatchList initialPage={initial.firstPage} initialQuery={initial.query} />;
+  return type === PlayType.Outright ? <Champion /> : <MatchList />;
 }
 
 function SportsBody({ initial }: { initial: SportsInitial }) {
@@ -92,7 +87,7 @@ function SportsBody({ initial }: { initial: SportsInitial }) {
           <NavBar />
           <FilterBar />
         </div>
-        <RenderList initial={initial} />
+        <RenderList />
       </div>
       <LeagueFilter />
     </>
@@ -106,7 +101,12 @@ export function SportsView({ initial, language }: { initial: SportsInitial; lang
       init={{
         query: initial.query,
         statistics: initial.statistics,
-        lists: initial.firstPage?.list.map((el) => ({ ...el, page: 1 })) ?? [],
+        matchData: {
+          // 服务端没取到第一页时 key 为空，列表会在浏览器里加载
+          key: initial.firstPage ? queryKey(initial.query) : "",
+          pages: new Map(initial.firstPage ? [[1, initial.firstPage]] : []),
+          totalPage: initial.firstPage?.totalPage ?? 0,
+        },
         language,
       }}
     >
@@ -119,11 +119,7 @@ export function SportsView({ initial, language }: { initial: SportsInitial; lang
 export function SportsFallback() {
   return (
     <div className="inner">
-      <div style={{ width: "100%", padding: "0 10px" }}>
-        {Array.from({ length: 15 }, (_, i) => (
-          <div key={i} className="sports-skeleton-bar" />
-        ))}
-      </div>
+      <MatchSkeleton />
     </div>
   );
 }

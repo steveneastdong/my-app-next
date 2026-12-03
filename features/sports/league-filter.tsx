@@ -2,59 +2,19 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import backIcon from "@/assets/h5/sports/svg/lef-back-page.svg";
-import searchSvg from "@/assets/h5/sports/svg/search.svg";
 import { useSession } from "@/lib/h5/session";
 import { getOnSaleLeagues } from "./api";
+import { PlayType } from "./constants";
+import { groupByFirstChar, ScrollChar, SearchInput, useLetterIndex } from "./letter-index";
 import { useSports } from "./store";
 import type { OnSaleLeague } from "./types";
 import styles from "./leagues-filter.module.scss";
-import charStyles from "./scroll-char.module.scss";
-import searchStyles from "./search-input.module.scss";
-
-/** 圆角搜索框，对应 h5 components/SearchInput */
-export function SearchInput({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
-  return (
-    <div className={searchStyles.searchInput}>
-      <div className={searchStyles.icon}>
-        <img src={searchSvg.src} alt="" style={{ width: "100%", height: "100%" }} />
-      </div>
-      <div className={searchStyles.searchInputValue}>
-        <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
-      </div>
-    </div>
-  );
-}
-
-/** 右侧字母索引，对应 h5 components/SrcollChar */
-export function ScrollChar({ chars, current, onPick }: { chars: string[]; current: string; onPick: (c: string) => void }) {
-  return (
-    <div className={charStyles.barSidebar}>
-      {chars.map((c) => (
-        <span key={c} data-index={c} className={`${charStyles.charItem} ${current === c ? charStyles.charItemActive : ""}`} onClick={() => onPick(c)}>
-          {c}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-/** 按首字母分组 */
-function groupByFirstChar(items: OnSaleLeague[]) {
-  const groups: { firstChar: string; list: OnSaleLeague[] }[] = [];
-  for (const el of items) {
-    const g = groups.find((x) => x.firstChar === el.firstChar);
-    if (g) g.list.push(el);
-    else groups.push({ firstChar: el.firstChar, list: [el] });
-  }
-  return groups;
-}
 
 /** 联赛筛选弹窗（右侧滑入），对应 h5 components/LeaguesFilter */
 function LeaguesPopup({ items, selected, onChange, onClose }: { items: OnSaleLeague[]; selected: number[]; onChange: (v: number[]) => void; onClose: () => void }) {
   const [search, setSearch] = useState("");
   const [selectedCache, setSelectedCache] = useState<number[]>(() => (selected.length ? selected : items.map((el) => el.leagueId)));
   const [visible, setVisible] = useState(false);
-  const [current, setCurrent] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // 打开时从右侧滑入
@@ -70,25 +30,10 @@ function LeaguesPopup({ items, selected, onChange, onClose }: { items: OnSaleLea
 
   const keyword = search.toLowerCase();
   const filterItems = useMemo(() => (keyword ? items.filter((el) => el.leagueName?.toLowerCase().includes(keyword)) : items), [items, keyword]);
-  const groups = useMemo(() => groupByFirstChar(filterItems), [filterItems]);
+  const groups = useMemo(() => groupByFirstChar(filterItems, (el) => el.firstChar), [filterItems]);
   const chars = groups.map((g) => g.firstChar);
-  const currentChar = chars.includes(current) ? current : chars[0] ?? "";
-
   // 列表滚动时高亮当前分组的字母
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const onScroll = () => {
-      const sections = el.querySelectorAll<HTMLElement>("[data-first-char]");
-      let hit = "";
-      sections.forEach((s) => {
-        if (s.offsetTop - el.scrollTop <= 140) hit = s.dataset.firstChar ?? "";
-      });
-      if (hit) setCurrent(hit);
-    };
-    el.addEventListener("scroll", onScroll, { passive: true });
-    return () => el.removeEventListener("scroll", onScroll);
-  }, [groups]);
+  const { current: currentChar } = useLetterIndex(scrollRef, chars, 140);
 
   // 让最后一组也能滚到顶部（弹窗只在点击后于浏览器里挂载，可以直接读视口高度）
   const [containerHeight] = useState(() => document.documentElement.clientHeight - 100);
@@ -193,7 +138,7 @@ export function LeagueFilter() {
   const open = useSports((s) => s.leagueFilterOpen);
   const setOpen = useSports((s) => s.setLeagueFilterOpen);
   const setLeaguesTotal = useSports((s) => s.setLeaguesTotal);
-  const updateQuery = useSports((s) => s.updateQuery);
+  const setLeagueIds = useSports((s) => s.setLeagueIds);
   const type = useSports((s) => s.query.type);
   const sportId = useSports((s) => s.query.sportId);
   const beginTime = useSports((s) => s.query.beginTime);
@@ -203,7 +148,7 @@ export function LeagueFilter() {
 
   useEffect(() => {
     // 等登录态读完，避免登录用户水合时先按未登录请求一次
-    if (!ready || (!isLogin && type === 200) || type === 7 || !sportId) return;
+    if (!ready || (!isLogin && type === PlayType.Favorite) || type === PlayType.Outright || !sportId) return;
     let cancelled = false;
     getOnSaleLeagues({ type, sportId, beginTime, endTime })
       .then((res) => {
@@ -226,7 +171,7 @@ export function LeagueFilter() {
       selected={selected}
       onChange={(v) => {
         setSelected(v);
-        updateQuery({ leagueIds: v });
+        setLeagueIds(v);
       }}
       onClose={() => setOpen(false)}
     />

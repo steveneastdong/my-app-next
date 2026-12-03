@@ -7,9 +7,11 @@ import emptySvg from "@/assets/h5/common/svg/empty.svg";
 import { useSession } from "@/lib/h5/session";
 import { getMatchList, oddsType } from "./api";
 import { ItemContent, ItemHeader } from "./match-item";
+import { PlayType } from "./constants";
 import { usePolling } from "./polling";
+import { queryKey } from "./shared";
 import { useSports } from "./store";
-import type { MatchItem, MatchListPage, MatchQuery } from "./types";
+import type { MatchItem, MatchListPage } from "./types";
 
 /** sig：这一行数据的序列化结果，用来判断刷新后这一行有没有变化 */
 type Row = MatchItem & { itemKey: string; isFirst: boolean; isLast: boolean; isSingle: boolean; sig: string };
@@ -44,23 +46,18 @@ const flatten = (pages: Map<number, MatchListPage>) =>
 
 /**
  * 分页加载赛事并定时刷新（滚球、串关 5 秒，其余 10 秒，只刷新屏幕上能看到的页），
- * 对应 h5 Lists/useMatchListApi
+ * 对应 h5 Lists/useMatchListApi。已加载的分页存在 store 里（首屏为服务端数据）
  */
-function useMatchPages(initialPage: MatchListPage | null, initialQuery: MatchQuery) {
+function useMatchPages() {
   const query = useSports((s) => s.query);
+  const data = useSports((s) => s.matchData);
+  const setMatchData = useSports((s) => s.setMatchData);
   const refetchSeq = useSports((s) => s.refetchSeq);
-  const updateMatchList = useSports((s) => s.updateMatchList);
   const { isLogin } = useSession();
-  const key = JSON.stringify(query);
-
-  const [data, setData] = useState(() => ({
-    key: initialPage ? JSON.stringify(initialQuery) : "",
-    pages: new Map<number, MatchListPage>(initialPage ? [[1, initialPage]] : []),
-    totalPage: initialPage?.totalPage ?? 0,
-  }));
-  const [loadingMore, setLoadingMore] = useState(false);
+  const key = queryKey(query);
   const loading = data.key !== key;
   const lastPage = loading ? 0 : Math.max(0, ...data.pages.keys());
+  const [loadingMore, setLoadingMore] = useState(false);
 
   // 最新的查询条件，供异步回调判断结果是否已过期
   const latestKey = useRef(key);
@@ -75,8 +72,9 @@ function useMatchPages(initialPage: MatchListPage | null, initialQuery: MatchQue
   /** 请求若干页并合并进列表；返回 false 表示全部失败（供轮询退避用） */
   const fetchPages = useCallback(
     async (pageNos: number[]) => {
-      const forKey = JSON.stringify(query);
-      if (abortRef.current?.key !== forKey) {
+      const forKey = queryKey(query);
+      // 条件变了，或控制器已被取消（组件卸载过）时换一个新的
+      if (abortRef.current?.key !== forKey || abortRef.current.controller.signal.aborted) {
         abortRef.current?.controller.abort();
         abortRef.current = { key: forKey, controller: new AbortController() };
       }
@@ -88,9 +86,9 @@ function useMatchPages(initialPage: MatchListPage | null, initialQuery: MatchQue
             .catch(() => null),
         ),
       );
-      // 条件已经变了，这批结果作废（不算失败）
-      if (latestKey.current !== forKey) return true;
-      setData((prev) => {
+      // 条件已经变了或请求被取消，这批结果作废（不算失败）
+      if (latestKey.current !== forKey || signal.aborted) return true;
+      setMatchData((prev) => {
         const fresh = prev.key !== forKey;
         // 首次加载失败也要结束骨架屏（按空列表显示）
         if (!fresh && !results.some(Boolean)) return prev;
@@ -105,32 +103,20 @@ function useMatchPages(initialPage: MatchListPage | null, initialQuery: MatchQue
       });
       return results.some(Boolean);
     },
-    [query],
+    [query, setMatchData],
   );
 
-  // 合并后的列表写入 store（同时保留上一次的列表用于赔率涨跌对比）
-  const firstSync = useRef(true);
+  // 当前条件还没有数据（切换了条件，或服务端没取到）时加载第一页
   useEffect(() => {
-    if (firstSync.current) {
-      firstSync.current = false;
-      return;
-    }
-    updateMatchList(flatten(data.pages));
-  }, [data, updateMatchList]);
-
-  // 查询条件变化：重新加载第一页。首屏用服务端数据；已登录（有关注状态）或赔率格式不同于默认时立即刷新一次
-  const dataKey = data.key;
-  useEffect(() => {
-    if (dataKey === key && !isLogin && oddsType() === 1) return;
-    void fetchPages([1]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, isLogin]);
+    if (loading) void fetchPages([1]);
+  }, [loading, key, fetchPages]);
 
   /**
    * 定时刷新：只刷新屏幕上看得到的页（h5 还会固定刷新最后一页，用来更新总页数；
    * 总页数在加载下一页时自然会拿到，这里省掉）。列表是空的就刷新第一页，等新赛事出现
    */
   const refetchVisible = useCallback(async () => {
+    if (loading) return true;
     const rows = document.querySelectorAll<HTMLElement>(".accordContainer[data-page]");
     const visible = new Set<number>();
     rows.forEach((el) => {
@@ -140,17 +126,16 @@ function useMatchPages(initialPage: MatchListPage | null, initialQuery: MatchQue
     if (rows.length === 0) visible.add(1);
     if (visible.size === 0) return true;
     return fetchPages([...visible]);
-  }, [fetchPages]);
+  }, [loading, fetchPages]);
 
-  // 滚球、串关 5 秒，其余 10 秒；后台暂停、回前台补刷、失败退避、防重叠见 usePolling
-  const refetchNow = usePolling(refetchVisible, [1, 2].includes(query.type) ? 5000 : 10000, { enabled: !loading, resetKey: key });
+  // 滚球、串关 5 秒，其余 10 秒；后台暂停、回前台补刷、失败退避、防重叠、关注后刷新见 usePolling
+  const fast = query.type === PlayType.Live || query.type === PlayType.Parlay;
+  const refetchNow = usePolling(refetchVisible, fast ? 5000 : 10000, { enabled: !loading, resetKey: key, refetchSignal: refetchSeq });
 
-  // 关注 / 取消关注后稍等一下再刷新
+  // 服务端首屏是未登录、默认赔率格式的数据：已登录（有关注状态）或赔率格式不同时刷新一次
   useEffect(() => {
-    if (!refetchSeq) return;
-    const t = setTimeout(() => void refetchNow(), 300);
-    return () => clearTimeout(t);
-  }, [refetchSeq, refetchNow]);
+    if (isLogin || oddsType() !== 1) void refetchNow();
+  }, [isLogin, refetchNow]);
 
   const hasNextPage = !loading && lastPage < data.totalPage;
   const loadMore = useCallback(async () => {
@@ -160,7 +145,8 @@ function useMatchPages(initialPage: MatchListPage | null, initialQuery: MatchQue
     setLoadingMore(false);
   }, [hasNextPage, loadingMore, fetchPages, lastPage]);
 
-  return { loading, hasNextPage, loadMore };
+  const lists = useMemo(() => flatten(data.pages), [data.pages]);
+  return { lists, loading, hasNextPage, loadMore };
 }
 
 /**
@@ -198,7 +184,8 @@ const MatchRow = memo(
   (a, b) => a.item.sig === b.item.sig && a.expanded === b.expanded && a.type === b.type && a.onToggle === b.onToggle,
 );
 
-function Skeleton() {
+/** 列表加载中的骨架（首屏数据到达前也用它） */
+export function MatchSkeleton() {
   return (
     <div style={{ width: "100%", padding: "0 10px" }}>
       {Array.from({ length: 15 }, (_, i) => (
@@ -209,12 +196,11 @@ function Skeleton() {
 }
 
 /** 赛事列表，对应 h5 SportsList/components/Lists（h5 用 react-virtualized，这里用 content-visibility 减少屏幕外的渲染开销） */
-export function MatchList({ initialPage, initialQuery }: { initialPage: MatchListPage | null; initialQuery: MatchQuery }) {
-  const lists = useSports((s) => s.lists);
+export function MatchList() {
   const orderBy = useSports((s) => s.query.orderBy);
   const type = useSports((s) => s.query.type);
   const showAll = useSports((s) => s.showAll);
-  const { loading, hasNextPage, loadMore } = useMatchPages(initialPage, initialQuery);
+  const { lists, loading, hasNextPage, loadMore } = useMatchPages();
 
   const rows = useMemo(() => buildRows(lists, orderBy), [lists, orderBy]);
 
@@ -252,7 +238,7 @@ export function MatchList({ initialPage, initialQuery }: { initialPage: MatchLis
     return () => observer.disconnect();
   }, [hasNextPage, loadMore, rows.length]);
 
-  if (loading) return <Skeleton />;
+  if (loading) return <MatchSkeleton />;
 
   if (rows.length === 0) {
     return (

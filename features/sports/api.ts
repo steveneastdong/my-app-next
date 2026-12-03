@@ -1,26 +1,24 @@
 "use client";
 
 import { post } from "@/lib/h5/request";
-import type { MatchItem, MatchListPage, MatchQuery, OnSaleLeague, Statistics } from "./types";
+import { sportsRequests, type ApiRequest } from "./shared";
+import type { MatchQuery, OnSaleLeague } from "./types";
 
 /** 用户设置的赔率格式，对应 h5 localStorage oddsType */
 export const oddsType = () => Number(localStorage.getItem("oddsType") || 1);
 
-/** 去掉空值，对应 h5 utils filterParams */
-function compact<T extends object>(obj: T) {
-  return Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== null && v !== undefined && v !== "")) as Partial<T>;
-}
+/** 浏览器端发起共用定义里的请求 */
+const send = <T>({ path, body }: ApiRequest<T>, signal?: AbortSignal) => post<T>(path, body, { signal });
 
 /** 赛事统计（各分类、各运动的赛事数量） */
-export const getMatchStatistical = () => post<Statistics>("/v1/match/statistical", {});
+export const getMatchStatistical = () => send(sportsRequests.statistical());
 
 /** 赛事列表 */
-export const getMatchList = (query: Partial<MatchQuery> & { page?: number; current?: number }, signal?: AbortSignal) =>
-  post<MatchListPage>("/v1/match/getList", { ...compact(query), oddsFormat: oddsType() }, { signal });
+export const getMatchList = (query: Partial<MatchQuery> & { current?: number }, signal?: AbortSignal) =>
+  send(sportsRequests.list(query, oddsType()), signal);
 
 /** 首页置顶的热门赛事 */
-export const getConfigHotMatchList = (userName: string | null) =>
-  post<MatchItem[]>("/v1/match/getHotMatchList", { userName, oddsType: oddsType() });
+export const getConfigHotMatchList = (userName: string | null) => send(sportsRequests.hot(userName, oddsType()));
 
 /** 关注 / 取消关注 */
 export const postMatchSubscribe = (params: { matchId: number; sportId: number; isSubscribe: boolean; type: number; userName: string | null }) =>

@@ -1,3 +1,4 @@
+import { SportId } from "./constants";
 import type { MarketGroup, ScoreGroup } from "./types";
 
 /** 取某个时段（及比分类型）的比分，对应 h5 utils getCurrentSc */
@@ -32,4 +33,4 @@ export const endOfDay = (ts: number) => new Date(ts).setHours(23, 59, 59, 999);
 
 /** 运动名，斯诺克在 h5 里写死为 Bida */
 export const sportName = (sports: Record<string, string> | undefined, sid?: number | null) =>
-  sid == null ? "" : sid === 16 ? "Bida" : sports?.[sid] ?? "";
+  sid == null ? "" : sid === SportId.Snooker ? "Bida" : sports?.[sid] ?? "";

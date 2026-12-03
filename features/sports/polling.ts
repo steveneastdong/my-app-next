@@ -11,9 +11,14 @@ const MAX_BACKOFF = 60_000;
  * - 上一次还没返回时不发下一次
  * - task 返回 false（或抛错）算失败，间隔翻倍直到 60 秒，成功后恢复正常间隔
  * 首次在 interval 之后执行（首屏一般已有服务端数据）；需要立即刷新时调用返回的 runNow。
- * resetKey 变化时重新计时（比如切换查询条件后刚加载过，不必马上再刷）
+ * resetKey 变化时重新计时（比如切换查询条件后刚加载过，不必马上再刷）。
+ * refetchSignal 变化（非 0）时稍等 300 毫秒立即刷新一次，用于关注等操作后（给后端留出处理时间，与 h5 一致）
  */
-export function usePolling(task: () => Promise<boolean>, interval: number, { enabled = true, resetKey = "" }: { enabled?: boolean; resetKey?: string } = {}) {
+export function usePolling(
+  task: () => Promise<boolean>,
+  interval: number,
+  { enabled = true, resetKey = "", refetchSignal = 0 }: { enabled?: boolean; resetKey?: string; refetchSignal?: number } = {},
+) {
   const taskRef = useRef(task);
   useEffect(() => {
     taskRef.current = task;
@@ -62,6 +67,12 @@ export function usePolling(task: () => Promise<boolean>, interval: number, { ena
       schedule.current = () => {};
     };
   }, [enabled, interval, runNow]);
+
+  useEffect(() => {
+    if (!refetchSignal) return;
+    const t = setTimeout(() => void runNow(), 300);
+    return () => clearTimeout(t);
+  }, [refetchSignal, runNow]);
 
   return runNow;
 }

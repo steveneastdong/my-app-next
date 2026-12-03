@@ -15,8 +15,28 @@ export const PlayType = {
   Today: 3,
   Early: 4,
   Outright: 7,
+  /** 热门赛事卡片上关注时用的类型 */
+  Hot: 10,
   Favorite: 200,
 } as const;
+
+/** 逻辑里用到的运动 id */
+export const SportId = {
+  Football: 1,
+  IceHockey: 2,
+  Basketball: 3,
+  AmericanFootball: 6,
+  Cricket: 14,
+  Snooker: 16,
+  ESportsBasketball: 178,
+  Formula1: 92,
+  /** “虚拟体育”“电竞”在导航里合并成的一项（不是真实运动） */
+  VirtualGroup: 10000,
+  EsportsGroup: 10001,
+} as const;
+
+/** 比赛时钟倒着走的运动（篮球、冰球等） */
+export const COUNTDOWN_SIDS: number[] = [SportId.IceHockey, SportId.Basketball, SportId.ESportsBasketball, SportId.AmericanFootball];
 
 export interface StatTab {
   id: number;
@@ -94,10 +114,16 @@ export function sportOptions(sid: number, pe?: number) {
   return [1001, 177001, 2001];
 }
 
-/** 热门赛事只看让球，它的时段白名单比列表少几项 */
+/**
+ * 热门赛事不包含的运动：F1、飞镖、台球（Pool）、五人足球（与 h5 一致）。
+ * 玩法、时段编号的千位以上就是运动 id（如 92001 → 92），据此从列表的白名单里去掉
+ */
+const HOT_EXCLUDED_SIDS = [92, 20, 78, 17];
+const notHotExcluded = (code: number) => !HOT_EXCLUDED_SIDS.includes(Math.floor(code / 1000));
+
+/** 热门赛事只看让球，时段白名单为列表的去掉上面几个运动 */
 export function hotSportOptions(sid: number, pe?: number) {
-  if (!ROLLING_SIDS.includes(sid)) return [178001, 3001, 4001, 8001, 18001, 19001, 5001, 13001, 51001, 15001, 47001, 6001, 7001, 16001, 24001, 14001];
-  return sportOptions(sid, pe);
+  return ROLLING_SIDS.includes(sid) ? sportOptions(sid, pe) : NON_ROLLING_OPTIONS.filter(notHotExcluded);
 }
 
 /** 显示三列（让球 / 大小 / 独赢）的运动 */
@@ -112,7 +138,7 @@ export const MTY_1X2 = [1005, 177003, 3004, 178003];
 /** 角球 */
 export const MTY_CORNER = [1010];
 /** 热门赛事的让球玩法 */
-export const HOT_MTY_HANDICAP = MTY_HANDICAP.slice(0, 19);
+export const HOT_MTY_HANDICAP = MTY_HANDICAP.filter(notHotExcluded);
 
 const CHAP = "Cược chấp";
 const CHAP2 = "Cược Chấp";
@@ -142,7 +168,7 @@ export const PLATE_SCORE_SID = [5, 13, 51];
 export const ROUND_SCORE_SID = [15, 47];
 export const SPECIAL_SCORE_SID = [5, 13, 51, 15, 47];
 /** 显示发球方的运动 */
-export const FIRST_PLAY_TEAM_SID = [13, 15, 4, 2, 14, 2, 47, 6, 16, 51, 5, 7];
+export const FIRST_PLAY_TEAM_SID = [13, 15, 4, 2, 14, 47, 6, 16, 51, 5, 7];
 
 const BO = (...n: number[]) => Object.fromEntries(n.map((x) => [String(x), `BO${x}`]));
 /** 赛制简称（BO3 等） */

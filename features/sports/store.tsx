@@ -3,7 +3,11 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { createStore, useStore, type StoreApi } from "zustand";
 import { DEFAULT_QUERY } from "./constants";
-import type { MatchItem, MatchQuery, SportsLanguage, Statistics } from "./types";
+import { pickSportId } from "./shared";
+import type { MatchListPage, MatchQuery, SportsLanguage, Statistics } from "./types";
+
+/** 已加载的赛事分页；key 是这些数据对应的查询条件（与当前条件不同时表示正在加载） */
+export type MatchData = { key: string; pages: Map<number, MatchListPage>; totalPage: number };
 
 /**
  * 体育列表的状态，对应 h5 stores/sports。
@@ -12,10 +16,7 @@ import type { MatchItem, MatchQuery, SportsLanguage, Statistics } from "./types"
  */
 export interface SportsState {
   query: MatchQuery;
-  /** 当前列表（所有已加载页合并后） */
-  lists: MatchItem[];
-  /** 上一次的列表，用来对比赔率涨跌，3 秒后清空 */
-  prevLists: MatchItem[];
+  matchData: MatchData;
   statistics: Statistics | null;
   /** 是否全部展开 */
   showAll: boolean;
@@ -29,8 +30,17 @@ export interface SportsState {
 }
 
 export interface SportsActions {
-  updateQuery: (patch: Partial<MatchQuery>) => void;
-  updateMatchList: (list: MatchItem[]) => void;
+  /** 切换大分类：运动按统计选有赛事的，清空日期和联赛 */
+  selectType: (type: number) => void;
+  /** 切换运动，清空日期和联赛 */
+  selectSport: (sportId: number) => void;
+  /** 选择“虚拟体育 / 电竞”这类合并项：同时查多个运动 */
+  selectSportGroup: (sportIds: number[]) => void;
+  /** 按日期筛选（null 为全部），清空联赛 */
+  setDateRange: (beginTime: number | null, endTime: number | null) => void;
+  setLeagueIds: (leagueIds: number[]) => void;
+  setOrderBy: (orderBy: 0 | 1) => void;
+  setMatchData: (update: (prev: MatchData) => MatchData) => void;
   setStatistics: (s: Statistics) => void;
   toggleShowAll: () => void;
   refetchNow: () => void;
@@ -40,33 +50,42 @@ export interface SportsActions {
 
 export type SportsStore = SportsState & SportsActions;
 
+/** 换分类、换运动时一并清空的筛选 */
+const RESET_FILTERS = { beginTime: null, endTime: null, leagueIds: [] } satisfies Partial<MatchQuery>;
 
 function createSportsStore(init: Partial<SportsState>) {
-  let clearTimer: ReturnType<typeof setTimeout> | undefined;
-  return createStore<SportsStore>()((set) => ({
-    query: DEFAULT_QUERY,
-    lists: [],
-    prevLists: [],
-    statistics: null,
-    showAll: true,
-    refetchSeq: 0,
-    leaguesTotal: 0,
-    leagueFilterOpen: false,
-    language: null,
-    ...init,
+  return createStore<SportsStore>()((set) => {
+    const patchQuery = (patch: Partial<MatchQuery>) => set((s) => ({ query: { ...s.query, ...patch } }));
 
-    updateQuery: (patch) => set((s) => ({ query: { ...s.query, ...patch } })),
-    updateMatchList: (list) => {
-      clearTimeout(clearTimer);
-      clearTimer = setTimeout(() => set({ prevLists: [] }), 3000);
-      set((s) => ({ lists: list, prevLists: s.lists }));
-    },
-    setStatistics: (statistics) => set({ statistics }),
-    toggleShowAll: () => set((s) => ({ showAll: !s.showAll })),
-    refetchNow: () => set((s) => ({ refetchSeq: s.refetchSeq + 1 })),
-    setLeaguesTotal: (leaguesTotal) => set({ leaguesTotal }),
-    setLeagueFilterOpen: (leagueFilterOpen) => set({ leagueFilterOpen }),
-  }));
+    return {
+      query: DEFAULT_QUERY,
+      matchData: { key: "", pages: new Map(), totalPage: 0 },
+      statistics: null,
+      showAll: true,
+      refetchSeq: 0,
+      leaguesTotal: 0,
+      leagueFilterOpen: false,
+      language: null,
+      ...init,
+
+      selectType: (type) =>
+        set((s) => {
+          const first = s.statistics?.sl.find((el) => el.ty === type)?.ssl[0]?.sid || 1;
+          return { query: { ...s.query, ...RESET_FILTERS, type, sportId: pickSportId(s.statistics, type, first), leagueId: null } };
+        }),
+      selectSport: (sportId) => patchQuery({ ...RESET_FILTERS, sportId, sportIds: [] }),
+      selectSportGroup: (sportIds) => patchQuery({ ...RESET_FILTERS, sportId: null, sportIds }),
+      setDateRange: (beginTime, endTime) => patchQuery({ beginTime, endTime, leagueIds: [] }),
+      setLeagueIds: (leagueIds) => patchQuery({ leagueIds }),
+      setOrderBy: (orderBy) => patchQuery({ orderBy }),
+      setMatchData: (update) => set((s) => ({ matchData: update(s.matchData) })),
+      setStatistics: (statistics) => set({ statistics }),
+      toggleShowAll: () => set((s) => ({ showAll: !s.showAll })),
+      refetchNow: () => set((s) => ({ refetchSeq: s.refetchSeq + 1 })),
+      setLeaguesTotal: (leaguesTotal) => set({ leaguesTotal }),
+      setLeagueFilterOpen: (leagueFilterOpen) => set({ leagueFilterOpen }),
+    };
+  });
 }
 
 const SportsContext = createContext<StoreApi<SportsStore> | null>(null);
@@ -80,11 +99,4 @@ export function useSports<T>(selector: (s: SportsStore) => T): T {
   const store = useContext(SportsContext);
   if (!store) throw new Error("useSports 必须在 SportsStoreProvider 内使用");
   return useStore(store, selector);
-}
-
-/** 取 store 本身（在事件回调里读最新状态用） */
-export function useSportsApi() {
-  const store = useContext(SportsContext);
-  if (!store) throw new Error("useSportsApi 必须在 SportsStoreProvider 内使用");
-  return store;
 }

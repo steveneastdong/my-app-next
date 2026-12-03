@@ -1,8 +1,12 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { serverPost } from "@/lib/h5/server";
-import { DEFAULT_QUERY, SPORTS_ORDER } from "./constants";
+import { DEFAULT_QUERY } from "./constants";
+import { pickSportId, sportsRequests, type ApiRequest } from "./shared";
 import type { MatchItem, MatchListPage, MatchQuery, SportsLanguage, Statistics } from "./types";
+
+/** 服务端发起共用定义里的请求，失败返回 null */
+const send = <T>({ path, body }: ApiRequest<T>) => serverPost<T>(path, body);
 
 /**
  * 语言文件（运动名、比赛阶段名等），对应 h5 auth-context 里的 fbLanguageFile。
@@ -15,14 +19,6 @@ export async function getSportsLanguage(): Promise<SportsLanguage | null> {
 
   const data = await serverPost<Record<string, Record<string, string>>>("/v1/match/language/codeName", { sourceType: 1 });
   return data ? { sports: data.sports ?? {}, matchPeriod: data.matchPeriod ?? {}, matchStatus: data.matchStatus ?? {} } : null;
-}
-
-/** 与 h5 NavBar 一致：当前运动在该分类下没有赛事时，换成排序最靠前的有赛事的运动 */
-function pickSportId(statistics: Statistics | null, type: number, sportId: number) {
-  const ssl = statistics?.sl.find((el) => el.ty === type)?.ssl ?? [];
-  if (ssl.some((el) => el.sid === sportId && el.c > 0)) return sportId;
-  const active = new Set(ssl.filter((el) => el.c > 0).map((el) => el.sid));
-  return SPORTS_ORDER.find((sid) => active.has(sid)) ?? sportId;
 }
 
 export type SportsInitial = {
@@ -43,16 +39,11 @@ export async function getSportsInitial(): Promise<SportsInitial> {
   cacheLife("seconds");
   cacheTag("h5-sports");
 
-  const [statistics, hot] = await Promise.all([
-    serverPost<Statistics>("/v1/match/statistical", {}),
-    serverPost<MatchItem[]>("/v1/match/getHotMatchList", { userName: null, oddsType: 1 }),
-  ]);
+  // 服务端是未登录视角，赔率格式用默认值
+  const [statistics, hot] = await Promise.all([send(sportsRequests.statistical()), send(sportsRequests.hot(null, 1))]);
 
   const query: MatchQuery = { ...DEFAULT_QUERY, sportId: pickSportId(statistics, DEFAULT_QUERY.type, DEFAULT_QUERY.sportId ?? 1) };
-  const { beginTime, endTime, ...rest } = query;
-  const firstPage = statistics
-    ? await serverPost<MatchListPage>("/v1/match/getList", { ...rest, ...(beginTime ? { beginTime } : {}), ...(endTime ? { endTime } : {}), page: 1 })
-    : null;
+  const firstPage = statistics ? await send(sportsRequests.list({ ...query, page: 1 }, query.oddsFormat)) : null;
 
   return { query, statistics, firstPage, hot };
 }

@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getMatchList } from "./api";
-import { ScrollChar, SearchInput } from "./league-filter";
+import { groupByFirstChar, ScrollChar, SearchInput, useLetterIndex } from "./letter-index";
+import { queryKey } from "./shared";
 import { useSports } from "./store";
 import type { MatchItem } from "./types";
 import styles from "./champion.module.scss";
@@ -14,13 +15,17 @@ export function Champion() {
   const query = useSports((s) => s.query);
   const [list, setList] = useState<MatchItem[]>([]);
   const [search, setSearch] = useState("");
-  const [current, setCurrent] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
-  const lockScroll = useRef(false);
 
+  // 只在查询条件的值变化时重新请求
+  const key = queryKey(query);
+  const queryRef = useRef(query);
+  useEffect(() => {
+    queryRef.current = query;
+  });
   useEffect(() => {
     let cancelled = false;
-    getMatchList({ ...query, current: 1, size: 50 })
+    getMatchList({ ...queryRef.current, current: 1, size: 50 })
       .then((res) => {
         if (!cancelled && res.code === 0) setList(res.data?.list ?? []);
       })
@@ -28,46 +33,26 @@ export function Champion() {
     return () => {
       cancelled = true;
     };
-  }, [query]);
+  }, [key]);
 
   const groups = useMemo(() => {
     const keyword = search.toLowerCase();
-    const result: { firstChar: string; list: MatchItem[] }[] = [];
-    for (const el of list) {
-      if (!el.nm?.toLowerCase().includes(keyword)) continue;
-      const g = result.find((x) => x.firstChar === el.firstChar);
-      if (g) g.list.push(el);
-      else result.push({ firstChar: el.firstChar ?? "", list: [el] });
-    }
-    return result;
+    return groupByFirstChar(
+      list.filter((el) => el.nm?.toLowerCase().includes(keyword)),
+      (el) => el.firstChar ?? "",
+    );
   }, [list, search]);
 
   const chars = groups.map((g) => g.firstChar);
-  const currentChar = chars.includes(current) ? current : chars[0] ?? "";
-
   // 滚动时高亮当前分组的字母
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const onScroll = () => {
-      if (lockScroll.current) return;
-      let hit = "";
-      el.querySelectorAll<HTMLElement>("[data-first-char]").forEach((s) => {
-        if (s.offsetTop - el.scrollTop <= 30) hit = s.dataset.firstChar ?? "";
-      });
-      if (hit) setCurrent(hit);
-    };
-    el.addEventListener("scroll", onScroll, { passive: true });
-    return () => el.removeEventListener("scroll", onScroll);
-  }, [groups]);
+  const { current: currentChar, highlight } = useLetterIndex(scrollRef, chars, 30);
 
+  /** 点字母跳到该组，跳转后 3 秒内不随滚动改高亮 */
   const pick = (c: string) => {
     const target = document.getElementById(`champion-${c}`);
     if (!target || !scrollRef.current) return;
-    setCurrent(c);
-    lockScroll.current = true;
+    highlight(c, 3000);
     scrollRef.current.scrollTop = target.offsetTop - 85;
-    setTimeout(() => (lockScroll.current = false), 3000);
   };
 
   return (

@@ -8,7 +8,7 @@ import starUnSubscribeSvg from "@/assets/h5/sports/svg/star-unSubscribe.svg";
 import { useHydrated } from "@/lib/h5/hooks";
 import { useSession } from "@/lib/h5/session";
 import { postMatchSubscribe } from "./api";
-import { showByMatchStatus } from "./constants";
+import { COUNTDOWN_SIDS, showByMatchStatus } from "./constants";
 import { useSports } from "./store";
 import type { MatchItem } from "./types";
 import { formatBeginTime } from "./utils";
@@ -26,7 +26,7 @@ export function useMatchTimer(item: MatchItem) {
   const { play } = showByMatchStatus(item.ms);
   const mc = item.mc;
   const second = mc?.s;
-  const countDown = [2, 3, 178, 6].includes(item.sid);
+  const countDown = COUNTDOWN_SIDS.includes(item.sid);
   const running = !!(play && second && mc?.r);
   // 以拿到数据的时刻为起点计算走了多少秒；比赛时钟变化时重新开始
   const [tick, setTick] = useState({ key: "", elapsed: 0 });

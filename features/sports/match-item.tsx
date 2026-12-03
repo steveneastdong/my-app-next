@@ -4,18 +4,14 @@ import { useMemo, useRef, type ReactNode } from "react";
 import animationIcon from "@/assets/h5/sports/img/SportsList/animation.png";
 import animationGreyIcon from "@/assets/h5/sports/img/SportsList/animation-grey.png";
 import cornerKickIcon from "@/assets/h5/sports/img/SportsList/cornerKick.png";
-import downIcon from "@/assets/h5/sports/img/SportsList/down.png";
 import halfScoreIcon from "@/assets/h5/sports/img/SportsList/halfScore.png";
 import liveIcon from "@/assets/h5/sports/img/SportsList/live-video.png";
 import liveGreyIcon from "@/assets/h5/sports/img/SportsList/live-video-grey.png";
 import neutralIcon from "@/assets/h5/sports/img/SportsList/neutral.png";
-import lockIcon from "@/assets/h5/sports/img/SportsList/od-lock.png";
 import rightPolygon from "@/assets/h5/sports/img/SportsList/rightPolygon.png";
 import singleTriangle from "@/assets/h5/sports/img/SportsList/singleTriangle.png";
 import starIcon from "@/assets/h5/sports/img/SportsList/star.png";
 import starNoSubscribeIcon from "@/assets/h5/sports/img/SportsList/starNoSubscribe.png";
-import upIcon from "@/assets/h5/sports/img/SportsList/up.png";
-import { useAddBet, useIsSelected } from "@/features/betting/add-bet";
 import {
   COMPANY_LOGO,
   CRICKET_FORMAT,
@@ -25,20 +21,23 @@ import {
   MTY_CORNER,
   MTY_HANDICAP,
   MTY_TOTAL,
+  PlayType,
   PLATE_SCORE_SID,
   ROUND_SCORE_SID,
   showByMatchStatus,
   SPECIAL_SCORE_SID,
   SPORT_PERIOD,
+  SportId,
   sportOptions,
   THREE_COL,
   TITLE_FIRST,
   TITLE_SECOND,
 } from "./constants";
-import { useMatchTimer, useToggleSubscribe } from "./hooks";
+import { useToggleSubscribe } from "./hooks";
+import { LockCell, MatchTimer, OddsButton, type OddsClasses } from "./odds-cell";
 import { useSports } from "./store";
 import type { Market, MarketGroup, MatchItem } from "./types";
-import { getCurrentSc, getMks } from "./utils";
+import { getCurrentSc } from "./utils";
 
 /** 联赛名条 + 展开收起箭头，对应 h5 Lists/ItemHeader */
 export function ItemHeader({ item, expanded }: { item: MatchItem; expanded: boolean }) {
@@ -57,16 +56,7 @@ export function ItemHeader({ item, expanded }: { item: MatchItem; expanded: bool
   );
 }
 
-/** 比赛阶段 + 计时 / 开赛时间 */
-export function MatchTimer({ item }: { item: MatchItem }) {
-  const { matchPeriod, matchTime } = useMatchTimer(item);
-  return (
-    <div className="league-time">
-      {matchPeriod && <div>{matchPeriod}</div>}
-      {matchTime && <div className={`league-time-right${matchTime.length > 5 ? " league-time-right-long" : ""}`}>{matchTime}</div>}
-    </div>
-  );
-}
+const TIMER_CLASSES = { root: "league-time", right: "league-time-right", long: "league-time-right-long" };
 
 /**
  * 横向滑动的赔率区。h5 用 Swiper（滚动条模块）；列表不做虚拟滚动后每张卡片一个 Swiper 实例太重，
@@ -104,79 +94,33 @@ function OddsSlider({ slides, perView }: { slides: ReactNode[]; perView: number 
 
 type OddsColumn = Omit<MarketGroup, "mty" | "pe"> & { mty?: number; pe?: number; nm: string; mks: Market[] };
 
-/** 按 id 索引上一次的列表；同一个数组只建一次索引 */
-const prevIndexCache = new WeakMap<MatchItem[], Map<number, MatchItem>>();
-function prevIndex(list: MatchItem[]) {
-  let index = prevIndexCache.get(list);
-  if (!index) {
-    index = new Map(list.map((el) => [el.id, el]));
-    prevIndexCache.set(list, index);
-  }
-  return index;
-}
-
-/** 一个赔率格子，已加入投注单的高亮 */
-function OddsCell({ matchId, marketId, ty, onClick, children }: { matchId: number; marketId?: number; ty?: number; onClick: () => void; children: ReactNode }) {
-  const selected = useIsSelected(matchId, marketId, ty);
-  return (
-    <div
-      className={`card-item odds${selected ? " isSelected" : ""}`}
-      onClick={(e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        onClick();
-      }}
-    >
-      {children}
-    </div>
-  );
-}
+const ODDS_CLASSES: OddsClasses = {
+  cell: "card-item odds",
+  selected: "isSelected",
+  content: "odds-item-content",
+  name: "odds-title",
+  number: "odds-number",
+  up: "odds-number-up",
+  down: "odds-number-down",
+  lock: "lock-status",
+  arrow: "change-arrow",
+};
 
 /** 一列玩法（标题 + 两到三个赔率），对应 h5 RenderOp */
 function RenderOp({ item, group }: { item: MatchItem; group: OddsColumn }) {
-  const { mty, nm, mks } = group;
-  // 只订阅这场比赛这一列的上一次赔率（拼成字符串），别的比赛刷新时这里不会跟着重新渲染
-  const prevOdsKey = useSports((s) => {
-    if (mty == null) return "";
-    const found = prevIndex(s.prevLists).get(item.id);
-    return found ? getMks(found.mg, mty).op.map((op) => op?.od ?? "").join(",") : "";
-  });
-  const prevOds = useMemo(() => (prevOdsKey ? prevOdsKey.split(",").map(Number) : null), [prevOdsKey]);
-  const addBet = useAddBet();
   const type = useSports((s) => s.query.type);
-
-  const market = mks[0];
+  const market = group.mks[0];
   return (
     <div className="item-content-right-item">
-      <div className="top-title">{nm}</div>
+      <div className="top-title">{group.nm}</div>
       <div className={`card-item-list${market?.op.length === 3 ? " card-item-list-three" : ""}`}>
-        {market?.op.map((op, idx) => {
-          const prevOd = prevOds?.[idx];
-          const compare = op?.od && prevOd ? Math.sign(op.od - prevOd) : 0;
-          return (
-            <OddsCell
-              key={idx}
-              matchId={item.id}
-              marketId={market.id}
-              ty={op?.ty}
-              onClick={() => {
-                if (market.ss == 1) addBet({ match: item, mg: group, mk: market, op, type });
-              }}
-            >
-              {market.ss == 1 ? (
-                <div className="odds-item-content">
-                  <span className="odds-title">{op.nm}</span>
-                  <span className={`odds-number${compare > 0 ? " odds-number-up" : compare < 0 ? " odds-number-down" : ""}`}>
-                    {op.od === -999 ? <img className="lock-status" src={lockIcon.src} alt="" /> : op.bod?.toFixed(2)}
-                    {compare !== 0 && <img className="change-arrow" src={(compare > 0 ? upIcon : downIcon).src} alt="" />}
-                  </span>
-                </div>
-              ) : (
-                <img className="lock-status" src={lockIcon.src} alt="" />
-              )}
-            </OddsCell>
-          );
-        })}
+        {market?.op.map((op, idx) =>
+          market.ss == 1 && group.mty != null ? (
+            <OddsButton key={idx} match={item} group={group as MarketGroup} market={market} op={op} type={type} classes={ODDS_CLASSES} />
+          ) : (
+            <LockCell key={idx} classes={ODDS_CLASSES} />
+          ),
+        )}
       </div>
     </div>
   );
@@ -192,10 +136,10 @@ function RenderOpWrap({ item }: { item: MatchItem }) {
     const col = (g: MarketGroup | undefined, nm: string): OddsColumn => ({ ...g, nm, mks: g && g.mks.length > 0 ? g.mks : EMPTY_MKS });
 
     const list: OddsColumn[] = [col(find(MTY_HANDICAP), TITLE_FIRST[item.sid] || "Cược chấp")];
-    if (item.sid !== 92) list.push(col(find(MTY_TOTAL), TITLE_SECOND[item.sid] || "Tài Xỉu"));
+    if (item.sid !== SportId.Formula1) list.push(col(find(MTY_TOTAL), TITLE_SECOND[item.sid] || "Tài Xỉu"));
     if (THREE_COL.includes(item.sid)) {
       list.push(col(find(MTY_1X2), "1x2"));
-      if (item.sid === 1) list.push(col(find(MTY_CORNER), "Phạt góc"));
+      if (item.sid === SportId.Football) list.push(col(find(MTY_CORNER), "Phạt góc"));
     }
     return list;
   }, [item]);
@@ -232,7 +176,7 @@ const ScoreItem = ({ icon, className, score }: { icon: string; className: string
 
 /** 全场盘分 / 局分 / 赛制，对应 h5 BottomArea 的 RenderSetScore */
 function SetScore({ item }: { item: MatchItem }) {
-  if (item.sid === 14) {
+  if (item.sid === SportId.Cricket) {
     return (
       <div>
         <div className="bottom-control-item-wrap">
@@ -276,7 +220,7 @@ function SetScore({ item }: { item: MatchItem }) {
 function BottomArea({ item, sportId }: { item: MatchItem; sportId: number | null }) {
   const hasAnimation = !!item.as?.length;
   const isNeutral = item.ne === 1;
-  const halfScore = getCurrentSc(item.nsg, sportId === 3 ? 3003 : sportId === 6 ? 6003 : 1002, 5);
+  const halfScore = getCurrentSc(item.nsg, sportId === SportId.Basketball ? 3003 : sportId === SportId.AmericanFootball ? 6003 : 1002, 5);
   const cornerKickScore = getCurrentSc(item.nsg, 1000, 6);
   const hasLeftLine = hasAnimation || isNeutral || !!halfScore || !!cornerKickScore;
   const periodScores = sportId != null && SPORT_PERIOD[sportId] ? SPORT_PERIOD[sportId].map((pe) => getCurrentSc(item.nsg, pe)).filter((s) => !!s) : [];
@@ -329,7 +273,7 @@ export function ItemContent({ item, onDetail }: { item: MatchItem; onDetail: () 
     ? item.nsg?.length
       ? item.nsg[item.nsg.length - 1]?.sc
       : null
-    : item.sid === 14
+    : item.sid === SportId.Cricket
       ? getCurrentSc(item.nsg, `${sportId}001`, 19)
       : getCurrentSc(item.nsg, `${sportId ?? 1}001`, 5);
   const hasVideo = !!item.vs?.have;
@@ -350,8 +294,8 @@ export function ItemContent({ item, onDetail }: { item: MatchItem; onDetail: () 
       <div className="item-content-title">
         <div className="league-collect">
           <img className="league-collect-img" src={(item.subscribe ? starIcon : starNoSubscribeIcon).src} alt="" onClick={(e) => toggleSubscribe(e, item, type)} />
-          <MatchTimer item={item} />
-          {hasVideo && <img className="league-img" src={(type === 1 || elementShow.play ? liveIcon : liveGreyIcon).src} alt="" />}
+          <MatchTimer item={item} classes={TIMER_CLASSES} />
+          {hasVideo && <img className="league-img" src={(type === PlayType.Live || elementShow.play ? liveIcon : liveGreyIcon).src} alt="" />}
         </div>
       </div>
 
