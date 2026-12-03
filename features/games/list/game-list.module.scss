@@ -56,3 +56,23 @@
 .sentinel {
     height: 1PX;
 }
+
+.status {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    font-size: 26px;
+    color: #7181b9;
+
+    button {
+        padding: 8px 28px;
+        font-size: 26px;
+        color: #fff;
+        cursor: pointer;
+        background: #35c0ff;
+        border: 0;
+        border-radius: 30px;
+    }
+}

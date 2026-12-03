@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { fileUrl } from "@/lib/h5/files";
 import { CATEGORY_ORDER } from "../core/build-games";
 import { useGames } from "../core/context";
@@ -13,28 +13,41 @@ import styles from "./sections.module.scss";
  * 厂商入口图：图片加载完成前显示骨架闪烁（对应 h5 ProgressiveImage + Skeleton）。
  * 纯 CSS 实现：骨架在底层，图片盖在上面，图片加载完自然盖住骨架。
  * 不依赖 JS 判断加载状态，服务端返回的 HTML 里就是完整图片，脚本加载前也能显示。
+ *
+ * 有站内页面的厂商（href）渲染成链接，Next 会提前预取目标页面；没有二级列表的厂商点击后直接进入游戏（onEnter）。
  */
-function SupplierTile({ item, onClick }: { item: GameSupplier; onClick: () => void }) {
-  const maintenance = item.status === 0;
+function SupplierTile({ item, href, onEnter }: { item: GameSupplier; href?: string; onEnter: () => void }) {
+  const cover = <img className={styles.cover} src={fileUrl(item.icon)} alt="" />;
 
+  if (item.status === 0) {
+    return (
+      <div className={`${styles.item} ${styles.maintenance}`}>
+        {cover}
+        <div className={styles.btnMaintenance} />
+      </div>
+    );
+  }
+  if (href) {
+    return (
+      <Link className={styles.item} href={href} aria-label={item.name}>
+        {cover}
+      </Link>
+    );
+  }
   return (
-    <div className={`${styles.item} ${maintenance ? styles.maintenance : ""}`} onClick={maintenance ? undefined : onClick}>
-      <img className={styles.cover} src={fileUrl(item.icon)} alt="" />
-      {maintenance && <div className={styles.btnMaintenance} />}
+    <div className={styles.item} onClick={onEnter}>
+      {cover}
     </div>
   );
 }
 
 function Section({ item, category }: { item: GameCategoryData; category: GameCategory }) {
-  const router = useRouter();
   const { enterGame } = useGameEntry();
 
-  const handleClick = (el: GameSupplier) => {
-    if (isSelfSports(el)) router.push("/sports");
-    else if (hasSubList(el)) router.push(gameListHref(category, el.key));
-    // 没有二级列表：直接进入游戏
-    else void enterGame({ item: { casinoName: el.platform, gameCode: el.gameCode, gameType: el.gameType, gameCategory: el.gameCategory } });
-  };
+  /** 站内页面的地址：自营体育去体育首页，有二级列表的去厂商列表；其余没有站内页面 */
+  const hrefOf = (el: GameSupplier) => (isSelfSports(el) ? "/sports" : hasSubList(el) ? gameListHref(category, el.key) : undefined);
+  const enter = (el: GameSupplier) =>
+    void enterGame({ item: { casinoName: el.platform, gameCode: el.gameCode, gameType: el.gameType, gameCategory: el.gameCategory } });
 
   return (
     <div className={styles.section}>
@@ -45,7 +58,7 @@ function Section({ item, category }: { item: GameCategoryData; category: GameCat
       </div>
       <div className={styles.list}>
         {item.items.map((el) => (
-          <SupplierTile key={el.key} item={el} onClick={() => handleClick(el)} />
+          <SupplierTile key={el.key} item={el} href={hrefOf(el)} onEnter={() => enter(el)} />
         ))}
       </div>
     </div>

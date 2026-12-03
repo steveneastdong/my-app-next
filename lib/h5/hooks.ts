@@ -48,3 +48,13 @@ export function useFallbackData<T>(
   if (initial !== null) return initial;
   return fetched?.key === key ? fetched.data : null;
 }
+
+/** 防抖后的值：value 停止变化 delay 毫秒后才更新（搜索框输入用，避免每敲一个字就请求一次） */
+export function useDebounced<T>(value: T, delay: number): T {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const t = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(t);
+  }, [value, delay]);
+  return debounced;
+}

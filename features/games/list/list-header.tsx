@@ -1,25 +1,29 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import backSvg from "@/assets/h5/common/svg/back.svg";
 import iconMenu from "@/assets/h5/common/svg/icon-menu.svg";
 import searchSvg from "@/assets/h5/common/svg/search.svg";
 import { fileUrl } from "@/lib/h5/files";
 import { useLockBodyScroll } from "@/lib/h5/hooks";
-import type { GameCategoryData } from "../core/types";
+import { gameListHref } from "../core/shared";
+import type { GameCategory, GameCategoryData, GameSupplier } from "../core/types";
 import { useGameQuery } from "./list-query";
 import styles from "./list-header.module.scss";
 
-/** 切换厂商的全屏菜单 */
-function MenuOverlay({
-  category,
-  onClose,
-  onChange,
-}: {
-  category: GameCategoryData;
-  onClose: () => void;
-  onChange: (key: string) => void;
-}) {
+function SupplierCard({ item }: { item: GameSupplier }) {
+  return (
+    <div className={styles.inner}>
+      <div className={styles.logo}>
+        <img src={fileUrl(item.logo)} alt="logo" />
+      </div>
+      <div className={styles.name}>{item.name}</div>
+    </div>
+  );
+}
+
+function MenuOverlay({ categoryId, category, onClose }: { categoryId: GameCategory; category: GameCategoryData; onClose: () => void }) {
   useLockBodyScroll();
 
   return (
@@ -32,15 +36,16 @@ function MenuOverlay({
           <div>
             {category.items.map((el) => (
               <div className={styles.item} key={el.key}>
-                <div className={el.status === 0 ? styles.maintenance : styles.inner} onClick={() => el.status !== 0 && onChange(el.key)}>
-                  <div className={styles.inner}>
-                    <div className={styles.logo}>
-                      <img src={fileUrl(el.logo)} alt="logo" />
-                    </div>
-                    <div className={styles.name}>{el.name}</div>
+                {el.status === 0 ? (
+                  <div className={styles.maintenance}>
+                    <SupplierCard item={el} />
+                    <div className={styles.btnMaintenance} />
                   </div>
-                  {el.status === 0 && <div className={styles.btnMaintenance} />}
-                </div>
+                ) : (
+                  <Link className={styles.inner} href={gameListHref(categoryId, el.key)} onClick={onClose}>
+                    <SupplierCard item={el} />
+                  </Link>
+                )}
               </div>
             ))}
           </div>
@@ -53,16 +58,16 @@ function MenuOverlay({
 /** 游戏列表页顶部：分类头图、返回、切换厂商、搜索。对应 h5 pages/game/List/components/Header */
 export function ListHeader({ keywords, onKeywordsChange }: { keywords: string; onKeywordsChange: (v: string) => void }) {
   const [showMenu, setShowMenu] = useState(false);
-  const { goBack, switchSupplier, currentCategory, currentSupplier } = useGameQuery();
+  const { category, currentCategory, currentSupplier } = useGameQuery();
 
   return (
     <>
       <div className={styles.header}>
         <div className={styles.main} style={{ backgroundImage: currentCategory?.banner ? `url(${currentCategory.banner})` : undefined }}>
           <div className={styles.inner}>
-            <a className={styles.backwards} onClick={goBack} aria-label="Quay lại">
+            <Link className={styles.backwards} href="/games" aria-label="Quay lại">
               <img src={backSvg.src} alt="" />
-            </a>
+            </Link>
             <a className={styles.more} onClick={() => setShowMenu(true)} aria-label="Menu">
               <img src={iconMenu.src} alt="" />
             </a>
@@ -76,14 +81,7 @@ export function ListHeader({ keywords, onKeywordsChange }: { keywords: string; o
         </label>
       </div>
       {showMenu && currentCategory && (
-        <MenuOverlay
-          category={currentCategory}
-          onClose={() => setShowMenu(false)}
-          onChange={(key) => {
-            switchSupplier(key);
-            setShowMenu(false);
-          }}
-        />
+        <MenuOverlay categoryId={category} category={currentCategory} onClose={() => setShowMenu(false)} />
       )}
     </>
   );

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { GameProvider } from "@/features/games/core/context";
 import { GamesPage } from "@/features/games/core/games-page";
 import { getLobbyData, getSupplierGames } from "@/features/games/core/server";
 import { hasSubList, isSelfSports } from "@/features/games/core/shared";
-import type { GameCategory } from "@/features/games/core/types";
+import type { GameCategory, Games } from "@/features/games/core/types";
 import { GameList } from "@/features/games/list/game-list";
 import { ListQueryProvider } from "@/features/games/list/list-query";
 import { FullPageLoading } from "@/features/shell/loading";
@@ -41,16 +42,26 @@ export default async function GameListPage({ params }: PageProps<"/games/list/[c
     <GameProvider initialGames={lobby.games}>
       <GamesPage>
         <Suspense fallback={<FullPageLoading />}>
-          <SupplierGameList params={params} />
+          <SupplierGameList params={params} games={lobby.games} />
         </Suspense>
       </GamesPage>
     </GameProvider>
   );
 }
 
-/** 读取路由参数，取第一页游戏和今日热门（均有缓存）后渲染列表 */
-async function SupplierGameList({ params }: { params: Params }) {
+/** 地址里的分类、厂商是否在菜单里，且该厂商有二级列表 */
+function isListedSupplier(games: Games, category: string, supplierKey: string): category is GameCategory {
+  const supplier = games[category as GameCategory]?.items.find((el) => el.key === supplierKey);
+  return !!supplier && !isSelfSports(supplier) && hasSubList(supplier);
+}
+
+/**
+ * 读取路由参数，取第一页游戏和今日热门（均有缓存）后渲染列表。
+ * 地址是用户可以随便改的：分类或厂商不在菜单里时回到大厅（菜单没取到时无法判断，照常渲染）
+ */
+async function SupplierGameList({ params, games }: { params: Params; games: Games | null }) {
   const { category, gameType, platform } = await params;
+  if (games && !isListedSupplier(games, category, `${gameType}/${platform}`)) redirect("/games");
   const data = await getSupplierGames(gameType, platform);
 
   return (
