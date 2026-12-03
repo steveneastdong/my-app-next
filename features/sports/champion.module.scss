@@ -1,0 +1,100 @@
+.championWrap {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	height: calc(100vh - 300px);
+	padding: 20px;
+	overflow: hidden;
+
+	.championFilter {
+		position: relative;
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		overflow: hidden;
+		background: linear-gradient(180deg, #fff 0%, #f3fbff 100%);
+		border-radius: 15px;
+		box-shadow: 0 3px 20px 0 #0066ff40;
+
+		.filterInput {
+			padding-top: 19px;
+			padding-right: 20px;
+			padding-left: 18px;
+			box-shadow: 0 3px 20px 0 #0066ff40;
+		}
+
+		.filterList {
+			flex: 1;
+			padding-right: 18px;
+			padding-bottom: 20px;
+
+			// padding-bottom: 120vh;
+			padding-left: 18px;
+			margin-top: 6px;
+			overflow-y: auto;
+
+			.filterItem {
+				padding: 25px 19px;
+				margin-bottom: 14px;
+				background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+				border-radius: 15px;
+				box-shadow: 0 3px 20px 0 #0066ff40;
+
+				.firstCharGroup {
+					position: relative;
+					height: 35px;
+					padding-left: 15px;
+					font-family: Montserrat;
+					font-size: 30px;
+					font-style: normal;
+					font-weight: 600;
+					line-height: 35px;
+					color: #5a5a5a;
+
+					&::after {
+						position: absolute;
+						top: 50%;
+						left: 0;
+						width: 5px;
+						height: 35px;
+						content: '';
+						background-color: #4098d8;
+						border-radius: 1.5px;
+						transform: translateY(-50%);
+					}
+				}
+
+				.leagueList {
+					padding-left: 15px;
+					margin-top: 10px;
+					font-size: 24px;
+					font-weight: 800;
+					line-height: 29px;
+					color: #6c7aab;
+
+					.leagueItem {
+						display: flex;
+						align-items: center;
+						height: 45px;
+						margin-top: 56px;
+						font-size: 24px;
+						font-weight: 500;
+						line-height: 45px;
+						color: #5a5a5a;
+
+						&:first-child {
+							margin-top: 34px;
+						}
+
+						span {
+							margin-left: 0;
+							overflow: hidden;
+							text-overflow: ellipsis;
+							white-space: nowrap;
+						}
+					}
+				}
+			}
+		}
+	}
+}

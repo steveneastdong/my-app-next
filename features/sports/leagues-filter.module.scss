@@ -1,0 +1,251 @@
+// 原来是 antd-mobile Popup 的 .adm-popup-body / .adm-mask，这里改成自己的遮罩和面板
+.popup {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+}
+
+.mask {
+	position: absolute;
+	inset: 0;
+	background: rgb(0 0 0 / 55%);
+	transition: opacity 0.3s;
+}
+
+.body {
+	position: absolute;
+	inset: 0 0 0 50px;
+}
+
+.wrapper {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	height: 100%;
+	padding-bottom: 20px;
+	background: #effaff;
+	border-top-left-radius: 29px;
+	border-bottom-left-radius: 29px;
+	box-shadow: 0 3px 20px 0 rgb(0 102 255 / 25%);
+	transition: transform 0.3s;
+}
+
+.wrapperHidden {
+	transform: translateX(100vw);
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	padding: 33px 18px 0;
+
+	.backwards {
+		width: 46px;
+		height: 34px;
+		margin-right: 20px;
+
+		svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	.title {
+		font-size: 32px;
+		font-weight: 800;
+		line-height: 39px;
+		color: #46d1f2;
+	}
+}
+
+.filter {
+	margin: 19px 18px 0;
+
+	> div {
+		margin-bottom: 0 !important;
+	}
+}
+
+.content {
+	flex: 1;
+	padding-top: 14px;
+	padding-bottom: 240px;
+	overflow-y: auto;
+}
+
+.section {
+	padding: 15px 19px 16px;
+	margin: 0 18px 14px;
+	background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+	border-radius: 15px;
+	box-shadow: 0 3px 20px 0 rgb(0 102 255 / 25%);
+
+	.caption {
+		display: flex;
+		align-items: center;
+		margin-bottom: 8px;
+		font-size: 24px;
+		font-weight: 800;
+		color: #6c7aab;
+
+		&::before {
+			width: 5px;
+			height: 35px;
+			margin-right: 10px;
+			content: '';
+			background: #4098d8;
+			border-radius: 2px;
+		}
+	}
+
+	.item {
+		display: flex;
+		align-items: center;
+		padding: 16px 0 15px;
+
+		.checkbox {
+			width: 30px;
+			height: 30px;
+			margin-right: 10px;
+			background-color: #fff;
+			border: #95a2c5 1px solid;
+			border-radius: 50%;
+		}
+
+		.label {
+			flex: 1;
+			overflow: hidden;
+			font-size: 24px;
+			font-weight: 500;
+			color: #5a5a5a;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
+
+	.checkedItem {
+		.checkbox {
+			position: relative;
+
+			&::before {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				width: 22px;
+				height: 22px;
+				content: '';
+				background: #4098d8;
+				border-radius: 50%;
+				transform: translate(-50%,-50%);
+			}
+		}
+	}
+}
+
+.operator {
+	position: absolute;
+	right: 18px;
+	bottom: 20px;
+	left: 18px;
+	display: flex;
+	align-items: center;
+	height: 120px;
+	padding-right: 8px;
+	padding-left: 19px;
+	background: linear-gradient(180deg, rgb(255 255 255 / 40%) 0%, #fff 100%);
+	backdrop-filter: blur(10px);
+	border-top: 0.5px solid rgb(89 89 89 / 40%);
+	border-radius: 15px;
+	box-shadow: 0 4px 4px 0 rgb(0 0 0 / 25%);
+
+	.options {
+		flex: 1;
+
+		.main {
+			display: flex;
+			align-items: center;
+
+			a {
+				font-size: 24px;
+				font-weight: 500;
+				line-height: 29px;
+				color: #5a5a5a;
+			}
+
+			.split {
+				width: 2px;
+				height: 45px;
+				margin: 0 30px;
+				background: rgb(90 90 90 / 20%);
+			}
+		}
+
+		.checkAll {
+			display: flex;
+			align-items: center;
+
+			.checkbox {
+				width: 30px;
+				height: 30px;
+				margin-right: 10px;
+				background-color: #fff;
+				border: #95a2c5 1px solid;
+				border-radius: 50%;
+			}
+		}
+
+		.checked {
+			.checkbox {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+
+				&::before {
+					display: block;
+					width: 22px;
+					height: 22px;
+					content: '';
+					background: #4098d8;
+					border-radius: 50%;
+				}
+			}
+		}
+
+		.sub {
+			margin-top: 10px;
+			font-size: 24px;
+			font-weight: 500;
+			line-height: 29px;
+			color: #5a5a5a;
+			// opacity: 0.5;
+			&.active {
+				color: $blue-2Q;
+			}
+		}
+	}
+
+	.confirm {
+		padding: 30px 0;
+
+		a {
+			display: block;
+			width: 180px;
+			height: 60px;
+			font-size: 28px;
+			font-weight: 600;
+			line-height: 60px;
+			color: #fff;
+			text-align: center;
+			background: #4bbbeb;
+			border-radius: 15px;
+		}
+
+		.disabled {
+			cursor: not-allowed;
+			background: rgb(90 90 90 / 40%) !important;
+			opacity: 1 !important;
+		}
+	}
+}

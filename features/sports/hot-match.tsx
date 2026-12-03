@@ -1,0 +1,146 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import starIcon from "@/assets/h5/hotMatch/star.png";
+import starNoSubscribeIcon from "@/assets/h5/hotMatch/starNoSubscribe.png";
+import vsImg from "@/assets/h5/hotMatch/vs.png";
+import downIcon from "@/assets/h5/sports/img/SportsList/down.png";
+import lockIcon from "@/assets/h5/sports/img/SportsList/od-lock.png";
+import rightPolygon from "@/assets/h5/sports/img/SportsList/rightPolygon.png";
+import upIcon from "@/assets/h5/sports/img/SportsList/up.png";
+import { useSession } from "@/lib/h5/session";
+import { getConfigHotMatchList } from "./api";
+import { COMPANY_LOGO, HOT_MTY_HANDICAP, hotSportOptions, sportImg } from "./constants";
+import { useAddBet, useMatchTimer, useToggleSubscribe } from "./hooks";
+import { useSports } from "./store";
+import type { MarketGroup, MatchItem } from "./types";
+import styles from "./hot-match.module.scss";
+
+const handicapGroup = (item: MatchItem) => {
+  const options = hotSportOptions(item.sid, item.mc?.pe);
+  return item.mg.find((g) => options.includes(g.pe) && HOT_MTY_HANDICAP.includes(g.mty));
+};
+
+function MatchTimer({ item }: { item: MatchItem }) {
+  const { matchPeriod, matchTime } = useMatchTimer(item);
+  return (
+    <div className={styles.leagueTime}>
+      {matchPeriod && <div>{matchPeriod}</div>}
+      {matchTime && <div className={`${styles.leagueTimeRight} ${matchTime.length > 5 ? styles.leagueTimeRightLong : ""}`}>{matchTime}</div>}
+    </div>
+  );
+}
+
+function Odds({ group, prev }: { group: MarketGroup | undefined; prev: MarketGroup | undefined }) {
+  const addBet = useAddBet();
+  const market = group?.mks[0];
+  const lock = (key: number) => (
+    <div className={styles.teamOddsItem} key={key}>
+      <img className={styles.lockStatus} src={lockIcon.src} alt="" />
+    </div>
+  );
+
+  return (
+    <div className={styles.oddsItemContanier}>
+      <div className={styles.oddsItemTitle}>{group?.nm || "Cược Chấp"}</div>
+      <div className={styles.oddsBox}>
+        {market
+          ? market.op.map((op, index) => {
+              if (market.ss != 1) return lock(index);
+              const prevOd = prev?.mks[0]?.op[index]?.od;
+              const compare = op.od && prevOd ? Math.sign(op.od - prevOd) : 0;
+              return (
+                <div
+                  className={styles.teamOddsItem}
+                  key={index}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    addBet();
+                  }}
+                >
+                  <span className={styles.oddsName}>{op.nm}</span>
+                  <span className={styles.oddsNumber}>
+                    {op.od === -999 ? <img className={styles.lockStatus} src={lockIcon.src} alt="" /> : op.bod?.toFixed(2)}
+                    {compare !== 0 && <img className={styles["change-arrow"]} src={(compare > 0 ? upIcon : downIcon).src} alt="" />}
+                  </span>
+                </div>
+              );
+            })
+          : [lock(0), lock(1)]}
+      </div>
+    </div>
+  );
+}
+
+/** 列表上方横向滚动的热门赛事卡片，对应 h5 SportsList/components/HotMatch */
+export function HotMatch({ initial }: { initial: MatchItem[] | null }) {
+  const router = useRouter();
+  const { isLogin, userName } = useSession();
+  const type = useSports((s) => s.query.type);
+  const refetchSeq = useSports((s) => s.refetchSeq);
+  const toggleSubscribe = useToggleSubscribe();
+  const [data, setData] = useState<MatchItem[]>(initial ?? []);
+  // 上一次的让球盘，用来显示赔率涨跌箭头
+  const [prevGroups, setPrevGroups] = useState<Map<number, MarketGroup | undefined>>(new Map());
+  const dataRef = useRef(data);
+
+  useEffect(() => {
+    let cancelled = false;
+    const load = () =>
+      getConfigHotMatchList(userName)
+        .then((res) => {
+          if (cancelled) return;
+          setPrevGroups(new Map(dataRef.current.map((el) => [el.id, handicapGroup(el)])));
+          dataRef.current = res.data ?? [];
+          setData(dataRef.current);
+        })
+        .catch(() => {});
+    // 服务端给的是未登录视角（没有关注状态），已登录或没取到时立即刷新
+    const first = setTimeout(load, refetchSeq ? 300 : isLogin || !initial ? 0 : 5000);
+    const timer = setInterval(load, 5000);
+    return () => {
+      cancelled = true;
+      clearTimeout(first);
+      clearInterval(timer);
+    };
+  }, [refetchSeq, isLogin, userName, initial]);
+
+  if (!data.length) return null;
+
+  return (
+    <div className={styles.hotMatchWrap}>
+      {data.map((item) => (
+        <div key={item.id} className={styles.matchItem} onClick={() => router.push(`/sport-detail/${item.id}?type=${type}&currentMenu=bet`)}>
+          <div className={styles.hotMatchHeader}>
+            <div className={styles.league}>
+              <img className={styles.sportImg} src={sportImg(item.sid)} alt="" />
+              <span className={styles.leagueName}>{item.lg.na}</span>
+            </div>
+            <div className={styles.headerRight}>
+              <img className={styles.leagueCollectImg} src={(item.subscribe ? starIcon : starNoSubscribeIcon).src} alt="" onClick={(e) => toggleSubscribe(e, item, 10)} />
+              <div className={styles.marketsNum}>{item.tms || 0}</div>
+              <img className={styles.playTotal} src={rightPolygon.src} alt="" />
+            </div>
+          </div>
+          <MatchTimer item={item} />
+          <div className={styles.teamBox}>
+            <div className={styles.team}>
+              <img className={styles.teamLogo} src={item.ts[0]?.lurl || COMPANY_LOGO} alt="" />
+              <p className={styles.teamName}>{item.ts[0]?.na}</p>
+            </div>
+            <div className={styles.vsIcon}>
+              <img className={styles.vsImg} src={vsImg.src} alt="vs" />
+            </div>
+            <div className={styles.team}>
+              <img className={styles.teamLogo} src={item.ts[1]?.lurl || COMPANY_LOGO} alt="" />
+              <p className={styles.teamName}>{item.ts[1]?.na}</p>
+            </div>
+          </div>
+          <Odds group={handicapGroup(item)} prev={prevGroups.get(item.id)} />
+        </div>
+      ))}
+    </div>
+  );
+}

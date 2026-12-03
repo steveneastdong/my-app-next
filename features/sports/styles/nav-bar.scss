@@ -1,0 +1,250 @@
+.tab-content-wrap {
+	position: relative;
+
+	.tab-content-wrap-popup {
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 1010;
+		width: 100%;
+
+		.tab-content-container {
+			display: flex;
+			align-items: center;
+			padding: 10px 10px 0;
+		}
+
+		.tab-content-all-sports {
+			padding: 20px 0;
+			margin-top: 20px;
+			background: linear-gradient(180deg, #fff 0%, #f0faff 100%);
+			background-color: white;
+			border-radius: 15px;
+			box-shadow: 0 3px 20px 0 #0066ff40;
+
+			.all-sports-title {
+				display: flex;
+				align-items: center;
+				padding: 0 30px;
+				font-size: 34px;
+				font-weight: 800;
+				line-height: 41px;
+				color: #6c7aab;
+
+				.all-sports-title-backArrow {
+					width: 34.37px;
+					height: 25px;
+					margin-right: 10px;
+
+					&:active {
+						opacity: 0.8;
+					}
+				}
+			}
+
+			.all-sports-list {
+				display: flex;
+				flex-wrap: wrap;
+				padding: 0 11px 0 30px;
+				margin-top: 25px;
+				overflow-y: auto;
+
+				.all-sports-item {
+					flex: 0 0 33%;
+					padding: 0 19px 10.6px 0;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+
+					.all-sports-item-inner {
+						display: flex;
+						align-items: center;
+						height: 53px;
+						background: linear-gradient(
+							180deg,
+							#fff 0%,
+							#d0e5ff 100%
+						);
+						border-radius: 8.8px;
+						box-shadow: 0 4.15px 8.31px 0 #00000024;
+
+						.all-sports-img {
+							width: 50px;
+							height: 50px;
+							margin-left: 5px;
+							flex-shrink: 0;
+						}
+
+						.all-sports-item-title {
+							margin-left: 3px;
+							overflow: hidden;
+							font-size: 24px;
+							font-weight: 500;
+							line-height: 29px;
+							text-overflow: ellipsis;
+							white-space: nowrap;
+							text-transform: capitalize;
+						}
+					}
+
+					&.active {
+						.all-sports-item-inner {
+							background: #35c0ff;
+							box-shadow: 0 4.15px 8.31px 0 #00000024;
+						}
+
+						&:active {
+							opacity: 0.8;
+						}
+					}
+
+					&.disabled {
+						opacity: 0.6;
+					}
+
+					&.isHasSenondSeries {
+						.all-sports-item-inner {
+							position: relative;
+
+							&::after {
+								position: absolute;
+								top: 0;
+								right: 0;
+								width: 15px;
+								height: 15px;
+								content: "";
+								background-image: url("../../../assets/h5/sports/img/jumpSecondSeries.png");
+								background-size: cover;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	.adm-dropdown-item {
+		.adm-dropdown-item-title {
+			padding: 0;
+
+			.adm-dropdown-item-title-text {
+				overflow: unset;
+			}
+		}
+	}
+
+	.tab-content {
+		flex: 1;
+	}
+
+	.dropdown-wrap-switch {
+		display: flex;
+		align-items: center;
+		width: 30px;
+		height: 83px;
+	}
+}
+
+.date-content {
+	flex: 1;
+	overflow-x: auto;
+	display: flex;
+	align-items: center;
+	column-gap: 4px;
+	padding-bottom: 2px;
+	padding-right: 2px;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	.date-item {
+		flex-shrink: 0;
+		width: 126px;
+		height: 55px;
+		line-height: 55px;
+		border-radius: 36.5px;
+		background: white;
+		color: #35c0ff;
+		text-align: center;
+		font-family: Montserrat;
+		font-size: 24px;
+		font-style: normal;
+		font-weight: 600;
+		border: 1px solid #35C0FF;
+		&.date-item-active {
+			background: #35c0ff;
+			color: white;
+		}
+	}
+}
+
+.adm-dropdown-all-sports {
+	position: absolute;
+	width: 100vw;
+	padding: 10px 20px;
+
+	.adm-dropdown-all-sports-container {
+		background: linear-gradient(180deg, #fff 0%, #f0faff 100%);
+		background-color: white;
+		border-radius: 15px;
+		box-shadow: 0 3px 20px 0 #0066ff40;
+	}
+}
+
+.adm-dropdown-popup-mask-fullpage {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100%;
+	height: var(--app-height);
+	background-color: #00101fa6;
+}
+
+// ---- antd-mobile Tabs 的基础样式（h5 用的是组件库的 Tabs，这里自己写了同样结构的 DOM） ----
+// 组件库原样式是真实像素，用大写 PX 避免被换算
+.adm-tabs {
+	position: relative;
+	min-width: 0;
+}
+
+.adm-tabs-header {
+	position: relative;
+	border-bottom: solid 1PX #eee;
+}
+
+.adm-tabs-tab-list {
+	position: relative;
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: flex-start;
+	overflow-x: scroll;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.adm-tabs-tab-wrapper {
+	padding: 0 12PX;
+}
+
+.adm-tabs-tab-wrapper-stretch {
+	flex: auto;
+}
+
+.adm-tabs-tab {
+	position: relative;
+	width: min-content;
+	padding: 8PX 0 10PX;
+	margin: 0 auto;
+	font-size: 17PX;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.adm-tabs-content {
+	padding: 12PX;
+}

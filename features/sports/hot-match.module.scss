@@ -1,0 +1,223 @@
+.hotMatchWrap {
+    position: relative;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    column-gap: 20px;
+    overflow-x: auto;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    .matchItem {
+        width: 540px;
+        // height: 260px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border: 2px solid #D6EEFF;
+        box-shadow: 0px 3.88px 6px 0px rgba(49, 121, 188, 0.24);
+        background: url('../../assets/h5/hotMatch/hotMatch-bgc.png') lightgray 50% / cover no-repeat;
+    }
+}
+
+.hotMatchHeader {
+    padding: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .league {
+        display: flex;
+        align-items: center;
+        column-gap: 8px;
+
+        .sportImg {
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+
+        .leagueName {
+            flex-shrink: 0;
+            color: #000;
+            font-style: normal;
+            line-height: normal;
+            @include fontStyle(24, 700);
+            @include txtEllipsis(365px)
+        }
+    }
+
+    .headerRight {
+        display: flex;
+        align-items: center;
+        column-gap: 5px;
+
+        .leagueCollectImg {
+            width: 23px;
+            height: 21px;
+        }
+
+        .marketsNum {
+            color: #35C0FF;
+            @include fontStyle(24, 500, 29);
+            font-style: normal;
+            line-height: normal;
+        }
+
+        .playTotal {
+            width: 10px;
+            // height: 7px;
+        }
+    }
+
+}
+
+.leagueTime {
+    display: flex;
+    justify-content: center;
+    color: #000;
+    text-align: center;
+    @include fontStyle(22, 500, 27);
+    font-style: normal;
+    line-height: normal;
+
+    .leagueTimeRight {
+        width: 80px;
+        margin-left: 10px;
+
+    }
+
+    .leagueTimeRightLong {
+        width: 140px;
+    }
+}
+
+.teamBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .team {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .teamLogo {
+            width: 67px;
+            height: 68px;
+            flex-shrink: 0;
+        }
+
+        .teamName {
+            margin-top: 14px;
+            color: #000;
+            text-align: center;
+            @include fontStyle(24, 500, 14);
+            font-style: normal;
+            line-height: normal;
+            @include txtEllipsis(163px);
+        }
+    }
+
+    .vsIcon {
+        width: 55px;
+        flex-shrink: 0;
+
+        .vsImg {}
+    }
+}
+
+
+.oddsItemContanier {
+    margin-bottom: 12px;
+
+    .oddsItemTitle {
+        color: #000;
+        text-align: center;
+        font-style: normal;
+        line-height: normal;
+        @include fontStyle(22, 500, 27);
+    }
+
+    .oddsBox {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0px 10px;
+
+        .teamOddsItem {
+            display: flex;
+            width: 230px;
+            height: 47px;
+            padding: 9px 14px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            border: 1.6px solid rgba(90, 90, 90, 0.10);
+            background: #FFF;
+            box-shadow: 3px 3px 2px -1px rgba(0, 68, 147, 0.17);
+
+            .oddsName {
+                color: #6C7AAB;
+                font-style: normal;
+                line-height: normal;
+                @include fontStyle(24, 500, 29);
+            }
+
+            .oddsNumber {
+                color: #2C2E2E;
+                @include fontStyle(24, 600, 29);
+                display: flex;
+                align-items: center;
+
+                &.odds-number-up {
+                    color: #d40000;
+                }
+
+                &.odds-number-down {
+                    color: #09bb1b;
+                }
+
+
+                .change-arrow {
+                    flex-shrink: 0;
+                    width: 8px;
+                    margin-left: 3px;
+                }
+
+                &.up {
+                    margin-left: 10px;
+                    color: #e80000;
+                }
+
+                &.down {
+                    margin-left: 10px;
+                    color: #00b200;
+                }
+            }
+
+            .lockStatus {
+                width: 22px;
+                height: 22px;
+                margin: 0 auto;
+            }
+
+            .empty {
+                margin: 0 auto;
+            }
+
+            &.isSelected {
+                background: #59CCFF;
+
+                .oddsName,
+                .oddsNumber {
+                    color: #FFF;
+                }
+            }
+        }
+    }
+}

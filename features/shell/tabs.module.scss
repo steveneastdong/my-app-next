@@ -11,6 +11,11 @@
     height: 97px;
     min-height: 97px;
     filter: drop-shadow(0 4px 21px rgb(0 133 255 / 68%));
+    transition: transform 0.2s ease-in-out;
+
+    &.hide {
+        transform: translateY(200%);
+    }
 }
 
 .footer {

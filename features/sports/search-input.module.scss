@@ -1,0 +1,47 @@
+.searchInput {
+	display: flex;
+	align-items: center;
+	margin-bottom: 20px;
+	background-color: #fff;
+	border: 1px solid #35c0ff;
+	border-radius: 37px;
+
+	.icon {
+		width: 43px;
+		height: 43px;
+		margin-left: 25px;
+
+		svg {
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	.searchInputValue {
+		flex: 1;
+		height: 79px;
+		padding-left: 10px;
+		border-image: linear-gradient(0deg, #35c0ff, #35c0ff), linear-gradient(0deg, #fff, #fff);
+
+		// 原 antd-mobile Input 的 .adm-input-element
+		input {
+			width: 100%;
+			height: 100%;
+			border: none;
+			outline: none;
+			background: transparent;
+
+				font-family: Montserrat;
+				font-size: 24px;
+				font-weight: 500;
+				line-height: 29px;
+				color: 
+				rgb(90 90 90 / 100%);
+				text-align: left;
+
+				&::placeholder {
+					color: #35c0ff;
+				}
+		}
+	}
+}

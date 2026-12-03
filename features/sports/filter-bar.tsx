@@ -1,0 +1,119 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import filterIcon from "@/assets/h5/sports/img/SportsList/filter.png";
+import filterActiveIcon from "@/assets/h5/sports/img/SportsList/filter-active.png";
+import searchIcon from "@/assets/h5/sports/img/SportsList/search.png";
+import toogleIcon from "@/assets/h5/sports/img/SportsList/toogle.png";
+import { useSession } from "@/lib/h5/session";
+import { getMatchCount } from "./api";
+import { PlayType } from "./constants";
+import { useSports } from "./store";
+import { endOfDay, formatDay, startOfDay } from "./utils";
+
+type DayCount = { date: string; total: number; perDay: number };
+
+/** 搜索、按联赛 / 时间排序、联赛筛选、全部展开收起；串关和早盘登录后可按日期筛选。对应 h5 FilterBar */
+export function FilterBar() {
+  const router = useRouter();
+  const { isLogin } = useSession();
+  const type = useSports((s) => s.query.type);
+  const orderBy = useSports((s) => s.query.orderBy);
+  const leagueIds = useSports((s) => s.query.leagueIds);
+  const sportId = useSports((s) => s.query.sportId);
+  const showAll = useSports((s) => s.showAll);
+  const leaguesTotal = useSports((s) => s.leaguesTotal);
+  const updateQuery = useSports((s) => s.updateQuery);
+  const toggleShowAll = useSports((s) => s.toggleShowAll);
+  const setLeagueFilterOpen = useSports((s) => s.setLeagueFilterOpen);
+
+  const [date, setDate] = useState("");
+  const [days, setDays] = useState<{ key: string; list: DayCount[]; other: { c: number; bt: number | null } } | null>(null);
+  const withDate = (type === PlayType.Parlay || type === PlayType.Early) && isLogin;
+  const daysKey = `${type}-${sportId}`;
+  const showDate = withDate && days?.key === daysKey;
+
+  // 切换分类或运动时清空日期；串关、早盘登录后取按天的赛事数量
+  useEffect(() => {
+    if (!withDate) return;
+    let cancelled = false;
+    getMatchCount(sportId)
+      .then((res) => {
+        if (cancelled || res.code !== 0 || !res.data) return;
+        setDays({ key: daysKey, list: res.data.dl.map((el) => ({ date: formatDay(el.bt), total: el.c, perDay: el.bt })), other: res.data.o });
+      })
+      .catch(() => {
+        if (!cancelled) updateQuery({ type: 1 });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [withDate, sportId, daysKey, updateQuery]);
+
+  useEffect(() => {
+    return () => {
+      setDate("");
+      updateQuery({ beginTime: null, endTime: null, leagueIds: [] });
+    };
+  }, [type, sportId, updateQuery]);
+
+  const isAllSelect = leagueIds.length ? leagueIds.length === leaguesTotal : true;
+
+  if (type === PlayType.Outright) return null;
+
+  const pickDate = (label: string, beginTime: number | null, endTime: number | null) => {
+    setDate(label);
+    updateQuery({ beginTime, endTime, leagueIds: [] });
+  };
+
+  return (
+    <div className="fliter-bar">
+      <div className={showDate ? "fliter-bar-wrap show-date" : "fliter-bar-wrap"}>
+        <div className="fliter-bar-content">
+          <div className="filter-item">
+            <img className="filter-toogle-search" src={searchIcon.src} alt="" onClick={() => router.push("/searchMatch")} />
+            <span className="filter-toogle-divider" />
+            <span className={`fliter-toogle${orderBy === 1 ? " is-active" : ""}`} onClick={() => updateQuery({ orderBy: 1 })}>
+              GIẢI ĐẤU
+            </span>
+            <span className="fliter-toogle-line">/</span>
+            <span className={`fliter-toogle right${orderBy === 0 ? " is-active" : ""}`} onClick={() => updateQuery({ orderBy: 0 })}>
+              THỜI GIAN
+            </span>
+          </div>
+
+          <div className="filter-item">
+            <div className="filter-item-filter" onClick={() => setLeagueFilterOpen(true)}>
+              <img className="filter-icon" src={(isAllSelect ? filterIcon : filterActiveIcon).src} alt="" />
+              {!isAllSelect && <span className="leagueIds">({leagueIds.length})</span>}
+            </div>
+            <img className={`toogle-icon ${showAll ? "pickUp" : "expanded"}`} src={toogleIcon.src} alt="" onClick={toggleShowAll} />
+          </div>
+        </div>
+
+        {showDate && days && (
+          <div className="dropdown-wraper-date-container">
+            <div className="dropdown-wraper-date">
+              <p className={date === "" ? "date-item active" : "date-item"} onClick={() => pickDate("", null, null)}>
+                Tất cả
+              </p>
+              {days.list.map((el) => (
+                <p key={el.date} className={el.date === date ? "date-item active" : "date-item"} onClick={() => pickDate(el.date, startOfDay(el.perDay), endOfDay(el.perDay))}>
+                  <i className="date">{el.date}</i>
+                  <b className="week">({el.total})</b>
+                </p>
+              ))}
+              {days.other?.c > 0 && (
+                <p className={date === "Khác" ? "date-item active" : "date-item"} onClick={() => pickDate("Khác", days.other.bt, null)}>
+                  <i className="date">Khác</i>
+                  <b className="week">({days.other.c})</b>
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

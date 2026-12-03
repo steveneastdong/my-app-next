@@ -8,6 +8,9 @@ import type { ShellData } from "./server";
 import { UserArea } from "./user";
 import styles from "./with-header.module.scss";
 
+/** 顶部“下载 App”横幅开关：暂时隐藏，需要恢复时改为 true */
+const SHOW_APP_DOWNLOAD = false;
+
 /** 带蓝色弧形头图的页面外壳，对应 h5 components/WithHeader */
 export function WithHeader({
   data,
@@ -22,7 +25,7 @@ export function WithHeader({
 }) {
   return (
     <div>
-      <AppDownloadBar />
+      {SHOW_APP_DOWNLOAD && <AppDownloadBar />}
       <div className={`${styles.wrapper} ${className}`}>
         <div className={styles.bgfix} />
         <div className={isFixed ? styles.fixed : ""}>

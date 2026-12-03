@@ -1,0 +1,678 @@
+@keyframes rotation {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.sport-page {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	height: var(--app-height);
+	overflow-y: scroll;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.app-match-list {
+	// min-height: 100%;
+	// min-height: var(--app-height);
+	// padding-bottom: 250px;
+	// background-color: #eaefed;
+
+	.back-top {
+		position: fixed;
+		right: 35px;
+		bottom: 120px;
+		width: 80px;
+		height: 80px;
+
+		&:active {
+			opacity: 0.8;
+		}
+	}
+
+	.fixed-header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+	}
+
+	>.inner {
+		// padding-top: 161px;
+		padding-top: 148px;
+	}
+}
+
+.app-header {
+	z-index: 10;
+	height: 300px;
+	padding: 0 30px;
+	padding-top: 20px;
+	background-image: linear-gradient(#8eddfd 0%, #5cb3f9 100%);
+	border-radius: 0 0 100px 100px;
+
+	// border-radius: 150px;
+
+	.user-control {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+
+		.left-control {
+			display: flex;
+			align-items: center;
+		}
+
+		.left-bar {
+			width: 45px;
+			height: 30px;
+		}
+
+		.sport-logo {
+			width: 96px;
+			height: 42px;
+			margin-left: 25px;
+		}
+
+		.right-control {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+
+			.user-action {
+				display: flex;
+				align-items: center;
+				color: white;
+
+				.user-login {
+					width: 192px;
+					height: 57px;
+					margin-right: 7px;
+					line-height: 57px;
+					text-align: center;
+
+					// box-shadow: -7px 4px 8px 0px #D7FAFF8C inset;
+					background: linear-gradient(0deg, #02b7f0 -14.06%, #8cc4f8 148.44%);
+
+					// background-image: url('../../../assets/images/sports/img/SportsList/login.png');
+					// background-repeat: no-repeat;
+					// background-size: cover;
+					border-radius: 58px;
+					box-shadow: 18px 4px 30px 0 #bafcf8bf inset;
+
+					&:active {
+						opacity: 0.8;
+					}
+				}
+
+				.user-register {
+					width: 177px;
+					height: 57px;
+					line-height: 57px;
+					text-align: center;
+					background: linear-gradient(0deg, #2ccc59 -14.06%, #89e810 148.44%);
+
+					// background-image: url('../../../assets/images/sports/img/SportsList/register.png');
+					// background-size: cover;
+					border-radius: 58px;
+					box-shadow: 13px 4px 30px 0 #28ee9b inset;
+
+					&:active {
+						opacity: 0.8;
+					}
+				}
+
+				.wallet-img {
+					width: 39px;
+					height: 30px;
+					margin-right: 5px;
+				}
+
+				.wallet-availbleMount {
+					margin-right: 5px;
+					font-size: 32px;
+					font-weight: 600;
+				}
+
+				.refresh-img {
+					width: 15px;
+					height: 15px;
+
+					&.refresh-img-rotation {
+						animation: rotation 1s linear infinite;
+					}
+				}
+
+				.user-logout {
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					width: 180px;
+					height: 57px;
+					margin-left: 15px;
+					font-size: 24px;
+					font-weight: 600;
+					color: #fff;
+					background: linear-gradient(0deg, #02b7f0 -14.06%, #8cc4f8 148.44%);
+					border-radius: 58px;
+					box-shadow: 12px 4px 30px 0 #bafcf8bf inset;
+				}
+			}
+
+			.right-icon {
+				display: flex;
+				align-items: center;
+
+				.notification-logo {
+					width: 53px;
+					height: 53px;
+					margin-left: 5px;
+				}
+
+				.service-logo {
+					width: 36.52px;
+					height: 42.86px;
+					margin-left: 10px;
+				}
+			}
+		}
+	}
+
+	.notice-container {
+		display: flex;
+		align-items: center;
+		margin-top: 20px;
+		overflow: hidden;
+		color: white;
+
+		.notice-icon {
+			width: 20px;
+			height: 19px;
+		}
+
+		.notice-content {
+			margin-left: 5px;
+		}
+	}
+}
+
+.sports-nav {
+	position: relative;
+	padding: 0 20px;
+
+	&::after {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		z-index: -10;
+		width: 100%;
+		height: 10px;
+		content: "";
+		// background-color: #eaefed;
+	}
+
+	// background-color: #eaefed;
+
+	.sports-nav-tabs {
+		border-radius: 20px;
+		box-shadow: 0 0 23px 1px #008faca3;
+
+		.adm-tabs-header {
+			height: 133px;
+			margin-bottom: -28px;
+			border-bottom: unset;
+		}
+
+		.adm-tabs-tab-list {
+			height: 100%;
+
+			.adm-tabs-tab-line {
+				display: none;
+				background-color: white;
+			}
+
+			.adm-tabs-tab-wrapper {
+				height: 100%;
+				margin-top: 0;
+			}
+		}
+
+		.sports-nav {
+			&::after {
+				display: none;
+			}
+		}
+	}
+
+	.adm-tabs-header-mask {
+		display: none;
+	}
+
+	.adm-tabs-header {
+		background-color: #35c0ff;
+		border-radius: 20px 20px 0 0;
+	}
+
+	.adm-tabs-tab-wrapper {
+		// min-width: 175px;
+		padding: 0;
+
+		.adm-tabs-tab {
+			position: relative;
+			width: 100%;
+			padding: 18px 20px 43px;
+
+			&::after {
+				position: absolute;
+				top: 40%;
+				right: -2px;
+				width: 1px;
+				height: 42px;
+				content: "";
+				background-color: white;
+				transform: translate(-50%, -50%);
+			}
+
+			/* 定义持续旋转动画 */
+			// @keyframes rotate {
+			// 	from {
+			// 		transform: rotateY(0deg);
+			// 	}
+
+			// 	to {
+			// 		transform: rotateY(360deg);
+			// 	}
+			// }
+
+			.tab-header {
+				display: flex;
+				align-items: center;
+				font-size: 24px;
+				font-weight: 700;
+				color: white;
+
+				.euro-logo-wrap {
+					width: 43px;
+					height: 54px;
+					background-size: 100% 100%;
+					// animation: rotate 5s linear infinite;
+					/* 持续旋转5秒，线性变化，无限循环 */
+					margin-bottom: 16px;
+					margin-right: 4px;
+				}
+
+				.tab-header-content {
+					flex: 1;
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+				}
+			}
+
+			&.adm-tabs-tab-active {
+				background-color: white;
+				border-radius: 20px 20px 0 0;
+
+				.tab-header {
+					color: #40b2d8;
+
+					.euro-logo-wrap {
+						// background-image: url("https://thang.2qwin.top/file/static/sports/images/sports/img/SportsList/euro-logo-active.png");
+					}
+				}
+
+				&::after {
+					display: none;
+				}
+
+				// &::before {
+				// 	position: absolute;
+				// 	bottom: -10px;
+				// 	left: 0;
+				// 	width: 100%;
+				// 	height: 10px;
+				// 	content: '';
+				// 	background-color: white;
+				// 	border: 1px solid red;
+				// }
+			}
+		}
+
+		&:last-child {
+			.adm-tabs-tab {
+				&::after {
+					display: none;
+				}
+			}
+		}
+	}
+
+	.adm-tabs-content {
+		z-index: 5;
+		padding: 0;
+
+		// background-color: #eaefed;
+		background-color: #35c0ff;
+		border-bottom-right-radius: 20px;
+		border-bottom-left-radius: 20px;
+
+		.tab-content-wrap {
+			position: relative;
+			display: flex;
+			align-items: center;
+			padding: 10px 10px;
+			background-color: white;
+			border-radius: 20px;
+
+			.empty-subcrible {
+				position: absolute;
+				top: -1px;
+				left: 0;
+				width: 100%;
+				background-color: white;
+				border-bottom: 10px solid #4098d8;
+				border-radius: 12px;
+				z-index: 1;
+
+				.empty-subcrible-content {
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+					width: 100%;
+					height: calc(100vh - 400px);
+					background-color: white;
+
+					img {
+						width: 423px;
+						height: 351px;
+						margin-top: 231px;
+					}
+
+					span {
+						margin-top: 89px;
+						font-size: 27px;
+						font-weight: 400;
+						line-height: 32.68px;
+						color: #6c7aab;
+					}
+				}
+			}
+
+			.tab-content {
+				display: flex;
+				height: 83px;
+
+				// padding: 0 10px;
+				overflow-x: scroll;
+
+				// background-color: #bae0e8;
+				background: #def8fa;
+				border-radius: 50px;
+				box-shadow: 0 0 15px 0 #087f8f33 inset;
+
+				&::-webkit-scrollbar {
+					display: none;
+				}
+
+				.sport-item {
+					display: flex;
+					flex-shrink: 0;
+					align-items: center;
+
+					// width: 280px;
+					padding: 0 20px;
+					font-weight: 700;
+					color: white;
+					text-transform: capitalize;
+
+					&.active {
+						background-color: #35c0ff;
+						border-radius: 60px;
+
+						&:active {
+							opacity: 0.8;
+						}
+					}
+
+					.sport-img {
+						width: 60px;
+						max-width: 60px;
+						height: 70px;
+						margin-right: 6px;
+					}
+				}
+			}
+
+			.tab-switch {
+				width: 17px;
+				height: 11px;
+				margin-left: 10px;
+
+				&.tab-switch-rotate {
+					transform: rotate(180deg);
+				}
+			}
+		}
+	}
+}
+
+.fliter-bar {
+	z-index: 1;
+	padding: 14px 20px;
+	overflow: hidden;
+	// background-color: #eaefed;
+
+	&.fliter-bar-holiday {
+		background-color: transparent;
+	}
+
+	.fliter-bar-wrap {
+		&.show-date {
+			background-color: white;
+
+			// border-radius: 42.5px;
+			border-radius: 42.5px 42.5px 11px 11px;
+		}
+
+		.fliter-bar-content {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			height: 52px;
+			padding: 0 20px;
+			font-size: 24px;
+			font-weight: 700;
+			background-color: white;
+
+			// background-color: white;
+
+			border-radius: 85px;
+
+			// box-shadow: 0 2px 21px 1px #6cd2e752;
+			// box-shadow: 0 2px 21px 1px #6cd2e752;
+			box-shadow:
+				0 2px 4px #6cd2e752,
+				0 4px 8px #6cd2e71f,
+				0 8px 16px #6cd2e71f;
+
+			.filter-toogle-search {
+				width: 30px;
+				height: 30px;
+				flex-shrink: 0;
+				cursor: pointer;
+			}
+
+			.filter-toogle-divider {
+				height: 30px;
+				width: 1px;
+				background: #9EB4B7;
+				margin: 0px 10px;
+			}
+
+			.fliter-toogle-line {
+				color: #9eb4b7;
+			}
+
+			.fliter-toogle {
+				font-family: Montserrat;
+				font-weight: 800;
+				color: #9eb4b7;
+				line-height: 30px;
+
+				&.is-active {
+					color: #46d1f2;
+				}
+
+				&.right {
+					margin-left: 7px;
+					font-family: Montserrat;
+					font-weight: 800;
+					line-height: 30px;
+				}
+			}
+
+			.filter-item {
+				display: flex;
+				align-items: center;
+
+				.filter-item-date {
+					display: flex;
+					align-items: center;
+					font-size: 24px;
+					font-weight: 600;
+					color: #4bbbeb;
+
+					.filter-item-date-svg {
+						width: 26px;
+						height: 26px;
+						// margin-right: 19px;
+						margin-left: 10px;
+
+						svg {
+							width: 100%;
+							height: 100%;
+						}
+					}
+				}
+
+				.filter-item-filter {
+					display: flex;
+					align-items: center;
+				}
+
+				.toogle-title,
+				.leagueIds {
+					font-family: Montserrat;
+					font-size: 24px;
+					font-weight: 600;
+					line-height: 29px;
+					color: rgb(75 187 235 / 100%);
+				}
+
+				.leagueIds {
+					font-weight: 500;
+				}
+
+				.switch-icon,
+				.filter-icon,
+				.toogle-icon {
+					width: 20px;
+					height: 20px;
+					margin-left: 10px;
+
+					&.expanded {
+						transition: transform 0.3s ease-in-out;
+						transform: rotate(180deg);
+					}
+
+					&.pickUp {
+						transition: transform 0.3s ease-in-out;
+						transform: rotate(360deg);
+					}
+				}
+
+				.filter-icon {
+					width: 40px;
+					height: 40px;
+				}
+			}
+		}
+
+		.dropdown-wraper-date-container {
+			width: 100%;
+			padding: 0 16px;
+			overflow: hidden;
+
+			.dropdown-wraper-date {
+				display: flex;
+				flex-wrap: nowrap;
+				align-items: center;
+				column-gap: 10px;
+				padding: 16px 0;
+				overflow-x: scroll;
+				border-bottom-right-radius: 20px;
+				border-bottom-left-radius: 20px;
+
+				&::-webkit-scrollbar {
+					display: none;
+				}
+
+				.date-item {
+					min-width: 140px;
+					display: flex;
+					// flex-basis: 140px;
+					// flex-direction: column;
+					flex-shrink: 0;
+					align-items: center;
+					justify-content: center;
+					column-gap: 6px;
+					// height: 84px;
+					padding: 8px;
+					// margin-right: 9px;
+					font-size: 24px;
+					font-weight: 700;
+					line-height: 30px;
+					color: #35c0ff;
+					background: white;
+					border: 2px solid #35c0ff;
+					border-radius: 7px;
+
+					.date {
+						font-weight: 700;
+					}
+
+					.week {
+						font-weight: 500;
+					}
+
+					&:last-child {
+						margin-right: 0;
+					}
+
+					&.active {
+						color: #fff;
+						background: #35c0ff;
+					}
+				}
+			}
+		}
+	}
+}
+// 关注成功等自定义 toast 的外层（来自 h5 src/index.scss）
+.fix-toast-container {
+	max-width: unset !important;
+	background-color: unset !important;
+	box-shadow: unset !important;
+
+	div:first-child {
+		margin: 0 !important;
+		box-shadow: unset !important;
+	}
+}

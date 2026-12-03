@@ -1,0 +1,560 @@
+.item-content-detail {
+	padding: 14px 10px 15px;
+	overflow: hidden;
+
+	.item-content-title {
+		.league-collect {
+			display: flex;
+			align-items: center;
+			padding-bottom: 12px;
+			color: red;
+
+			.league-collect-img {
+				width: 34px;
+				height: 34px;
+			}
+
+			.league-time {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				height: 38px;
+				padding-right: 10px;
+				padding-left: 10px;
+				margin-left: 10px;
+				overflow: hidden;
+				font-family: Montserrat;
+				font-size: 24px;
+				font-weight: 600;
+				color: white;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				background-color: #d44a40;
+				border-radius: 10px;
+
+				.league-time-right {
+					width: 80px;
+					margin-left: 10px;
+					font-size: 24px;
+
+					&.league-time-right-long {
+						width: 140px;
+					}
+				}
+			}
+
+			.league-img {
+				width: 51px;
+				height: 28px;
+				margin-left: 7px;
+			}
+		}
+	}
+
+	.item-content-wrap {
+		display: flex;
+
+		.item-content-left {
+			width: 318px;
+
+			.league-match {
+				margin-top: 38px;
+
+				.league-team {
+					display: inline-flex;
+					align-items: center;
+					min-width: 248px;
+					max-width: 330px;
+					height: 63px;
+					padding-right: 20px;
+					padding-left: 8px;
+					margin-top: 14px;
+					border-radius: 10px;
+					box-shadow: 0 1px 15px 0 rgb(0 178 255 / 11%);
+
+					&:first-child {
+						margin-top: 0;
+					}
+
+					.team-img {
+						width: 56px;
+						height: 56px;
+					}
+
+					.team-na {
+						margin-left: 6px;
+						overflow: hidden;
+						font-size: 24px;
+						font-weight: 600;
+						color: #000;
+						text-align: left;
+						text-overflow: ellipsis;
+						white-space: nowrap;
+					}
+
+					.get-card {
+						padding: 1px 7px;
+						margin-left: 5px;
+						font-family: Montserrat;
+						font-weight: 600;
+						border-radius: 5px;
+
+						&.red {
+							background-color: #d44a40;
+						}
+
+						&.yellow {
+							background-color: #fff400;
+						}
+					}
+				}
+			}
+		}
+
+		.item-content-right {
+			display: flex;
+			flex: 1;
+			height: 100%;
+			overflow: hidden;
+
+			.render-op-wrap {
+				flex: 1;
+				overflow: hidden;
+
+				// overflow-x: auto;
+
+				.item-content-right-item-odds {
+					display: flex;
+					flex: 1;
+					height: 100%;
+					overflow: hidden;
+				}
+
+				.swiper {
+					width: 100%;
+					height: 100%;
+				}
+
+				.swiper-slide {
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					margin-bottom: 35px;
+					font-size: 18px;
+					text-align: center;
+					background: #fff;
+				}
+
+				.swiper-scrollbar {
+					left: 50%;
+					width: 75px;
+					height: 3px;
+					transform: translateX(-50%);
+
+					.swiper-scrollbar-drag {
+						background-color: rgb(108 122 171 / 80%);
+					}
+				}
+			}
+
+			.top-title {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 100%;
+				height: 30px;
+				overflow: hidden;
+				font-size: 22px;
+				font-weight: 600;
+				line-height: 30px;
+				color: #35c0ff;
+				text-align: center;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			.card-item-list {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+
+				&.card-item-list-three {
+					.card-item {
+						display: flex;
+						flex-direction: row;
+						align-items: center;
+						justify-content: center;
+						height: 44px;
+						padding: 0 8px;
+						margin-top: 3px;
+
+						&.odds {
+							.odds-item-content {
+								display: flex;
+								flex-direction: row;
+								align-items: center;
+								justify-content: space-between;
+								width: 100%;
+
+								.odds-title {
+									flex: 1;
+									text-align: center;
+								}
+
+								.odds-number {
+									display: flex;
+									align-items: center;
+									justify-content: flex-end;
+									width: 70px;
+									margin-left: 0;
+								}
+							}
+						}
+
+						&:first-child {
+							margin-top: 0;
+						}
+
+						.odds-number {
+							margin-left: 10px;
+						}
+					}
+				}
+
+				.card-item {
+					position: relative;
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+					justify-content: center;
+					height: 63px;
+					margin-top: 12px;
+
+					.odds-title {
+						font-size: 20px;
+						font-weight: 600;
+						color: #595959;
+					}
+
+					.odds-number {
+						display: flex;
+						align-items: center;
+						justify-content: center;
+						font-size: 22px;
+						font-weight: 600;
+						color: #000;
+
+						&.odds-number-up {
+							color: #d40000;
+						}
+
+						&.odds-number-down {
+							color: #09bb1b;
+						}
+
+						.change-arrow {
+							width: 9px;
+							height: 5px;
+							margin-left: 5px;
+						}
+
+						&.up {
+							margin-left: 10px;
+							color: #e80000;
+						}
+
+						&.down {
+							margin-left: 10px;
+							color: #00b200;
+						}
+					}
+
+					&.odds {
+						width: 145px;
+
+						// width: 145px;
+						background: #fff;
+						border-radius: 5px;
+						box-shadow: 0 5px 16px -7px #00b2ff70;
+
+						&:first-child {
+							margin-top: 8px;
+						}
+
+						&.isSelected {
+							background: linear-gradient(0deg, #35c0ff, #35c0ff);
+							box-shadow: 0 5px 16px -7px #00b2ff70;
+
+							.odds-title {
+								color: white;
+							}
+
+							.odds-number {
+								color: white;
+							}
+						}
+
+						.lock-status {
+							width: 22px;
+							height: 22px;
+						}
+					}
+
+					.team-score {
+						font-size: 30px;
+						font-weight: 600;
+						line-height: 63px;
+					}
+
+					.first-play-team {
+						position: absolute;
+						right: -9px;
+						bottom: 9px;
+						padding-left: 10px;
+						transform: translate(0, -50%);
+						z-index: 9;
+						&::before {
+							position: absolute;
+							bottom: 9px;
+							left: 0;
+							width: 8px;
+							height: 8px;
+							margin-left: 2px;
+							content: '';
+							background-color: #d44a40;
+							border-radius: 8px;
+							transform: translateY(-50%);
+						}
+					}
+				}
+			}
+
+			.item-content-right-item-first {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				width: 72px;
+				font-size: 22px;
+				font-weight: 600;
+				color: #35c0ff;
+
+				.play-total-container {
+					display: flex;
+					align-items: center;
+
+					.play-total {
+						width: 14.16px;
+						height: 12.07px;
+						margin-left: 3px;
+					}
+				}
+			}
+
+			.item-content-right-item {
+				display: flex;
+				flex: 1;
+				flex-direction: column;
+				align-items: center;
+				height: 100%;
+			}
+		}
+	}
+
+	.bottom-control {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-top: 14px;
+
+		.bottom-control-left {
+			display: flex;
+			align-items: center;
+		}
+
+		.bottom-control-right {
+			display: flex;
+			padding-right: 30px;
+		}
+
+		.bottom-control-item-wrap {
+			display: flex;
+			align-items: center;
+			// height: 63px;
+
+			.bottom-control-img {
+				width: 30px;
+				height: 30px;
+				margin-left: 15px;
+
+				&.animation {
+					width: 34.7px;
+					height: 21.48px;
+				}
+
+				&.neutral {
+					width: 34.71px;
+					height: 23.28px;
+				}
+
+				&.half-score {
+					width: 27.62px;
+					height: 24.79px;
+				}
+
+				&.corner-kick {
+					width: 18.85px;
+					height: 21.68px;
+				}
+			}
+
+			.bottom-control-item {
+				display: flex;
+				align-items: center;
+
+				.separation-line {
+					margin: 0 10px;
+				}
+
+				.control-score {
+					margin-left: 3px;
+					font-size: 16px;
+					font-weight: 800;
+					line-height: 19.5px;
+					color: #000;
+				}
+
+				.cell-bold {
+					font-family: Montserrat;
+					font-size: 16px;
+					font-weight: 600;
+					line-height: 20px;
+					color: rgb(0 0 0 / 100%);
+					text-align: right;
+					letter-spacing: 0;
+
+					&.cell-bold-weight {
+						font-weight: 800;
+					}
+				}
+			}
+
+			.period-score {
+				position: relative;
+				display: flex;
+				align-items: center;
+				padding-left: 10px;
+				margin-left: 10px;
+				font-size: 16px;
+
+				&.period-score-leftLine {
+					&::after {
+						position: absolute;
+						top: 50%;
+						left: 0;
+						width: 1px;
+						height: 20px;
+						content: '';
+						background-color: #000;
+						transform: translateY(-50%);
+					}
+				}
+
+				span {
+					margin-right: 30px;
+					font-family: Montserrat;
+					font-size: 16px;
+					font-weight: 600;
+
+					// color: rgb(90 90 90 / 100%);
+					color: rgb(13 12 12 / 100%);
+
+					&:last-child {
+						margin-right: 2px;
+						font-weight: 800;
+						color: #000;
+					}
+				}
+			}
+		}
+	}
+}
+
+.dialog-success {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 420px;
+	min-height: 70px;
+	margin-top: 20px;
+	background-color: white;
+	border-radius: 60px;
+	box-shadow: 0 0 8px 0 #002bc340;
+
+	.iconStarSvg {
+		width: 50px;
+		height: 50px;
+
+		svg {
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	.succsss-dialog-text {
+		margin-left: 20px;
+		font-size: 24px;
+		font-weight: 800;
+	}
+
+	&.dialog-success-subscribe {
+		padding: 0 20px;
+		border: 1px solid #00861b;
+
+		.succsss-dialog-text {
+			color: #09bb1b;
+		}
+	}
+
+	&.dialog-success-unsubscribe {
+		padding: 0 20px;
+		border: 1px solid #d44a40;
+
+		.succsss-dialog-text {
+			color: #d44a40;
+		}
+	}
+}
+
+.fix-bet-limit-toast {
+	font-family: Montserrat;
+	font-size: 24px;
+
+	// font-weight: 600;
+
+	.fix-bet-limit-toast-content {
+		display: flex;
+		align-items: center;
+
+		img {
+			width: 30px;
+			height: 30px;
+			margin-right: 10px;
+		}
+	}
+}
+
+// 赔率区改为原生横向滚动（替代 Swiper 的拖动），保留 Swiper 的类名与外观
+.odds-slider-wrapper {
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	overscroll-behavior-x: contain;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	> .swiper-slide {
+		scroll-snap-align: start;
+	}
+}

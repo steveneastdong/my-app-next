@@ -13,6 +13,7 @@ import userNav from "@/assets/h5/sports/img/SportsList/user-nav.png";
 import iconSoccer from "@/assets/h5/common/svg/icon-soccer.svg";
 import sportMainActive from "@/assets/h5/common/img/sport-main-active.png";
 import sportMain from "@/assets/h5/common/img/sport-main.png";
+import { setTabbarVisible, useTabbarVisible } from "./tabbar-visibility";
 import styles from "./tabs.module.scss";
 
 const TABS = [
@@ -29,10 +30,11 @@ const TAB_ROUTES = ["/square", "/live", "/sports", "/games", "/notes/sport", "/m
 /** 底部导航，对应 h5 components/Tabs。liveUrl 为系统配置里的外部直播地址 */
 export function Tabs({ liveUrl }: { liveUrl: string | null }) {
   const pathname = usePathname();
+  const visible = useTabbarVisible();
   if (!TAB_ROUTES.includes(pathname)) return null;
 
   return (
-    <div className={styles.wrap}>
+    <div className={`${styles.wrap} ${visible ? "" : styles.hide}`}>
       <div className={styles.footer}>
         {/* 中间带凹槽的白色底板 */}
         <svg className={styles.bg} xmlns="http://www.w3.org/2000/svg" viewBox="21 17 750 97" preserveAspectRatio="none" aria-hidden>
@@ -52,6 +54,7 @@ export function Tabs({ liveUrl }: { liveUrl: string | null }) {
                 prefetch={false}
                 className={`${styles.tabItem} ${styles[item.kind]} ${isActive ? styles.active : ""}`}
                 onClick={(e) => {
+                  setTabbarVisible(true);
                   // Live 入口不走站内路由，直接打开外部直播站
                   if (item.kind === "live") {
                     e.preventDefault();

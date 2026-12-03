@@ -1,0 +1,201 @@
+.lists-container-wrap {
+	padding-bottom: 5px;
+	background-color: transparent;
+
+	.row.accordContainer {
+		padding: 0 20px;
+
+		&.is-single {
+			// margin: 5px 0;
+		}
+
+		.row-item-wrap {
+			display: flex;
+			width: 100%;
+
+			// border: 1px solid red;
+
+			.content-wrap-container {
+				display: flex;
+				flex: 1 1;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				width: 100%;
+				background: #fff;
+
+				// box-shadow: 0 5px 35px 0 rgb(0 92 230 / 20%);
+				// box-shadow: 0 5px 16px -7px #00b2ff70;
+				// box-shadow: 0 3px 20px 0 rgb(0 102 255 / 25%);
+				// box-shadow: 0 3px 20px 0 rgb(0 102 255 / 25%);
+
+				.item-header-match-container {
+					.league-name {
+						.league-name-box {
+							border-bottom-left-radius: 20px;
+						}
+					}
+				}
+
+				.accord-header {
+					width: 100%;
+					padding-bottom: 18.52px;
+					cursor: pointer;
+					border-bottom: 3px solid #4098d8;
+					border-radius: 0 0 20px 20px;
+				}
+
+				&.expanded {
+					position: relative;
+
+					// border-bottom: 10px solid #4098d8;
+					// border-radius: 20px;
+
+					&::after {
+						position: absolute;
+						top: 0;
+						left: 50%;
+						width: 95%;
+						height: 1px;
+						content: '';
+						background-color: #d1e5ee;
+
+						// box-shadow: 0 5px 10px rgb(80 130 171 / 40%);
+						transform: translateX(-50%);
+					}
+
+					.item-header-match-container {
+						.league-name {
+							.league-name-box {
+								border-bottom-left-radius: unset;
+							}
+						}
+					}
+
+					.accord-header {
+						padding-bottom: 0;
+						border-bottom: unset;
+						border-radius: unset;
+					}
+				}
+			}
+
+			.content-wrap {
+				flex: 1;
+				width: 100%;
+			}
+		}
+
+		&.is-last {
+			padding-bottom: 14px;
+
+			.row-item-wrap {
+				// padding-bottom: 20px;
+				.content-wrap-container {
+					&.expanded {
+						border-bottom: 10px solid #4098d8;
+					}
+
+					border-radius: 0 0 20px 20px;
+				}
+			}
+		}
+
+		&.is-first {
+			.row-item-wrap {
+				.content-wrap-container {
+					border-radius: 20px;
+					border-top-left-radius: 20px;
+					border-top-right-radius: 20px;
+
+					&.expanded {
+						border-radius: 20px 20px 0 0;
+
+						&::after {
+							display: none;
+						}
+
+						// border-bottom: 10px solid #4098d8;
+					}
+				}
+			}
+		}
+
+		&.is-single.is-first {
+			padding-bottom: 14px;
+
+			.row-item-wrap {
+				.content-wrap-container {
+					border-radius: 20px;
+
+					&.expanded {
+						border-bottom: 10px solid #4098d8;
+					}
+				}
+			}
+		}
+	}
+
+	.lists-container-nomore {
+		font-family: Montserrat;
+		font-size: 22px;
+		font-weight: 400;
+		line-height: 27px;
+		color: rgb(108 122 171 / 100%);
+		text-align: center;
+		letter-spacing: 0;
+		visibility: hidden;
+
+		&.is-show {
+			visibility: visible;
+		}
+	}
+}
+
+.no-data {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	row-gap: 20px;
+
+	.empty-icon {
+		margin-top: 220px;
+		width: 249.999px;
+		height: 246.554px;
+		flex-shrink: 0;
+	}
+
+	.empty-txt {
+		width: 449px;
+		color: #6C7AAB;
+		@include fontStyle(24, 500, );
+		text-align: center;
+		font-style: normal;
+		line-height: normal;
+	}
+}
+// 加载中的骨架条（对应 h5 react-loading-skeleton：baseColor #f4f4f4 / highlightColor #eee，行内样式是真实像素）
+.sports-skeleton-bar {
+	position: relative;
+	height: 30PX;
+	margin-bottom: 4PX;
+	overflow: hidden;
+	background-color: #f4f4f4;
+	border-radius: 4PX;
+
+	&::after {
+		position: absolute;
+		inset: 0;
+		content: '';
+		background: linear-gradient(90deg, transparent, #eee, transparent);
+		transform: translateX(-100%);
+		animation: sports-shimmer 1.5s ease-in-out infinite;
+	}
+}
+
+@keyframes sports-shimmer {
+	to {
+		transform: translateX(100%);
+	}
+}
