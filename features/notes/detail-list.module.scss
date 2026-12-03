@@ -1,0 +1,40 @@
+/* 对应 h5 notes/component/eventNotify/detailList/index.module.scss */
+
+.detailList {
+  padding-top: 30px;
+
+  .listCon {
+    z-index: 1;
+    height: 100%;
+    padding: 0 28px 20px;
+    overflow: auto;
+    background-color: white;
+    border-radius: 28px;
+
+    .item {
+      padding-bottom: 23px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid #e0e0e0;
+
+      .header {
+        @include flex-row-center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+
+        .title {
+          color: #35c0ff;
+          @include fontStyle(27, 700, 33);
+        }
+      }
+
+      .contentStyle {
+        color: #5a5a5a;
+        @include fontStyle(24, 500, 30);
+      }
+    }
+
+    .loadMore {
+      margin: 10px 0;
+    }
+  }
+}

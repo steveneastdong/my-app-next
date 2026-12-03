@@ -1,0 +1,111 @@
+/* 提前结算金额输入 + 滑块，对应 h5 sliderInput / reserveSliderInput / collusionSliderInput 的样式 */
+
+.reserveCon {
+  @include flex-column-center;
+  width: 100%;
+}
+
+.field {
+  @include flex-column-center;
+  width: 100%;
+  padding-top: 20px;
+
+  .betBalance {
+    @include flex-row-center;
+    justify-content: space-between;
+    @include fontStyle(24, 600, 30);
+    color: #5a5a5a;
+
+    p {
+      white-space: nowrap;
+    }
+
+    p + p {
+      @include fontStyle(20, 500, 24);
+      transform: scale(0.8) translateX(25px);
+    }
+
+    .limit {
+      transform: scale(0.8) translateX(20px);
+    }
+
+    .winAmount {
+      transform: scale(0.8) translateX(50px);
+    }
+  }
+
+  .inputCon {
+    width: 100%;
+    height: 82px;
+    margin: 5px 0 25px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 0 5px 0 #0066ff40 inset;
+
+    input {
+      width: 100%;
+      height: 100%;
+      padding: 0 16px;
+      @include fontStyle(24, 800, 30);
+      color: $text-thuong;
+      cursor: pointer;
+      background-color: transparent;
+      border: 0;
+      outline: none;
+
+      &:disabled {
+        color: #afafaf;
+        cursor: default;
+      }
+    }
+  }
+
+  .keyBoardCon {
+    width: 100%;
+  }
+}
+
+/* 百分比滑块：轨道 #B4DFFF，已选部分蓝色，滑块上显示百分比 */
+.slider {
+  width: 100%;
+  padding: 25px 35px 30px;
+
+  .track {
+    position: relative;
+    height: 6px;
+    cursor: pointer;
+    touch-action: none;
+    background-color: #b4dfff;
+    border-radius: 3px;
+  }
+
+  .fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background-color: $blue-2Q;
+    border-radius: 3px;
+  }
+
+  .thumb {
+    position: absolute;
+    top: 50%;
+    width: 70px;
+    height: 41px;
+    line-height: 41px;
+    color: white;
+    text-align: center;
+    background-color: #419cf7;
+    border: 0.5PX solid white;
+    border-radius: 8px;
+    transform: translate(-50%, -50%);
+
+    .txt {
+      display: inline-block;
+      font-size: 24px;
+      font-weight: 500;
+      transform: scale(0.8);
+    }
+  }
+}

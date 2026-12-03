@@ -1,0 +1,86 @@
+/* 对应 h5 components/WithBackHeader/style.module.scss（默认主题） */
+
+.wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--app-height);
+  overflow-x: hidden;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    left: -17.7%;
+    width: 143%;
+    height: 239px;
+    content: '';
+    background-image: url('../../assets/h5/common/img/mine-top-bg.png');
+    background-size: cover;
+  }
+
+  .headerBar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 0;
+    margin: 0 34px;
+
+    .titleContent {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      margin: 0 30px;
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 69px;
+      color: #fff;
+      text-align: center;
+      text-shadow: 0 2px 4px rgb(0 0 0 / 20%), 0 2px 2px rgb(0 0 0 / 22%), 0 2px 4px rgb(0 0 0 / 24%);
+      text-transform: uppercase;
+      background: #ffffff40;
+      border: 1px solid #ffffff69;
+      border-radius: 37px;
+    }
+
+    .backwards {
+      width: 17px;
+      height: 30px;
+      cursor: pointer;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .liveChat {
+      width: 46px;
+      height: 46px;
+      cursor: pointer;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+
+  .contentWrap {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-top: 0;
+    overflow-y: hidden;
+    background: #fff;
+
+    &.isHaveBorder {
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+    }
+  }
+}

@@ -1,0 +1,175 @@
+/* 注单模块通用组件，对应 h5 SubmitButton / CancelButton / CenterAlert / noData / CopyComponent */
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 76px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  background: linear-gradient(180deg, #5de1ff 0%, #3075f2 100%);
+  border-radius: 8px;
+
+  &:active {
+    background: linear-gradient(180deg, #0084fc 0%, #0048cb 108.4%);
+    opacity: 0.95;
+  }
+
+  &.isDisabled {
+    color: #afafaf;
+    pointer-events: none;
+    cursor: not-allowed;
+    background: linear-gradient(180deg, #fefeff 0%, #c1dcff 108.4%);
+  }
+}
+
+.cancelButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 76px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #4098d8;
+  cursor: pointer;
+  background: linear-gradient(180deg, #fefeff 0%, #c1dcff 108.4%);
+  border-radius: 8px;
+
+  &.isDisabled {
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+}
+
+.mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 55%);
+}
+
+.alertPanel {
+  position: relative;
+  min-width: 280PX;
+  background: #fff;
+  border-radius: 8PX;
+
+  .closeBtn {
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+  }
+}
+
+.noData {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transform: translateY(-50%);
+
+  img {
+    width: 82px;
+    height: 82px;
+  }
+
+  .txt {
+    margin: 21px 0 25px;
+    font-family: Montserrat, sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 29px;
+    text-align: center;
+  }
+}
+
+.copyItem {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 30px;
+
+  .title {
+    color: $text-thuong;
+    white-space: nowrap;
+  }
+
+  i {
+    margin: 0 5px;
+    font-size: 26px;
+    font-style: normal;
+    font-weight: 800;
+    line-height: 32px;
+    color: #4098d8;
+  }
+
+  .ellipsis {
+    @include txtEllipsis;
+  }
+
+  img {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+  }
+}
+
+.loadMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+  font-size: 24px;
+  color: #999;
+
+  .dots {
+    display: inline-flex;
+    gap: 4px;
+    margin-left: 6px;
+
+    i {
+      width: 6px;
+      height: 6px;
+      background: currentcolor;
+      border-radius: 50%;
+      animation: dot 1.2s infinite ease-in-out;
+
+      &:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    }
+  }
+}
+
+@keyframes dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.2;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,305 @@
+/* 游戏注单（SẢNH GAME），对应 h5 notes/component/gameHistory/styles.module.scss */
+
+.gameHistory {
+    flex: 1;
+    width: 100%;
+    margin: 0 0 200px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: #F0FAFF;
+    border-radius: 28px;
+    position: relative;
+
+    .gameHeader {
+        padding: 28px 28px 0;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: #F0FAFF;
+        border-top-left-radius: 28px;
+        border-top-right-radius: 28px;
+
+        .gameCount {
+            padding: 16px 20px;
+            @include flex-row-center;
+            justify-content: space-between;
+            background-color: #fff;
+            width: 694px;
+            border-radius: 11px;
+            margin-bottom: 20px;
+
+            .leftArea {
+                @include flex-column-center;
+                align-items: flex-start;
+                row-gap: 14px;
+                @include fontStyle(24, 700, 30);
+                color: #6C7AAB;
+                p {
+                    display: flex;
+
+                    .txt {
+                        margin-left: 10px;
+                    }
+                }
+            }
+
+            .rightArea {
+                padding-left: 16px;
+                height: 75px;
+                border-left: 1px solid #B4DFFF;
+                @include flex-column-center;
+
+                .icon {
+                    width: 26px;
+                    height: 26px;
+                }
+            }
+        }
+    }
+
+    .gameList {
+        width: 100%;
+        margin-top: 246px;
+        padding: 0 28px;
+
+        .item {
+            @include flex-row-center;
+            justify-content: flex-start;
+            width: 100%;
+            min-height: 110px;
+            padding: 10px;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: 0 3px 8px 0 #0066FF40;
+
+            .itemImage {
+                width: 86px;
+                height: 86px;
+                border-radius: 43px;
+            }
+
+            .itemTitle {
+                @include flex-column-center;
+                align-items: flex-start;
+                margin-left: 13px;
+                width: 170px;
+                overflow: visible;
+                @include fontStyle($weight: 700);
+                color: #4098D8;
+                row-gap: 4px;
+
+                .titleTop {
+                    white-space: nowrap;
+
+                    i {
+                        text-transform: uppercase;
+                        margin-right: 5px;
+                    }
+                }
+
+                .titleBottom {
+                    font-weight: 500;
+                    color: #5A5A5A;
+                    white-space: nowrap;
+                }
+            }
+
+            .lastTitle {
+                margin-left: auto;
+                align-items: flex-end;
+                row-gap: 12px;
+                margin-right: 15px;
+            }
+
+            .quantity {
+                @include fontStyle;
+                color: $text-thuong;
+                white-space: nowrap;
+            }
+
+            .total {
+                @include fontStyle(27, 700, 33);
+                color: $red-2Q;
+            }
+        }
+
+        .last {
+            margin: 20px 0 60px;
+        }
+    }
+
+    .noData {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        @include flex-column-center;
+        font-weight: 500;
+        font-size: 24px;
+
+        p {
+            margin: 15px 0 24px;
+            color: #6C7AAB;
+            line-height: 30px;
+        }
+
+        .noDataImg {
+            width: 100px;
+            height: 100px;
+        }
+    }
+
+    .popupContent {
+            width: 660px;
+            min-height: 479px;
+            display: flex;
+            flex-direction: column;
+            background: $background-linear;
+            box-shadow: 0 3px 20px 0 #0066FF40;
+            border-radius: 15px;
+            padding: 25px 16px 34px 16px;
+            transition: all 5s;
+
+            .title {
+                font-size: 24px;
+                font-weight: 600;
+                line-height: 29px;
+                text-align: center;
+                color: $xnah-title;
+            }
+
+            .content {
+                .tips {
+                    @include fontStyle(26, 600, 32);
+                    color: $blue-2Q;
+                    margin-bottom: 7px;
+                    margin-top: 23px;
+
+                }
+
+                .selectDown {
+                    position: relative;
+                    width: 100%;
+
+                    min-height: 77px;
+
+                    .defaultTxt {
+                        position: absolute;
+                        z-index: 1;
+                        @include flex-row-center;
+                        justify-content: space-between;
+                        padding: 0 21px;
+                        height: 77px;
+                        border-radius: 36px;
+                        background: $background-linear;
+                        box-shadow: 0 3px 20px 0 #0066FF40;
+
+                        p {
+                            @include fontStyle(24, 600, 30);
+                            color: $xnah-title;
+                        }
+
+                        .down {
+                            width: 26px;
+                            height: 14px;
+                            transform: rotate(0);
+                            transition: all 500ms;
+                        }
+
+                        .up {
+                            transform: rotate(180deg);
+                        }
+                    }
+
+                    .dataPanel {
+                        @include flex-row-center;
+                        border-radius: 36px 36px 14px 14px;
+                        min-height: 254px;
+                        width: 100%;
+                        padding: 77px 18px 0;
+                        background: $background-linear;
+                        box-shadow: 0 3px 20px 0 #0066FF40;
+
+                        .dateList {
+                            margin: 20px 0px;
+                            display: flex;
+                            justify-content: center;
+                            flex-wrap: wrap;
+                            gap: 13px;
+
+                            .dateItem {
+                                min-width: 180px;
+                                height: 56px;
+                                @include fontStyle(24, 600, 30);
+                                line-height: 2.2;
+                                text-align: center;
+                                border-radius: 36px;
+                                padding: 0 16px;
+                                white-space: nowrap;
+                                background: $background-linear;
+                                box-shadow: 0 0 5px 0 #0066FF40 inset;
+                                color: $text-thuong;
+                            }
+
+                            .active {
+                                background: #35C0FF;
+                                color: white;
+                            }
+
+                            .selectTime {
+                                display: flex;
+                                width: 602px;
+                                height: 60px;
+                                justify-content: center;
+                                align-items: center;
+                                flex-shrink: 0;
+
+                                border-radius: 36px;
+                                background: linear-gradient(180deg, #FFF 0%, rgba(255, 255, 255, 0.00) 100%);
+                                box-shadow: 0 0 5px 0 rgba(0, 102, 255, 0.25) inset;
+
+                                .selecTimeItem {
+                                    flex: 2;
+                                    display: flex;
+                                    justify-content: center;
+                                    color: #5A5A5A;
+                                    @include fontStyle(24, 600);
+                                }
+                            }
+                        }
+
+                        .gameNames {
+                            width: 100%;
+                            overflow-y: auto;
+                            display: flex;
+                            flex-direction: column;
+                            row-gap: 13px;
+
+                            .nameItem {
+                                @include fontStyle;
+                                font-weight: 600;
+                                color: $text-thuong;
+                                text-transform: capitalize;
+                            }
+                        }
+                    }
+                }
+
+            }
+
+            .bottom {
+                display: flex;
+                column-gap: 20px;
+                margin-top: 34px;
+            }
+        }
+}
+
+.loading {
+    padding: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}

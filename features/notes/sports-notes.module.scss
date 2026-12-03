@@ -1,0 +1,96 @@
+/* 对应 h5 notes/component/sports/_index.module.scss */
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.settleCon {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  margin: 0 0 200px;
+  overflow: hidden auto;
+}
+
+.notesTopWrap {
+  width: 100%;
+  padding: 34px 28px 0;
+
+  .sportHeader {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 71px;
+    background-color: white;
+    border-radius: 85px;
+
+    .block {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(0deg, #02b7f0 -14.06%, #8cc4f8 148.44%);
+      border-radius: 58px;
+      box-shadow: 18px 4px 30px 0 #bafcf8bf inset;
+      transition: 0.1s ease-in-out;
+    }
+
+    .boxItem {
+      position: relative;
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      font-size: 24px;
+      font-weight: 700;
+      color: #6c7aab;
+      cursor: pointer;
+
+      .badge {
+        position: absolute;
+        top: -22px;
+        right: 10px;
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 2;
+        color: white;
+        text-align: center;
+        background-color: #d40000;
+        border-radius: 44px;
+      }
+    }
+
+    .sportActive {
+      color: white;
+
+      .refreshImg {
+        display: block;
+        width: 20px;
+        height: 20px;
+        margin-left: 15px;
+
+        &.refreshImgRotation {
+          animation: rotation 1s linear infinite;
+        }
+      }
+    }
+  }
+
+  .ann {
+    display: flex;
+    width: 100%;
+    margin: 20px 0;
+  }
+}

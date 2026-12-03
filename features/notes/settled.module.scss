@@ -1,0 +1,763 @@
+/* 已结算注单，对应 h5 notes/component/sports/settle（列表、单关、串关、赛果弹窗） */
+
+.settleCon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .countAreaWrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 100%;
+    padding: 0 28px;
+    background-color: #f0faff;
+
+    .countArea {
+      display: flex;
+      align-items: center;
+      height: 94px;
+
+      .countSide {
+        display: flex;
+        flex: 5;
+        padding: 10px;
+        margin-right: 20px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 0 4px 0 #00819d33 inset;
+
+        .countItem {
+          display: flex;
+          flex: 1;
+          flex-direction: column;
+          align-items: center;
+          font-size: 24px;
+          font-weight: 700;
+          color: #6c7aab;
+
+          i {
+            font-style: normal;
+          }
+
+          .win {
+            color: #00b31d;
+          }
+
+          .lose {
+            color: #d40000;
+          }
+
+          p + p {
+            font-weight: 500;
+            color: #5a5a5a;
+          }
+        }
+      }
+
+      .calendar {
+        width: 44px;
+        height: 44px;
+        cursor: pointer;
+      }
+    }
+  }
+
+  .listCon {
+    margin-top: 10px;
+  }
+
+  .loadMore {
+    padding-bottom: 60px;
+    margin: 10px 0;
+  }
+}
+
+.selectPopup {
+  .myContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 660px;
+    min-height: 380px;
+    padding: 33px 16px;
+    background: linear-gradient(180deg, #fff 0%, #f0faff 100%);
+    border-radius: 15px;
+    box-shadow: 0 3px 20px 0 #0066ff40;
+
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 30px;
+      color: #6c7aab;
+    }
+
+    .subTitle {
+      align-self: flex-start;
+      margin: 35px 0 22px;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 32px;
+      color: #4098d8;
+    }
+
+    .content {
+      position: relative;
+      width: 100%;
+      min-height: 77px;
+      margin-bottom: 34px;
+
+      &.contentActive {
+        background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+        border-radius: 36px 36px 14px 14px;
+        box-shadow: 0 3px 20px 0 rgb(0 102 255 / 25%);
+      }
+
+      .contentItem {
+        position: absolute;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 628px;
+        height: 77px;
+        padding: 0 20px;
+        font-size: 24px;
+        font-weight: 600;
+        color: #6c7aab;
+        cursor: pointer;
+        background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+        border-radius: 36px;
+        box-shadow: 0 3px 20px 0 #0066ff40;
+
+        .icon {
+          width: 26px;
+          height: 14px;
+          transition: all 500ms;
+          transform: rotate(0);
+        }
+
+        .upIcon {
+          transform: rotate(180deg);
+        }
+      }
+
+      .selectArea {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px 13px;
+        justify-content: center;
+        padding-top: 97px;
+
+        .selectItem {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 192px;
+          height: 56px;
+          font-size: 24px;
+          font-weight: 600;
+          color: #5a5a5a;
+          cursor: pointer;
+          background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+          border-radius: 36px;
+          box-shadow: 0 0 5px 0 #0066ff40 inset;
+        }
+
+        .select {
+          color: #fff;
+          background: linear-gradient(0deg, #35c0ff, #35c0ff), linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+        }
+
+        .selectTime {
+          display: flex;
+          flex-shrink: 0;
+          align-items: center;
+          justify-content: center;
+          width: 602px;
+          height: 60px;
+          margin-bottom: 20px;
+          background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+          border-radius: 36px;
+          box-shadow: 0 0 5px 0 rgb(0 102 255 / 25%) inset;
+
+          .selecTimeItem {
+            display: flex;
+            flex: 2;
+            justify-content: center;
+            color: #5a5a5a;
+            cursor: pointer;
+            @include fontStyle(24, 600);
+          }
+        }
+      }
+
+      .dataPanel {
+        @include flex-row-center;
+        width: 100%;
+        min-height: 144px;
+        padding: 70px 18px 0;
+        background: $background-linear;
+        border-radius: 36px 36px 14px 14px;
+        box-shadow: 0 3px 20px 0 #0066ff40;
+
+        .gameNames {
+          display: flex;
+          flex-direction: column;
+          row-gap: 13px;
+          width: 100%;
+          overflow-y: auto;
+
+          .nameItem {
+            @include fontStyle;
+            color: $text-thuong;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+
+    .footer {
+      display: flex;
+      column-gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+  }
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 100px;
+}
+
+/* antd Mask（白色 10%）+ 48px 加载圈 */
+.loadingMask {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(255 255 255 / 10%);
+}
+
+/* 提前结算明细、拒单原因、赛果：单关 / 串关里的弹窗内容一致 */
+.infoContent {
+  width: 650px;
+  height: 250px;
+  padding: 48px 68px;
+  background-color: white;
+  border: 2px solid #dafbff;
+  border-radius: 16px;
+
+  .detail {
+    display: flex;
+    flex-direction: column;
+    row-gap: 34px;
+    width: 100%;
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 30px;
+      color: #5a5a5a;
+
+      p + p {
+        font-weight: 700;
+        color: #4098d8;
+      }
+    }
+  }
+}
+
+.detailContent {
+  @include flex-column-center;
+  width: 680px;
+  height: initial;
+  padding: 24px 32px;
+  background: linear-gradient(180deg, #fff 0%, #f0faff 100%);
+  border-radius: 16px;
+  box-shadow: 0 3px 20px 0 #0066ff40;
+
+  .head {
+    width: 100%;
+    color: #4098d8;
+    @include fontStyle(26, 700, 32);
+  }
+
+  .detailTitle {
+    @include flex-row-center;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin: 10px 0;
+
+    .icon {
+      width: 32px;
+      height: 32px;
+      margin-right: 10px;
+    }
+
+    .matchName {
+      color: #5a5a5a;
+      overflow-wrap: break-word;
+      @include fontStyle(24, 700, 30);
+    }
+  }
+
+  .content {
+    width: 100%;
+    overflow: auto hidden;
+    background: linear-gradient(to bottom, #35c0ff 0%, #35c0ff 50%, #fff0 50%, #fff0 100%);
+    border: 1px solid #35c0ff;
+    border-radius: 10px;
+
+    .resTable {
+      display: flex;
+      border-radius: 0 0 10px 10px;
+
+      .resItem {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+
+        .resTitle {
+          flex: 1;
+          padding: 18px 23px 10px;
+          color: white;
+          text-align: center;
+          white-space: nowrap;
+          @include fontStyle(24, 700, 30);
+        }
+
+        .resContent {
+          padding: 16px 0 15px;
+          color: #6c7aab;
+          text-align: center;
+          @include fontStyle(24, 700, 30);
+        }
+      }
+    }
+  }
+}
+
+.cancelContent {
+  @include flex-column-center;
+  height: 187px;
+  padding: 38px 0;
+  background: linear-gradient(180deg, #fff 0%, #f0faff 100%);
+  border-radius: 16px;
+  box-shadow: 0 3px 20px 0 #0066ff40;
+
+  .head {
+    width: 100%;
+    margin-bottom: 28px;
+    color: #4098d8;
+    text-align: center;
+    @include fontStyle(34, 800, 41);
+  }
+
+  .content {
+    width: 100%;
+    color: #5a5a5a;
+    text-align: center;
+    @include fontStyle(24, 500, 40);
+  }
+}
+
+.balanceContent {
+  display: flex;
+  justify-content: flex-start;
+
+  .contentItem {
+    display: flex;
+    flex-direction: column;
+
+    .title {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 30px;
+    }
+
+    .amount {
+      margin-top: 5px;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 32px;
+      color: #4098d8;
+    }
+
+    &:last-child {
+      margin-right: 75px;
+      margin-left: auto;
+    }
+  }
+}
+
+/* 单关、串关里的选项描述行 */
+.subTitle {
+  width: 500px;
+
+  .home {
+    margin-right: 20px;
+    font-size: 24px;
+    font-weight: 500;
+    color: #d40000;
+  }
+
+  .item {
+    margin-right: 20px;
+    font-size: 24px;
+    font-weight: 500;
+    color: #5a5a5a;
+
+    span {
+      margin-right: 5px;
+    }
+  }
+
+  .odds {
+    @include fontStyle(26, 800, 32);
+    color: $blue-2Q;
+  }
+}
+
+.betInfo {
+  display: flex;
+  flex-direction: column;
+
+  .orderItem {
+    color: $text-thuong;
+  }
+}
+
+/* ---- 单关 ---- */
+.settleItem {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 0;
+  margin: 0 28px 23px;
+  background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+  border-radius: 15px;
+  box-shadow: 0 3px 20px 0 #0066ff40;
+
+  .orderTop {
+    display: flex;
+    flex-direction: column;
+    padding: 0 18px;
+
+    .matchTitle {
+      @include flex-row-center;
+      align-items: flex-start;
+      justify-content: space-between;
+
+      .titleIcon {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+
+        &::before {
+          position: absolute;
+          top: 10px;
+          left: -10px;
+          width: 6px;
+          height: 30px;
+          content: '';
+          background-color: #4098d8;
+          border-radius: 3px;
+        }
+
+        .icon {
+          width: 48px;
+          height: 48px;
+          margin-right: 10px;
+        }
+
+        .matchName {
+          width: 445px;
+          color: #6c7aab;
+          word-break: break-word;
+          @include fontStyle(26, 800, 30);
+        }
+      }
+
+      .status {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 24px;
+        font-weight: 500;
+        color: #00b31d;
+        text-align: center;
+        white-space: nowrap;
+
+        .tipIcon {
+          width: 30px;
+          height: 30px;
+          margin-top: 4px;
+        }
+      }
+    }
+
+    .infoCon {
+      position: relative;
+      margin-top: 15px;
+
+      .statusIcon {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        width: 110px;
+        height: 100px;
+      }
+
+      .halfStatusIcon {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        width: 162px;
+        height: 95px;
+      }
+    }
+  }
+
+  .infoItem {
+    display: flex;
+    flex-direction: column;
+
+    .gameScore {
+      display: flex;
+      align-items: center;
+      margin-top: 23px;
+      color: $blue-2Q;
+      @include fontStyle(26, 800, 32);
+
+      .icon {
+        width: 20px;
+        height: 24px;
+        margin-left: 10px;
+        cursor: pointer;
+      }
+    }
+  }
+
+  .balanceContent {
+    padding: 0 18px;
+    margin: 15px 0;
+  }
+
+  .betBtnArea {
+    padding: 0 18px;
+
+    .betInfo {
+      .orderItem {
+        @include fontStyle(24, 500, 32);
+      }
+
+      .cashOut {
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+        cursor: pointer;
+
+        p {
+          font-size: 26px;
+          font-weight: 800;
+          line-height: 32px;
+          color: #4098d8;
+          text-decoration: underline;
+        }
+
+        .more {
+          width: 10px;
+          height: 20px;
+          margin-left: 15px;
+        }
+      }
+    }
+
+    .cashOutLine {
+      padding-top: 20px;
+      margin-top: 20px;
+      border-top: 1px solid #b4dfff;
+    }
+  }
+}
+
+/* ---- 串关 ---- */
+.collusionSettleItem {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 0;
+  margin: 0 28px 23px;
+  background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+  border-radius: 15px;
+  box-shadow: 0 3px 20px 0 #0066ff40;
+
+  .orderTop {
+    display: flex;
+    flex-direction: column;
+    padding: 0 18px;
+
+    .colMatchTitle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .titleTxt {
+        position: relative;
+        display: flex;
+        align-items: center;
+        margin-left: 20px;
+        font-size: 26px;
+        font-weight: 800;
+        line-height: 32px;
+        color: #6c7aab;
+
+        &::before {
+          position: absolute;
+          top: 0;
+          left: -20px;
+          width: 6px;
+          height: 30px;
+          content: '';
+          background-color: #4098d8;
+          border-radius: 3px;
+        }
+      }
+
+      .colStatus {
+        display: flex;
+        column-gap: 8px;
+        align-items: center;
+        color: #00b31d;
+        @include fontStyle(24, 500, 30);
+
+        .tipIcon {
+          width: 30px;
+          height: 30px;
+        }
+      }
+    }
+
+    .collusionInfoCon {
+      margin-top: 15px;
+    }
+  }
+
+  .teamInfo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #b4dfff;
+
+    .mainTitle {
+      display: flex;
+      align-items: flex-start;
+      margin: 13px 0 15px;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 32px;
+      color: #6c7aab;
+      text-align: left;
+
+      .icon {
+        width: 48px;
+        height: 48px;
+        margin-right: 10px;
+      }
+    }
+
+    .subTitle {
+      word-break: break-word;
+
+      .odds {
+        color: #4098d8;
+      }
+    }
+
+    .teamScore {
+      display: flex;
+      align-items: center;
+      margin: 15px 0 25px;
+      color: $xnah-title;
+      @include fontStyle(26, 800, 32);
+
+      .icon {
+        width: 20px;
+        height: 24px;
+        margin-left: 10px;
+        cursor: pointer;
+      }
+    }
+
+    .result {
+      position: absolute;
+      top: 50%;
+      right: 20px;
+      font-size: 24px;
+      font-weight: 500;
+      transform: translateY(-50%);
+    }
+  }
+
+  .balanceContent {
+    padding: 23px 0 5px;
+    margin: 0 18px;
+    border-top: 1px solid #b4dfff;
+  }
+
+  .colBetBtnArea {
+    @include flex-row-center;
+    justify-content: space-between;
+    padding: 0 18px;
+
+    .betInfo .orderItem {
+      display: flex;
+      align-items: center;
+      @include fontStyle(24, 500, 30);
+    }
+
+    .resImg {
+      width: 110px;
+      height: 100px;
+      margin-right: 20px;
+    }
+
+    .halfResImg {
+      width: 162px;
+      height: 95px;
+      margin-right: 20px;
+    }
+  }
+
+  .colCashOut {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    margin-left: 20px;
+    cursor: pointer;
+
+    p {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 32px;
+      color: #4098d8;
+      text-decoration: underline;
+    }
+
+    .more {
+      width: 10px;
+      height: 20px;
+      margin-left: 15px;
+    }
+  }
+}

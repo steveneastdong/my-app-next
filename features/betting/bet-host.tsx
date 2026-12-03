@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import cartCenterImg from "@/assets/h5/sports/img/betCart-center.png";
+import { fetchFbToken } from "@/features/sport-detail/api";
 import { useSession } from "@/lib/h5/session";
 import { BetList } from "./bet-list";
 import { useOrderSocket } from "./order-events";
@@ -19,7 +20,7 @@ const showCart = (pathname: string) => ["/sports", "/live", "/liveBroadcastSched
  */
 export function BetHost({ language }: { language: BetLanguage | null }) {
   const pathname = usePathname();
-  const { token } = useSession();
+  const { token, userName } = useSession();
   const count = useBetStore((s) => s.betList.length);
   const setVisible = useBetStore((s) => s.setVisible);
 
@@ -30,6 +31,11 @@ export function BetHost({ language }: { language: BetLanguage | null }) {
     void Promise.resolve(useBetStore.persist.rehydrate()).then(() => setReady(true));
   }, []);
   useOrderSocket(token);
+
+  // 登录后换取 FB 令牌（查询投注限额、赔率要用），与 h5 一样每次登录 / 进入页面时取一次
+  useEffect(() => {
+    if (userName) void fetchFbToken();
+  }, [userName]);
 
   return (
     <>

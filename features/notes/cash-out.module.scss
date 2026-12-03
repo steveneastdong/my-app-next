@@ -1,0 +1,38 @@
+/* 提前结算相关提示，对应 h5 unSettle/_index.module.scss 的 .toastTips */
+
+.toastTips {
+  @include flex-row-center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 18px 16px 16px;
+  margin: 14px 8px 14px 0;
+  background-color: white;
+  border: 1px solid #4098d8;
+  border-radius: 60px;
+
+  &.success {
+    border: 1px solid #00861b;
+  }
+
+  &.fail {
+    border: 1px solid #d40000;
+  }
+
+  .icon {
+    width: 60px;
+    height: 60px;
+    margin-right: 20px;
+  }
+
+  p {
+    @include fontStyle(24, 600, 30);
+    color: #6c7aab;
+    white-space: break-spaces;
+  }
+
+  .title {
+    @include fontStyle(24, 800, 30);
+    color: #09bb1b;
+    white-space: nowrap;
+  }
+}

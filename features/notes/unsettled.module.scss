@@ -1,0 +1,148 @@
+/* 对应 h5 notes/component/sports/unSettle/_index.module.scss */
+
+.unSettleCon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  padding-top: 20px;
+
+  .scrollerWrapper {
+    display: flex;
+    flex-direction: column;
+    row-gap: 23px;
+    margin-top: 0;
+  }
+}
+
+.earlySettle {
+  border-radius: 16px;
+
+  .earlyPanel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 715px;
+    min-height: 585px;
+    padding-bottom: 23px;
+    overflow: hidden;
+    background-color: white;
+    border: 2px solid #dafbff;
+    border-radius: 16px;
+
+    .head {
+      min-height: 182px;
+      padding: 23px 0;
+      color: white;
+      text-align: center;
+      background-color: #0b9ff2;
+
+      .title {
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 42px;
+      }
+
+      .subTitle {
+        margin-top: 11px;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 30px;
+
+        i {
+          font-style: normal;
+          white-space: nowrap;
+        }
+      }
+    }
+
+    .content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      row-gap: 34px;
+      align-items: center;
+      justify-content: center;
+
+      .contentItem {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0 81px;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 30px;
+        color: #5a5a5a;
+
+        span + span {
+          font-weight: 700;
+          color: #4098d8;
+        }
+      }
+    }
+
+    .btnArea {
+      display: flex;
+      flex-direction: column;
+      row-gap: 12px;
+      padding: 0 24px;
+    }
+  }
+}
+
+.preSettleDetail {
+  width: 650px;
+  padding: 48px 68px;
+  background-color: white;
+  border: 2px solid #dafbff;
+  border-radius: 16px;
+
+  .detail {
+    display: flex;
+    flex-direction: column;
+    row-gap: 34px;
+    width: 100%;
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 30px;
+      color: #5a5a5a;
+
+      p + p {
+        font-weight: 700;
+        color: #4098d8;
+      }
+    }
+  }
+}
+
+.cancelAlert {
+  @include flex-column-center;
+  justify-content: space-between;
+  width: 695px;
+  height: 320px;
+  padding: 29px 32px;
+  border-radius: 15px;
+
+  .title {
+    @include fontStyle(34, 800, 42);
+    color: #4098d8;
+  }
+
+  .content {
+    @include fontStyle(24, 500, 40);
+    color: #5a5a5a;
+    text-align: center;
+  }
+
+  .btnCon {
+    @include flex-row-center;
+    column-gap: 20px;
+  }
+}

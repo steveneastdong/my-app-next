@@ -1,0 +1,43 @@
+/* 对应 h5 notes/component/eventNotify/_index.module.scss */
+
+.announcements {
+  @include flex-row-center;
+  justify-content: flex-start;
+  cursor: pointer;
+
+  .annTitle {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+
+    img {
+      width: 23px;
+      height: 24px;
+      margin-right: 8px;
+    }
+
+    .tip {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 30px;
+      color: #4098d8;
+    }
+  }
+
+  .tipContent {
+    flex: 1;
+    min-width: 0;
+    margin-top: 2px;
+    margin-left: 12px;
+
+    .marqueeText {
+      @include fontStyle(24, 500, 30);
+      color: #5a5a5a;
+    }
+  }
+}

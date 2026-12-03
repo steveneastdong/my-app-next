@@ -1,0 +1,52 @@
+/* 对应 h5 singlePanel/infoItem 与 collusionPanel/teamInfoItem 的样式 */
+
+.content {
+  display: flex;
+  flex-direction: column;
+
+  .subTitle {
+    .home {
+      margin-right: 20px;
+      font-size: 24px;
+      font-weight: 500;
+      color: #d40000;
+    }
+
+    .item {
+      margin-right: 20px;
+      font-size: 24px;
+      font-weight: 500;
+      color: #5a5a5a;
+
+      span {
+        margin-right: 5px;
+      }
+    }
+
+    .odds {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 32px;
+      color: #4098d8;
+    }
+  }
+}
+
+.infoContent {
+  border-top: 1px solid #b4dfff;
+
+  .mainTitle {
+    display: flex;
+    align-items: flex-start;
+    margin: 13px 0 15px;
+    @include fontStyle(26, 800, 32);
+    color: #6c7aab;
+    text-align: left;
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      margin-right: 10px;
+    }
+  }
+}

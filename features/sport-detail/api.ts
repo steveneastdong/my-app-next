@@ -42,6 +42,17 @@ export function fbApiUrl(serverUrl?: string | null): Promise<string | null> {
   return urlRequest;
 }
 
+/**
+ * 登录后向会员后台换取 FB 令牌，对应 h5 auth-context 里 userName 变化时调用的 getFbMatchApiToken。
+ * 投注前查询赔率 / 限额等接口必须带令牌，否则返回未登录
+ */
+export const fetchFbToken = () =>
+  post("/v1/match/getToken", {})
+    .then((res) => {
+      if (res.code === 0 && res.data) localStorage.setItem(TOKEN_KEY, JSON.stringify(res.data));
+    })
+    .catch(() => {});
+
 /** FB 令牌过期：向会员后台刷新，对应 h5 api/match refreshToken */
 const refreshToken = () =>
   post("/v1/match/refreshToken", {})

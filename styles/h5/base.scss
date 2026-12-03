@@ -7,11 +7,16 @@
 
 .h5-root {
   min-height: 100dvh;
+  background: #f0faff;
+}
+
+// .h5-portal：挂到 body 上的弹窗（与 antd-mobile 的 Popup 一样）不在 .h5-root 里，用它继承同样的字体
+.h5-root,
+.h5-portal {
   font-family: var(--font-montserrat), var(--font-roboto), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
   font-size: 12PX;
   line-height: 1.5;
   color: #0e0e0f;
-  background: #f0faff;
   -webkit-font-smoothing: antialiased;
 
   a {
