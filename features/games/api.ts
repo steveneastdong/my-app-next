@@ -1,25 +1,25 @@
 "use client";
 
 import { post } from "@/lib/h5/request";
-import type { Pagination } from "@/lib/h5/types";
-import { BANNER_PARAMS, GAME_MENU_PARAMS } from "./build-games";
-import type { BannerItem, GameEntryRes, GameItem, GameMenu } from "./types";
+import { gameRequests, toBanners, toGamePage, type ApiRequest, type GameListParams } from "./shared";
+import type { GameEntryRes } from "./types";
 
-/** 获取游戏第三方菜单列表 */
-export const getGameMenu = () => post<GameMenu>("/casino/third/casino/getGameMenu", GAME_MENU_PARAMS);
+/** 浏览器端发起共用定义里的请求 */
+const send = <T>({ path, body }: ApiRequest<T>, signal?: AbortSignal) => post<T>(path, body, { signal });
 
-/** 获取 Banner */
-export const getBannerList = () => post<Pagination<BannerItem>>("/system/getBannerList", BANNER_PARAMS);
+/** 游戏第三方菜单 */
+export const getGameMenu = () => send(gameRequests.menu());
 
-/** 获取某厂商的游戏列表 */
-export const getGameList = (
-  params: { gameType: string; platform: string; page: number; size: number; vnName?: string },
-  signal?: AbortSignal,
-) => post<Pagination<GameItem>>("/casino/getCasinoHallList", { h5Support: 1, status: 1, ...params }, { signal });
+/** 大厅 Banner（已排序） */
+export const getBanners = (signal?: AbortSignal) => send(gameRequests.banners(), signal).then((res) => toBanners(res.data));
 
-/** 获取热门游戏 */
+/** 某厂商的一页游戏 */
+export const getGamePage = (params: GameListParams, signal?: AbortSignal) =>
+  send(gameRequests.list(params), signal).then((res) => toGamePage(res.data));
+
+/** 今日热门 */
 export const getHotGames = (gameType: string, signal?: AbortSignal) =>
-  post<GameItem[]>("/casino/getHotGames", { gameType, flashSupport: "1" }, { signal });
+  send(gameRequests.hot(gameType), signal).then((res) => res.data ?? []);
 
 /** 获取进入游戏的地址 */
 export const getGameEntry = (params: {

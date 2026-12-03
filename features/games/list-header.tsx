@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import backSvg from "@/assets/h5/common/svg/back.svg";
 import iconMenu from "@/assets/h5/common/svg/icon-menu.svg";
 import searchSvg from "@/assets/h5/common/svg/search.svg";
 import { fileUrl } from "@/lib/h5/files";
+import { useLockBodyScroll } from "@/lib/h5/hooks";
 import type { GameCategoryData } from "./types";
-import { useGameQuery } from "./use-game-query";
+import { useGameQuery } from "./list-query";
 import styles from "./list-header.module.scss";
 
 /** 切换厂商的全屏菜单 */
@@ -19,12 +20,7 @@ function MenuOverlay({
   onClose: () => void;
   onChange: (key: string) => void;
 }) {
-  useEffect(() => {
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, []);
+  useLockBodyScroll();
 
   return (
     <div className={styles.menuOverlay}>
@@ -57,7 +53,7 @@ function MenuOverlay({
 /** 游戏列表页顶部：分类头图、返回、切换厂商、搜索。对应 h5 pages/game/List/components/Header */
 export function ListHeader({ keywords, onKeywordsChange }: { keywords: string; onKeywordsChange: (v: string) => void }) {
   const [showMenu, setShowMenu] = useState(false);
-  const { goBack, goTo, currentCategory, currentSupplier } = useGameQuery();
+  const { goBack, switchSupplier, currentCategory, currentSupplier } = useGameQuery();
 
   return (
     <>
@@ -84,7 +80,7 @@ export function ListHeader({ keywords, onKeywordsChange }: { keywords: string; o
           category={currentCategory}
           onClose={() => setShowMenu(false)}
           onChange={(key) => {
-            goTo({ supplier: key });
+            switchSupplier(key);
             setShowMenu(false);
           }}
         />

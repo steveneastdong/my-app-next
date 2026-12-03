@@ -10,7 +10,7 @@ import iconCorner2Svg from "@/assets/h5/sports/svg/icon-corner-2.svg";
 import iconHt2Svg from "@/assets/h5/sports/svg/icon-ht-2.svg";
 import { getMatchList } from "@/features/sports/api";
 import { COMPANY_LOGO, s3Url } from "@/features/sports/constants";
-import { useHydrated } from "@/features/sports/hooks";
+import { useHydrated, useLockBodyScroll } from "@/lib/h5/hooks";
 import type { MatchItem } from "@/features/sports/types";
 import { formatBeginTime, formatDay } from "@/features/sports/utils";
 import { getScores, MatchStatus, OUTRIGHT_MATCH, ScoreType } from "./constants";
@@ -201,12 +201,7 @@ function Siblings({ onClose }: { onClose: () => void }) {
   }, [data.lg.id, data.sid, type]);
 
   // 弹层打开时锁住页面滚动
-  useEffect(() => {
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, []);
+  useLockBodyScroll();
 
   const onOuterClick = (e: MouseEvent) => {
     if (e.target === outerRef.current) onClose();

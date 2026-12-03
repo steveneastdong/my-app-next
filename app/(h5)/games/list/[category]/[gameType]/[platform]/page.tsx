@@ -5,7 +5,8 @@ import { GameList } from "@/features/games/game-list";
 import { getLobbyData, getSupplierGames } from "@/features/games/server";
 import { FullPageLoading } from "@/features/shell/loading";
 import type { GameCategory } from "@/features/games/types";
-import { ListQueryProvider } from "@/features/games/use-game-query";
+import { ListQueryProvider } from "@/features/games/list-query";
+import { hasSubList, isSelfSports } from "@/features/games/shared";
 import styles from "@/features/games/games-view.module.scss";
 
 export const metadata: Metadata = { title: "Sảnh Game - 2Q" };
@@ -18,7 +19,7 @@ export async function generateStaticParams() {
   const { games } = await getLobbyData();
   const params = Object.entries(games ?? {}).flatMap(([category, data]) =>
     (data?.items ?? [])
-      .filter((el) => el.gameCode !== "2Q" && Number(el.gameLevel) > 1)
+      .filter((el) => !isSelfSports(el) && hasSubList(el))
       .map((el) => ({ category, gameType: el.gameType, platform: el.platform })),
   );
   return params.length ? params : [{ category: "1", gameType: "1", platform: "PG" }];
@@ -53,7 +54,7 @@ async function SupplierGameList({ params }: { params: Params }) {
   const data = await getSupplierGames(gameType, platform);
 
   return (
-    <ListQueryProvider category={category as GameCategory} supplier={`${gameType}/${platform}`}>
+    <ListQueryProvider category={category as GameCategory} gameType={gameType} platform={platform}>
       <GameList initial={data.first} initialHot={data.hot} />
     </ListQueryProvider>
   );

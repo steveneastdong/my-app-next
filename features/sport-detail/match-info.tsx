@@ -14,7 +14,7 @@ import iconHtSvg from "@/assets/h5/sports/svg/icon-ht.svg";
 import iconVideoSvg from "@/assets/h5/sports/svg/icon-video.svg";
 import { alertModal } from "@/features/shell/modal";
 import { COMPANY_LOGO } from "@/features/sports/constants";
-import { useHydrated } from "@/features/sports/hooks";
+import { useHydrated } from "@/lib/h5/hooks";
 import { formatBeginTime } from "@/features/sports/utils";
 import { useSession } from "@/lib/h5/session";
 import { matchVideoStatistics } from "./api";

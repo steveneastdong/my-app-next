@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import defaultSport from "@/assets/h5/common/img/defaultSport.png";
-import { useHydrated } from "@/features/sports/hooks";
+import { useHydrated } from "@/lib/h5/hooks";
 import { showByMatchStatus, sportImg } from "@/features/sports/constants";
 import { formatBeginTime } from "@/features/sports/utils";
 import { useMatchPeriodNames, usePeriodName } from "./language";

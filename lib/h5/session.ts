@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useHydrated } from "./hooks";
 
 /** 登录态与 h5 一致：token / userName 存在 localStorage */
 const EVENT = "h5-session-change";
@@ -22,8 +23,6 @@ const read = (key: string) => () => {
   }
 };
 
-const noopSubscribe = () => () => {};
-
 /**
  * ready：登录信息是否已从 localStorage 读到。
  * 水合时用的是服务端快照（未登录），水合完成后才换成真实值；
@@ -32,7 +31,7 @@ const noopSubscribe = () => () => {};
 export function useSession() {
   const userName = useSyncExternalStore(subscribe, read("userName"), () => null);
   const token = useSyncExternalStore(subscribe, read("token"), () => null);
-  const ready = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const ready = useHydrated();
   return { userName, token, isLogin: !!token, ready };
 }
 

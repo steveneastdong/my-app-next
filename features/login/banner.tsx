@@ -5,7 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
-import { useHydrated } from "@/features/sports/hooks";
+import { useHydrated } from "@/lib/h5/hooks";
 import { fileUrl } from "@/lib/h5/files";
 import styles from "./styles/banner.module.scss";
 

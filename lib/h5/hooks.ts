@@ -1,0 +1,50 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+const noopSubscribe = () => () => {};
+
+/** 服务端渲染和水合阶段为 false，之后为 true（只能在浏览器里确定的内容等到这之后再显示） */
+export const useHydrated = () => useSyncExternalStore(noopSubscribe, () => true, () => false);
+
+/** 挂载期间锁住页面滚动（弹层、全屏菜单用），卸载时恢复原值 */
+export function useLockBodyScroll() {
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
+}
+
+/**
+ * 服务端首屏数据的浏览器兜底：initial 有值时直接用（服务端数据随路由一起更新）；
+ * 为 null（服务端取数失败）时按 key 在浏览器里请求一次。key 为 null 时不请求。
+ * fetcher 自己处理失败（需要兜底值时在里面 catch），这里忽略 reject。
+ */
+export function useFallbackData<T>(
+  initial: T | null,
+  key: string | null,
+  fetcher: (key: string, signal: AbortSignal) => Promise<T>,
+): T | null {
+  const [fetched, setFetched] = useState<{ key: string; data: T } | null>(null);
+  const fetcherRef = useRef(fetcher);
+  useEffect(() => {
+    fetcherRef.current = fetcher;
+  });
+
+  const missing = initial === null && key !== null && fetched?.key !== key;
+  useEffect(() => {
+    if (!missing || key === null) return;
+    const ctrl = new AbortController();
+    fetcherRef.current(key, ctrl.signal).then(
+      (data) => !ctrl.signal.aborted && setFetched({ key, data }),
+      () => {},
+    );
+    return () => ctrl.abort();
+  }, [missing, key]);
+
+  if (initial !== null) return initial;
+  return fetched?.key === key ? fetched.data : null;
+}

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import backNav from "@/assets/h5/game/img/back_nav.png";
 import bigBox from "@/assets/h5/game/img/big-box-icon.png";
 import goDeposit from "@/assets/h5/game/img/go_deposit.png";
+import { getStagePlatform } from "./stage-store";
 import styles from "./quick-icons.module.scss";
 
 const SIZE = 33;
@@ -107,7 +108,7 @@ export function QuickIcons() {
             alt="back"
             draggable={false}
             onClick={() => {
-              if (localStorage.getItem("platform") === "PTSS") router.push("/games");
+              if (getStagePlatform() === "PTSS") router.push("/games");
               else router.back();
             }}
           />

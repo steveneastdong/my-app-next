@@ -1,9 +1,12 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { serverPost } from "@/lib/h5/server";
-import type { Pagination } from "@/lib/h5/types";
-import { BANNER_PARAMS, buildGames, GAME_MENU_PARAMS } from "./build-games";
-import type { BannerItem, GameItem, GameMenu, Games } from "./types";
+import { buildGames } from "./build-games";
+import { gameRequests, toBanners, toGamePage, type ApiRequest, type Page } from "./shared";
+import type { BannerItem, GameItem, Games } from "./types";
+
+/** 服务端发起共用定义里的请求，失败返回 null */
+const send = <T>({ path, body }: ApiRequest<T>) => serverPost<T>(path, body);
 
 /**
  * 游戏大厅首屏数据：菜单和 Banner 都是公开接口，服务端取数后缓存，进入预渲染的页面外壳。
@@ -14,27 +17,13 @@ export async function getLobbyData(): Promise<{ games: Games | null; banners: Ba
   cacheLife("minutes");
   cacheTag("h5-games");
 
-  const [menu, banners] = await Promise.all([
-    serverPost<GameMenu>("/casino/third/casino/getGameMenu", GAME_MENU_PARAMS),
-    serverPost<Pagination<BannerItem>>("/system/getBannerList", BANNER_PARAMS),
-  ]);
-
-  return {
-    games: menu ? buildGames(menu) : null,
-    banners: banners
-      ? banners.list
-          .map(({ id, bannerSort, bannerUrl, link }) => ({ id, bannerSort, bannerUrl, link }))
-          .sort((a, b) => a.bannerSort - b.bannerSort)
-      : null,
-  };
+  const [menu, banners] = await Promise.all([send(gameRequests.menu()), send(gameRequests.banners())]);
+  return { games: menu && buildGames(menu), banners: banners && toBanners(banners) };
 }
-
-/** 列表页每页条数（与 h5 一致） */
-export const GAME_LIST_PAGE_SIZE = 16;
 
 export type SupplierGames = {
   /** 第一页游戏（不带搜索词）；取数失败为 null，浏览器会自己再请求 */
-  first: { list: GameItem[]; noMore: boolean } | null;
+  first: Page<GameItem> | null;
   /** 今日热门；取数失败为 null */
   hot: GameItem[] | null;
 };
@@ -46,21 +35,8 @@ export async function getSupplierGames(gameType: string, platform: string): Prom
   cacheTag("h5-games", `h5-games-${gameType}-${platform}`);
 
   const [page, hot] = await Promise.all([
-    serverPost<Pagination<GameItem>>("/casino/getCasinoHallList", {
-      h5Support: 1,
-      status: 1,
-      gameType,
-      platform,
-      page: 1,
-      size: GAME_LIST_PAGE_SIZE,
-    }),
-    serverPost<GameItem[]>("/casino/getHotGames", { gameType, flashSupport: "1" }),
+    send(gameRequests.list({ gameType, platform, page: 1 })),
+    send(gameRequests.hot(gameType)),
   ]);
-
-  return {
-    first: page
-      ? { list: page.list ?? [], noMore: page.currPageNum === page.totalPage || !page.list?.length }
-      : null,
-    hot,
-  };
+  return { first: page && toGamePage(page), hot };
 }

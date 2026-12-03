@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
+import { useLockBodyScroll } from "@/lib/h5/hooks";
 import { formatFloat } from "./utils";
 import styles from "./filter-kit.module.scss";
 
@@ -139,13 +140,7 @@ function PickerPanel({ title, min, max, value, onClose, onConfirm }: Omit<DatePi
   });
 
   // 打开时禁止页面滚动
-  useEffect(() => {
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, []);
+  useLockBodyScroll();
 
   const minY = min.getFullYear();
   const maxY = max.getFullYear();

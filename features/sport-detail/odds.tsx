@@ -12,7 +12,7 @@ import upArrowSvg from "@/assets/h5/sports/svg/up_arrow.svg";
 import upArrowActiveSvg from "@/assets/h5/sports/svg/up_arrow_active.svg";
 import { useAddBet, useIsSelected } from "@/features/betting/add-bet";
 import { COMPANY_LOGO } from "@/features/sports/constants";
-import { useHydrated } from "@/features/sports/hooks";
+import { useHydrated } from "@/lib/h5/hooks";
 import { formatBeginTime } from "@/features/sports/utils";
 import { useSession } from "@/lib/h5/session";
 import {

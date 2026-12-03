@@ -1,11 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { alertModal } from "@/features/shell/modal";
 import { fileUrl } from "@/lib/h5/files";
-import { useGameContext } from "./context";
+import { CATEGORY_ORDER } from "./build-games";
+import { useGames } from "./context";
+import { gameListHref, hasSubList, isSelfSports } from "./shared";
+import type { GameCategory, GameCategoryData, GameSupplier } from "./types";
 import { useGameEntry } from "./use-game-entry";
-import { CATEGORY_ORDER, type GameCategory, type GameCategoryData, type GameSupplier } from "./types";
 import styles from "./sections.module.scss";
 
 /**
@@ -26,29 +27,13 @@ function SupplierTile({ item, onClick }: { item: GameSupplier; onClick: () => vo
 
 function Section({ item, category }: { item: GameCategoryData; category: GameCategory }) {
   const router = useRouter();
-  const { doGameEntry } = useGameEntry();
+  const { enterGame } = useGameEntry();
 
-  const handleClick = async (el: GameSupplier) => {
-    // 2Q 自营体育：进入体育首页
-    if (el.gameCode === "2Q") {
-      router.push("/sports");
-      return;
-    }
+  const handleClick = (el: GameSupplier) => {
+    if (isSelfSports(el)) router.push("/sports");
+    else if (hasSubList(el)) router.push(gameListHref(category, el.key));
     // 没有二级列表：直接进入游戏
-    if (!(Number(el.gameLevel) > 1)) {
-      const result = await doGameEntry({
-        item: {
-          casinoName: el.platform,
-          gameCode: el.gameCode,
-          gameType: el.gameType,
-          gameCategory: el.gameCategory,
-        },
-      });
-      if (result instanceof Error) void alertModal(result.message, { autoClose: 4000, closeOnMaskClick: true });
-      return;
-    }
-    // 有二级列表：进入厂商游戏列表
-    router.push(`/games?${new URLSearchParams({ category, supplier: el.key })}`);
+    else void enterGame({ item: { casinoName: el.platform, gameCode: el.gameCode, gameType: el.gameType, gameCategory: el.gameCategory } });
   };
 
   return (
@@ -69,7 +54,7 @@ function Section({ item, category }: { item: GameCategoryData; category: GameCat
 
 /** 大厅分类列表，对应 h5 pages/game/components/Sections */
 export function Sections() {
-  const { games } = useGameContext();
+  const games = useGames();
   return (
     <div className={styles.sections}>
       {CATEGORY_ORDER.map((k) => {

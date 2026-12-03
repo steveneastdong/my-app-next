@@ -18,17 +18,6 @@ export enum GameCategory {
   eSports = "8",
 }
 
-/** 大厅里各分类的展示顺序 */
-export const CATEGORY_ORDER = [
-  GameCategory.sports,
-  GameCategory.fishing,
-  GameCategory.slot,
-  GameCategory.viet,
-  GameCategory.live,
-  GameCategory.lottery,
-  GameCategory.eSports,
-] as const;
-
 /** 接口 /casino/third/casino/getGameMenu 的单项 */
 export interface GameMenuItem {
   gameLogo: string;

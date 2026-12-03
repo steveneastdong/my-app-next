@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { fileUrl } from "@/lib/h5/files";
+import { useFallbackData } from "@/lib/h5/hooks";
 import { getHotGames } from "./api";
+import { useGameQuery } from "./list-query";
 import type { GameItem } from "./types";
 import { useGameEntry } from "./use-game-entry";
-import { useGameQuery } from "./use-game-query";
 import styles from "./pinned.module.scss";
 
 /**
@@ -13,24 +13,9 @@ import styles from "./pinned.module.scss";
  * initialList 来自服务端；为 null（服务端取数失败）时在浏览器里再请求。
  */
 export function Pinned({ initialList }: { initialList: GameItem[] | null }) {
-  const { currentSupplier } = useGameQuery();
-  const { doGameEntry } = useGameEntry();
-  const gameType = currentSupplier?.gameType;
-  const [hot, setHot] = useState<{ gameType: string; list: GameItem[] } | null>(() =>
-    initialList && gameType !== undefined ? { gameType, list: initialList } : null,
-  );
-  const hasHot = hot?.gameType === gameType;
-
-  useEffect(() => {
-    if (gameType === undefined || hasHot) return;
-    const controller = new AbortController();
-    getHotGames(gameType, controller.signal)
-      .then((res) => setHot({ gameType, list: res.data ?? [] }))
-      .catch(() => {});
-    return () => controller.abort();
-  }, [gameType, hasHot]);
-
-  const list = hot && hot.gameType === gameType ? hot.list : [];
+  const { gameType } = useGameQuery();
+  const { enterGame } = useGameEntry();
+  const list = useFallbackData(initialList, gameType, (key, signal) => getHotGames(key, signal)) ?? [];
 
   return (
     <div className={styles.pinned}>
@@ -46,7 +31,7 @@ export function Pinned({ initialList }: { initialList: GameItem[] | null }) {
               <div className={styles.col2}>
                 <div className={styles.name}>{el.vnName}</div>
                 {/* h5 此处进入失败不提示，保持一致 */}
-                <a className={styles.button} onClick={() => void doGameEntry({ item: el })}>
+                <a className={styles.button} onClick={() => void enterGame({ item: el }, { alert: false })}>
                   CHƠI NGAY
                 </a>
               </div>

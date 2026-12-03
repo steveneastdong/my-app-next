@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import starSvg from "@/assets/h5/sports/svg/star.svg";
 import starUnSubscribeSvg from "@/assets/h5/sports/svg/star-unSubscribe.svg";
+import { useHydrated } from "@/lib/h5/hooks";
 import { useSession } from "@/lib/h5/session";
 import { postMatchSubscribe } from "./api";
 import { showByMatchStatus } from "./constants";
@@ -12,10 +13,6 @@ import { useSports } from "./store";
 import type { MatchItem } from "./types";
 import { formatBeginTime } from "./utils";
 
-const noopSubscribe = () => () => {};
-
-/** 服务端渲染和水合阶段为 false，之后为 true（与时区、当前时间相关的内容等到这之后再显示） */
-export const useHydrated = () => useSyncExternalStore(noopSubscribe, () => true, () => false);
 
 const pad = (n: number) => String(n).padStart(2, "0");
 

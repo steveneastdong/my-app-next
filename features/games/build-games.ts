@@ -1,40 +1,48 @@
 import { formatImgPath } from "@/lib/h5/files";
 import { GameCategory, type GameMenu, type GameMenuItem, type Games, type GameSupplier } from "./types";
 
-const toSuppliers = (items: GameMenuItem[] = []): GameSupplier[] =>
-  items.map((el) => ({
-    gameCode: el.gameCode,
-    name: el.gameName,
-    logo: el.gameLogo,
-    icon: el.h5Logo,
-    sort: el.sort,
-    status: el.status,
-    gameType: el.gameType,
-    platform: el.platform,
-    key: `${el.gameType}/${el.platform}`,
-    gameLevel: el.gameLevel,
-    gameCategory: el.gameCategory,
-  }));
+/**
+ * 大厅分类配置，顺序即展示顺序（对应 h5 useGames）。
+ * merge：并入该分类的其他菜单分类；banner：二级列表页头图的文件名
+ */
+const CATEGORIES: { id: GameCategory; label: string; banner?: string; merge?: GameCategory[] }[] = [
+  { id: GameCategory.sports, label: "THỂ THAO" },
+  { id: GameCategory.fishing, label: "BẮN CÁ", banner: "fishing" },
+  { id: GameCategory.slot, label: "SLOT", banner: "slot" },
+  // 斗鸡并入 GAME VIỆT
+  { id: GameCategory.viet, label: "GAME VIỆT", banner: "viet", merge: [GameCategory.chickenFight] },
+  { id: GameCategory.live, label: "LIVE CASINO" },
+  { id: GameCategory.lottery, label: "XỔ SỐ", banner: "lottery" },
+  { id: GameCategory.eSports, label: "ESPORTS" },
+];
 
-const categoryBanner = (name: string) => formatImgPath(`/static/sports/images/game/img/category/${name}.png`);
+/** 大厅里各分类的展示顺序 */
+export const CATEGORY_ORDER = CATEGORIES.map((el) => el.id);
 
-/** 把接口返回的菜单整理成大厅分类（对应 h5 useGames）。服务端和浏览器共用 */
+const toSupplier = (el: GameMenuItem): GameSupplier => ({
+  key: `${el.gameType}/${el.platform}`,
+  gameCode: el.gameCode,
+  name: el.gameName,
+  logo: el.gameLogo,
+  icon: el.h5Logo,
+  sort: el.sort,
+  status: el.status,
+  gameType: el.gameType,
+  platform: el.platform,
+  gameLevel: el.gameLevel,
+  gameCategory: el.gameCategory,
+});
+
+/** 把接口返回的菜单整理成大厅分类。服务端和浏览器共用 */
 export function buildGames(menu: GameMenu): Games {
-  return {
-    [GameCategory.sports]: { label: "THỂ THAO", items: toSuppliers(menu[GameCategory.sports]) },
-    [GameCategory.fishing]: { label: "BẮN CÁ", banner: categoryBanner("fishing"), items: toSuppliers(menu[GameCategory.fishing]) },
-    [GameCategory.slot]: { label: "SLOT", banner: categoryBanner("slot"), items: toSuppliers(menu[GameCategory.slot]) },
-    // 斗鸡并入 GAME VIỆT
-    [GameCategory.viet]: {
-      label: "GAME VIỆT",
-      banner: categoryBanner("viet"),
-      items: toSuppliers([...(menu[GameCategory.viet] ?? []), ...(menu[GameCategory.chickenFight] ?? [])]),
-    },
-    [GameCategory.live]: { label: "LIVE CASINO", items: toSuppliers(menu[GameCategory.live]) },
-    [GameCategory.lottery]: { label: "XỔ SỐ", banner: categoryBanner("lottery"), items: toSuppliers(menu[GameCategory.lottery]) },
-    [GameCategory.eSports]: { label: "ESPORTS", items: toSuppliers(menu[GameCategory.eSports]) },
-  };
+  return Object.fromEntries(
+    CATEGORIES.map(({ id, label, banner, merge = [] }) => [
+      id,
+      {
+        label,
+        banner: banner && formatImgPath(`/static/sports/images/game/img/category/${banner}.png`),
+        items: [id, ...merge].flatMap((c) => menu[c] ?? []).map(toSupplier),
+      },
+    ]),
+  );
 }
-
-export const GAME_MENU_PARAMS = { companyAcct: "2QQ", gameDevice: "2" };
-export const BANNER_PARAMS = { bannerType: 1, deviceType: 1, page: 1, size: 10 };
