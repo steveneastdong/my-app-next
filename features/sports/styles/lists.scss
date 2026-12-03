@@ -5,6 +5,13 @@
 	.row.accordContainer {
 		padding: 0 20px;
 
+		// h5 用虚拟列表只渲染屏幕附近的行；这里让浏览器跳过屏幕外展开行的布局和绘制。
+		// 没渲染过的行先按估计高度占位，渲染过一次后记住真实高度（auto），滚动条不会乱跳
+		&.is-expanded {
+			content-visibility: auto;
+			contain-intrinsic-height: auto 360px;
+		}
+
 		&.is-single {
 			// margin: 5px 0;
 		}

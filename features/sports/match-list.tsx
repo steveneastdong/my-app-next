@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import backTopSvg from "@/assets/h5/common/svg/backTop.svg";
 import emptySvg from "@/assets/h5/common/svg/empty.svg";
 import { useSession } from "@/lib/h5/session";
@@ -10,7 +10,8 @@ import { ItemContent, ItemHeader } from "./match-item";
 import { useSports } from "./store";
 import type { MatchItem, MatchListPage, MatchQuery } from "./types";
 
-type Row = MatchItem & { itemKey: string; isFirst: boolean; isLast: boolean; isSingle: boolean };
+/** sig：这一行数据的序列化结果，用来判断刷新后这一行有没有变化 */
+type Row = MatchItem & { itemKey: string; isFirst: boolean; isLast: boolean; isSingle: boolean; sig: string };
 
 /** 分组键：按时间排序时同联赛同开赛时间为一组，按联赛排序时同联赛为一组（都限定在同一页内） */
 const groupKey = (item: MatchItem, orderBy: number) => (orderBy === 0 ? `${item.page}-${item.lg.id}-${item.bt}` : `${item.page}-${item.lg.id}`);
@@ -30,7 +31,8 @@ function buildRows(lists: MatchItem[], orderBy: number): Row[] {
   const rows: Row[] = [];
   for (const [key, items] of groups) {
     items.forEach((item, i) => {
-      rows.push({ ...item, itemKey: key, isFirst: i === 0, isSingle: items.length === 1, isLast: i > 0 && i === items.length - 1 });
+      const flags = { itemKey: key, isFirst: i === 0, isSingle: items.length === 1, isLast: i > 0 && i === items.length - 1 };
+      rows.push({ ...item, ...flags, sig: JSON.stringify([item, flags]) });
     });
   }
   return rows;
@@ -111,19 +113,26 @@ function useMatchPages(initialPage: MatchListPage | null, initialQuery: MatchQue
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, isLogin]);
 
-  const refetchVisible = useCallback(() => {
-    if (document.visibilityState !== "visible" || loading) return;
+  // 上一轮刷新还没回来时跳过这一轮，避免后台慢时请求越积越多
+  const refreshing = useRef(false);
+  const refetchVisible = useCallback(async () => {
+    if (document.visibilityState !== "visible" || loading || refreshing.current) return;
     const visible = new Set<number>();
     document.querySelectorAll<HTMLElement>(".accordContainer[data-page]").forEach((el) => {
       const rect = el.getBoundingClientRect();
       if (rect.bottom > 0 && rect.top < window.innerHeight) visible.add(Number(el.dataset.page));
     });
     if (lastPage) visible.add(lastPage);
-    void fetchPages([...visible]);
+    refreshing.current = true;
+    try {
+      await fetchPages([...visible]);
+    } finally {
+      refreshing.current = false;
+    }
   }, [fetchPages, loading, lastPage]);
 
   useEffect(() => {
-    const timer = setInterval(refetchVisible, [1, 2].includes(query.type) ? 5000 : 10000);
+    const timer = setInterval(() => void refetchVisible(), [1, 2].includes(query.type) ? 5000 : 10000);
     return () => clearInterval(timer);
   }, [refetchVisible, query.type]);
 
@@ -134,7 +143,7 @@ function useMatchPages(initialPage: MatchListPage | null, initialQuery: MatchQue
   }, [refetchVisible]);
   useEffect(() => {
     if (!refetchSeq) return;
-    const t = setTimeout(() => refetchRef.current(), 300);
+    const t = setTimeout(() => void refetchRef.current(), 300);
     return () => clearTimeout(t);
   }, [refetchSeq]);
 
@@ -149,6 +158,41 @@ function useMatchPages(initialPage: MatchListPage | null, initialQuery: MatchQue
   return { loading, hasNextPage, loadMore };
 }
 
+/**
+ * 列表里的一行。定时刷新会拿到全新的数据对象，这里按序列化结果比较，
+ * 数据没变的行直接跳过重新渲染，只有赔率、比分等变了的行才更新
+ */
+const MatchRow = memo(
+  function MatchRow({ item, expanded, type, onToggle }: { item: Row; expanded: boolean; type: number; onToggle: (key: string) => void }) {
+    const router = useRouter();
+    const toDetail = () => router.push(`/sport-detail/${item.id}?type=${type}`);
+    return (
+      <div
+        data-page={item.page}
+        className={`row accordContainer${item.isSingle ? " is-single" : ""}${item.isFirst ? " is-first" : ""}${item.isLast ? " is-last" : ""}${expanded ? " is-expanded" : ""}`}
+      >
+        <div className="row-item-wrap">
+          <div className={expanded ? "content-wrap-container expanded" : "content-wrap-container"}>
+            {item.isFirst && (
+              <div className={`accord-header accord-header-${item.page}`} onClick={() => onToggle(item.itemKey)}>
+                <ItemHeader item={item} expanded={expanded} />
+              </div>
+            )}
+            {expanded && (
+              <div className="content-wrap" onClick={toDetail}>
+                <div className="content">
+                  <ItemContent item={item} onDetail={toDetail} />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  },
+  (a, b) => a.item.sig === b.item.sig && a.expanded === b.expanded && a.type === b.type && a.onToggle === b.onToggle,
+);
+
 function Skeleton() {
   return (
     <div style={{ width: "100%", padding: "0 10px" }}>
@@ -161,7 +205,6 @@ function Skeleton() {
 
 /** 赛事列表，对应 h5 SportsList/components/Lists（h5 用 react-virtualized，这里用 content-visibility 减少屏幕外的渲染开销） */
 export function MatchList({ initialPage, initialQuery }: { initialPage: MatchListPage | null; initialQuery: MatchQuery }) {
-  const router = useRouter();
   const lists = useSports((s) => s.lists);
   const orderBy = useSports((s) => s.query.orderBy);
   const type = useSports((s) => s.query.type);
@@ -175,11 +218,16 @@ export function MatchList({ initialPage, initialQuery }: { initialPage: MatchLis
   const [expandedMap, setExpandedMap] = useState({ resetKey, map: new Map<string, boolean>() });
   const map = expandedMap.resetKey === resetKey ? expandedMap.map : new Map<string, boolean>();
   const isExpanded = (key: string) => map.get(key) ?? showAll;
-  const toggle = (key: string) => {
-    const next = new Map(map);
-    next.set(key, !isExpanded(key));
-    setExpandedMap({ resetKey, map: next });
-  };
+  // 引用保持稳定（只在 resetKey、showAll 变化时更新），行组件的缓存才不会因为它失效
+  const toggle = useCallback(
+    (key: string) =>
+      setExpandedMap((prev) => {
+        const next = new Map(prev.resetKey === resetKey ? prev.map : []);
+        next.set(key, !(next.get(key) ?? showAll));
+        return { resetKey, map: next };
+      }),
+    [resetKey, showAll],
+  );
 
   // 回到顶部按钮
   const [showBackTop, setShowBackTop] = useState(false);
@@ -212,33 +260,9 @@ export function MatchList({ initialPage, initialQuery }: { initialPage: MatchLis
 
   return (
     <div className="lists-container-wrap">
-      {rows.map((item) => {
-        const expanded = isExpanded(item.itemKey);
-        return (
-          <div
-            key={item.id}
-            data-page={item.page}
-            className={`row accordContainer${item.isSingle ? " is-single" : ""}${item.isFirst ? " is-first" : ""}${item.isLast ? " is-last" : ""}${expanded ? " is-expanded" : ""}`}
-          >
-            <div className="row-item-wrap">
-              <div className={expanded ? "content-wrap-container expanded" : "content-wrap-container"}>
-                {item.isFirst && (
-                  <div className={`accord-header accord-header-${item.page}`} onClick={() => toggle(item.itemKey)}>
-                    <ItemHeader item={item} expanded={expanded} />
-                  </div>
-                )}
-                {expanded && (
-                  <div className="content-wrap" onClick={() => router.push(`/sport-detail/${item.id}?type=${type}`)}>
-                    <div className="content">
-                      <ItemContent item={item} onDetail={() => router.push(`/sport-detail/${item.id}?type=${type}`)} />
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        );
-      })}
+      {rows.map((item) => (
+        <MatchRow key={item.id} item={item} expanded={isExpanded(item.itemKey)} type={type} onToggle={toggle} />
+      ))}
       <div ref={sentinelRef} />
       <div className={`lists-container-nomore${hasNextPage ? "" : " is-show"}`}>Không còn thông tin nào khác</div>
       {showBackTop && <img className="back-top" src={backTopSvg.src} alt="" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} />}

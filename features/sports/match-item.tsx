@@ -103,17 +103,28 @@ function OddsSlider({ slides, perView }: { slides: ReactNode[]; perView: number 
 
 type OddsColumn = Omit<MarketGroup, "mty" | "pe"> & { mty?: number; pe?: number; nm: string; mks: Market[] };
 
+/** 按 id 索引上一次的列表；同一个数组只建一次索引 */
+const prevIndexCache = new WeakMap<MatchItem[], Map<number, MatchItem>>();
+function prevIndex(list: MatchItem[]) {
+  let index = prevIndexCache.get(list);
+  if (!index) {
+    index = new Map(list.map((el) => [el.id, el]));
+    prevIndexCache.set(list, index);
+  }
+  return index;
+}
+
 /** 一列玩法（标题 + 两到三个赔率），对应 h5 RenderOp */
 function RenderOp({ item, group }: { item: MatchItem; group: OddsColumn }) {
-  const prevLists = useSports((s) => s.prevLists);
-  const addBet = useAddBet();
   const { mty, nm, mks } = group;
-
-  const prevOp = useMemo(() => {
-    if (!prevLists.length || mty == null) return null;
-    const found = prevLists.find((el) => el.id === item.id);
-    return found ? getMks(found.mg, mty).op : null;
-  }, [prevLists, item.id, mty]);
+  // 只订阅这场比赛这一列的上一次赔率（拼成字符串），别的比赛刷新时这里不会跟着重新渲染
+  const prevOdsKey = useSports((s) => {
+    if (mty == null) return "";
+    const found = prevIndex(s.prevLists).get(item.id);
+    return found ? getMks(found.mg, mty).op.map((op) => op?.od ?? "").join(",") : "";
+  });
+  const prevOds = useMemo(() => (prevOdsKey ? prevOdsKey.split(",").map(Number) : null), [prevOdsKey]);
+  const addBet = useAddBet();
 
   const market = mks[0];
   return (
@@ -121,7 +132,7 @@ function RenderOp({ item, group }: { item: MatchItem; group: OddsColumn }) {
       <div className="top-title">{nm}</div>
       <div className={`card-item-list${market?.op.length === 3 ? " card-item-list-three" : ""}`}>
         {market?.op.map((op, idx) => {
-          const prevOd = prevOp?.[idx]?.od;
+          const prevOd = prevOds?.[idx];
           const compare = op?.od && prevOd ? Math.sign(op.od - prevOd) : 0;
           return (
             <div
