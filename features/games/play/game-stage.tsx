@@ -1,15 +1,14 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useHydrated } from "@/lib/h5/hooks";
 import { QuickIcons } from "./quick-icons";
 import { EMPTY_STAGE, readStage } from "./stage-store";
 import styles from "./game-stage.module.scss";
 
-const noopSubscribe = () => () => {};
-
 /** 全屏游戏容器（/h5），对应 h5 pages/MyH5：iframe 打开游戏地址，或直接渲染厂商返回的启动页 */
 export function GameStage() {
-  const { url, html } = useSyncExternalStore(noopSubscribe, readStage, () => EMPTY_STAGE);
+  // 内容存在浏览器存储里，服务端渲染和水合时先按空的渲染
+  const { url, html } = useHydrated() ? readStage() : EMPTY_STAGE;
 
   return (
     <div className={styles.wrapper}>

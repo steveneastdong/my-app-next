@@ -2,6 +2,7 @@
 
 import { alertModal } from "@/features/shell/modal";
 import { clearSession, getToken } from "./session";
+import type { ApiRequest } from "./api-request";
 import type { ApiResult } from "./types";
 
 /**
@@ -97,3 +98,6 @@ export async function post<T = unknown>(url: string, data: unknown = {}, init?: 
 
   return json;
 }
+
+/** 发出共用定义里的请求（见 api-request.ts） */
+export const send = <T>({ path, body }: ApiRequest<T>, signal?: AbortSignal) => post<T>(path, body, { signal });

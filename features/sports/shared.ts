@@ -1,3 +1,4 @@
+import { apiRequest } from "@/lib/h5/api-request";
 import { SPORTS_ORDER } from "./constants";
 import type { MatchItem, MatchListPage, MatchQuery, Statistics } from "./types";
 
@@ -6,10 +7,7 @@ import type { MatchItem, MatchListPage, MatchQuery, Statistics } from "./types";
  * 接口路径、参数整理只在这里写一次。
  */
 
-/** 一个接口请求：路径 + 请求体；T 只用来标注返回数据的类型 */
-export type ApiRequest<T> = { path: string; body: unknown; __result?: T };
-
-const request = <T>(path: string, body: unknown): ApiRequest<T> => ({ path, body });
+const request = apiRequest;
 
 /** 去掉空值，对应 h5 utils filterParams */
 export function compact<T extends object>(obj: T) {

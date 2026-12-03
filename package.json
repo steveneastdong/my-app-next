@@ -7,7 +7,9 @@
     "dev:prod": "node scripts/dev-prod.mjs --port 3002",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "decimal.js-light": "^2.5.1",
@@ -30,7 +32,8 @@
     "eslint-config-next": "16.4.6",
     "sass": "^1.108.2",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@11.17.0"
 }

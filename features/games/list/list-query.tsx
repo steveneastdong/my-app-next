@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import { useGames } from "../core/context";
+import { useGames } from "../core/games-provider";
 import type { GameCategory } from "../core/types";
 
 type ListQuery = { category: GameCategory; gameType: string; platform: string };

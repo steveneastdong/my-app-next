@@ -1,9 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import type { ReactNode } from "react";
-import { Autoplay, EffectCoverflow, Pagination } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
+import { lazy, Suspense, type ReactNode } from "react";
+import { preload } from "react-dom";
+// 样式随首屏加载：静态第一帧复用了 Swiper 的类名
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
@@ -13,10 +13,13 @@ import { getBanners } from "../core/api";
 import type { BannerItem } from "../core/types";
 import styles from "./banner.module.scss";
 
+/** 真正的轮播，水合后才加载（Swiper 不进首屏 JS） */
+const SwiperCarousel = lazy(() => import("./banner-swiper"));
+
 /** 图片宽度（设计稿 px），与 banner.module.scss 里 .swiper-slide / .item 的 674px 一致 */
 const SLIDE_WIDTH = 674;
 
-/** 与下方 Swiper 的 coverflowEffect 保持一致，静态第一帧按同样的参数计算 */
+/** 轮播的 coverflow 参数，Swiper 和静态第一帧共用 */
 const COVERFLOW = { rotate: 50, stretch: 0, depth: 200, modifier: 1, slideShadows: false };
 
 /**
@@ -58,6 +61,9 @@ export function Banner({ initialList }: { initialList: BannerItem[] | null }) {
   // 预渲染和水合时输出静态第一帧，水合完成后再换成真正的 Swiper
   const hydrated = useHydrated();
 
+  // 第一张 Banner 是首屏最大的元素，又是 CSS 背景图（浏览器扫描 HTML 时发现不了），提前加载
+  if (list[0]) preload(fileUrl(list[0].bannerUrl), { as: "image", fetchPriority: "high" });
+
   const jumpPage = (link?: string) => {
     if (!link) return;
     if (link.startsWith("/promo")) {
@@ -75,31 +81,17 @@ export function Banner({ initialList }: { initialList: BannerItem[] | null }) {
     return <div className={styles.single}>{slide(list[0])}</div>;
   }
 
-  if (!hydrated) {
-    return (
-      <div className={styles.wrapper}>
-        <StaticCoverflow count={list.length} renderSlide={(i) => slide(list[i])} />
-      </div>
-    );
-  }
+  const staticFrame = <StaticCoverflow count={list.length} renderSlide={(i) => slide(list[i])} />;
 
   return (
     <div className={styles.wrapper}>
-      <Swiper
-        effect="coverflow"
-        grabCursor
-        centeredSlides
-        slidesPerView="auto"
-        coverflowEffect={COVERFLOW}
-        modules={[Autoplay, EffectCoverflow, Pagination]}
-        className={styles.swiperInner}
-        pagination={{ clickable: true }}
-        autoplay={{ delay: 10000, disableOnInteraction: false }}
-      >
-        {list.map((el) => (
-          <SwiperSlide key={el.id}>{slide(el)}</SwiperSlide>
-        ))}
-      </Swiper>
+      {hydrated ? (
+        <Suspense fallback={staticFrame}>
+          <SwiperCarousel className={styles.swiperInner} coverflow={COVERFLOW} slides={list.map((el) => ({ key: el.id, node: slide(el) }))} />
+        </Suspense>
+      ) : (
+        staticFrame
+      )}
     </div>
   );
 }

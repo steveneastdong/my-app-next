@@ -1,4 +1,5 @@
 import "server-only";
+import type { ApiRequest } from "./api-request";
 import type { ApiResult } from "./types";
 
 const MEMBER = process.env.APP_PROXY_MEMBER?.replace(/\/$/, "");
@@ -39,3 +40,6 @@ export async function serverGet<T>(path: string): Promise<T | null> {
     return null;
   }
 }
+
+/** 服务端发出共用定义里的请求（见 api-request.ts），失败返回 null */
+export const serverSend = <T>({ path, body }: ApiRequest<T>) => serverPost<T>(path, body);

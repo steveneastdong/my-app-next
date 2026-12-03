@@ -24,15 +24,8 @@ export function saveStageHtml(token: string, html: string) {
   sessionStorage.setItem(HTML_KEY, html);
 }
 
-let cached: Stage = EMPTY_STAGE;
-
-/** 读取当前内容；内容不变时返回同一个对象（给 useSyncExternalStore 用） */
-export function readStage(): Stage {
-  const url = localStorage.getItem(URL_KEY);
-  const html = sessionStorage.getItem(HTML_KEY);
-  if (cached.url !== url || cached.html !== html) cached = { url, html };
-  return cached;
-}
+/** 读取当前内容 */
+export const readStage = (): Stage => ({ url: localStorage.getItem(URL_KEY), html: sessionStorage.getItem(HTML_KEY) });
 
 export const setStagePlatform = (platform: string) => localStorage.setItem(PLATFORM_KEY, platform);
 export const getStagePlatform = () => localStorage.getItem(PLATFORM_KEY);

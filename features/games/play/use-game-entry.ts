@@ -7,7 +7,7 @@ import { hasUser } from "@/lib/h5/session";
 import { getGameEntry } from "../core/api";
 import { useGameEntryLoading } from "../core/entry-loading";
 import { saveStageHtml, saveStageUrl, setStagePlatform } from "./stage-store";
-import type { GameEntryRes, GameItem, GameSupplier } from "../core/types";
+import type { GameEntryRes, GameItem, GameSupplier, PtssForm } from "../core/types";
 
 type EntryConfig = {
   /** 从二级列表进入时所属的厂商 */
@@ -21,7 +21,7 @@ const isMobileUserAgent = () => /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMob
 const NO_IFRAME_PLATFORMS = ["CMD", "AFB"];
 
 /** PTSS 返回的是登录表单参数，拼成跳转地址 */
-function ptssUrl(form: Record<string, string>) {
+function ptssUrl(form: PtssForm) {
   const query = new URLSearchParams({
     username: form.username,
     password: form.password,
@@ -49,7 +49,7 @@ export function useGameEntry() {
         return;
       }
       if (form && (config.parent?.platform === "PTSS" || config.item.casinoName === "PTSS")) {
-        saveStageUrl(ptssUrl(form as Record<string, string>));
+        saveStageUrl(ptssUrl(form));
         router.push("/h5");
         return;
       }

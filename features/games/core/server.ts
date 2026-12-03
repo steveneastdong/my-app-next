@@ -1,12 +1,9 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { serverPost } from "@/lib/h5/server";
+import { serverSend as send } from "@/lib/h5/server";
 import { buildGames } from "./build-games";
-import { gameRequests, toBanners, toGamePage, type ApiRequest, type Page } from "./shared";
+import { gameRequests, toBanners, toGamePage, type Page } from "./shared";
 import type { BannerItem, GameItem, Games } from "./types";
-
-/** 服务端发起共用定义里的请求，失败返回 null */
-const send = <T>({ path, body }: ApiRequest<T>) => serverPost<T>(path, body);
 
 /**
  * 游戏大厅首屏数据：菜单和 Banner 都是公开接口，服务端取数后缓存，进入预渲染的页面外壳。

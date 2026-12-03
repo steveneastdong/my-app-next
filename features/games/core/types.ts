@@ -75,9 +75,21 @@ export interface GameItem {
   status?: number;
 }
 
+/** PTSS 进入游戏时返回的登录表单参数 */
+export interface PtssForm {
+  domain: string;
+  username: string;
+  password: string;
+  languageCode: string;
+  gamecode: string;
+  clientplatform: string;
+  systemid: string;
+}
+
+/** 进入游戏接口的返回：get 为游戏地址，form 为 PTSS 的表单参数，html 为需要渲染启动页的 token */
 export interface GameEntryRes {
   get?: string;
-  form?: unknown;
+  form?: PtssForm;
   html?: string;
 }
 

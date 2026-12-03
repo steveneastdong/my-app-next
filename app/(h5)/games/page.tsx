@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GameProvider } from "@/features/games/core/context";
+import { GameProvider } from "@/features/games/core/games-provider";
 import { GamesPage } from "@/features/games/core/games-page";
 import { getLobbyData } from "@/features/games/core/server";
 import { Banner } from "@/features/games/lobby/banner";

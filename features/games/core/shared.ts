@@ -1,3 +1,4 @@
+import { apiRequest } from "@/lib/h5/api-request";
 import type { Pagination } from "@/lib/h5/types";
 import type { BannerItem, GameCategory, GameItem, GameMenu, GameSupplier } from "./types";
 
@@ -6,10 +7,7 @@ import type { BannerItem, GameCategory, GameItem, GameMenu, GameSupplier } from 
  * 接口路径、默认参数只在这里写一次。
  */
 
-/** 一个接口请求：路径 + 请求体；T 只用来标注返回数据的类型 */
-export type ApiRequest<T> = { path: string; body: unknown; __result?: T };
-
-const request = <T>(path: string, body: unknown): ApiRequest<T> => ({ path, body });
+const request = apiRequest;
 
 /** 列表页每页条数（与 h5 一致） */
 export const GAME_PAGE_SIZE = 16;

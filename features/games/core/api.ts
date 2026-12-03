@@ -1,11 +1,8 @@
 "use client";
 
-import { post } from "@/lib/h5/request";
-import { gameRequests, toBanners, toGamePage, type ApiRequest, type GameListParams } from "./shared";
+import { post, send } from "@/lib/h5/request";
+import { gameRequests, toBanners, toGamePage, type GameListParams } from "./shared";
 import type { GameEntryRes } from "./types";
-
-/** 浏览器端发起共用定义里的请求 */
-const send = <T>({ path, body }: ApiRequest<T>, signal?: AbortSignal) => post<T>(path, body, { signal });
 
 /** 游戏第三方菜单 */
 export const getGameMenu = () => send(gameRequests.menu());

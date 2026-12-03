@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { GameProvider } from "@/features/games/core/context";
+import { GameProvider } from "@/features/games/core/games-provider";
 import { GamesPage } from "@/features/games/core/games-page";
 import { getLobbyData, getSupplierGames } from "@/features/games/core/server";
 import { hasSubList, isSelfSports } from "@/features/games/core/shared";

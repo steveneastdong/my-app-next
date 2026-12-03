@@ -1,14 +1,11 @@
 "use client";
 
-import { post } from "@/lib/h5/request";
-import { sportsRequests, type ApiRequest } from "./shared";
+import { post, send } from "@/lib/h5/request";
+import { sportsRequests } from "./shared";
 import type { MatchQuery, OnSaleLeague } from "./types";
 
 /** 用户设置的赔率格式，对应 h5 localStorage oddsType */
 export const oddsType = () => Number(localStorage.getItem("oddsType") || 1);
-
-/** 浏览器端发起共用定义里的请求 */
-const send = <T>({ path, body }: ApiRequest<T>, signal?: AbortSignal) => post<T>(path, body, { signal });
 
 /** 赛事统计（各分类、各运动的赛事数量） */
 export const getMatchStatistical = () => send(sportsRequests.statistical());

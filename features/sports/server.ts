@@ -1,12 +1,9 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { serverPost } from "@/lib/h5/server";
+import { serverPost, serverSend as send } from "@/lib/h5/server";
 import { DEFAULT_QUERY } from "./constants";
-import { pickSportId, sportsRequests, type ApiRequest } from "./shared";
+import { pickSportId, sportsRequests } from "./shared";
 import type { MatchItem, MatchListPage, MatchQuery, SportsLanguage, Statistics } from "./types";
-
-/** 服务端发起共用定义里的请求，失败返回 null */
-const send = <T>({ path, body }: ApiRequest<T>) => serverPost<T>(path, body);
 
 /**
  * 语言文件（运动名、比赛阶段名等），对应 h5 auth-context 里的 fbLanguageFile。
