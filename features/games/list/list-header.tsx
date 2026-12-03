@@ -7,8 +7,9 @@ import iconMenu from "@/assets/h5/common/svg/icon-menu.svg";
 import searchSvg from "@/assets/h5/common/svg/search.svg";
 import { fileUrl } from "@/lib/h5/files";
 import { useLockBodyScroll } from "@/lib/h5/hooks";
-import { gameListHref } from "../core/shared";
+import { gameListHref, isMaintenance } from "../core/shared";
 import type { GameCategory, GameCategoryData, GameSupplier } from "../core/types";
+import { useKeywordsInput } from "./list-keywords";
 import { useGameQuery } from "./list-query";
 import styles from "./list-header.module.scss";
 
@@ -36,7 +37,7 @@ function MenuOverlay({ categoryId, category, onClose }: { categoryId: GameCatego
           <div>
             {category.items.map((el) => (
               <div className={styles.item} key={el.key}>
-                {el.status === 0 ? (
+                {isMaintenance(el) ? (
                   <div className={styles.maintenance}>
                     <SupplierCard item={el} />
                     <div className={styles.btnMaintenance} />
@@ -56,8 +57,9 @@ function MenuOverlay({ categoryId, category, onClose }: { categoryId: GameCatego
 }
 
 /** 游戏列表页顶部：分类头图、返回、切换厂商、搜索。对应 h5 pages/game/List/components/Header */
-export function ListHeader({ keywords, onKeywordsChange }: { keywords: string; onKeywordsChange: (v: string) => void }) {
+export function ListHeader() {
   const [showMenu, setShowMenu] = useState(false);
+  const { keywords, setKeywords } = useKeywordsInput();
   const { category, currentCategory, currentSupplier } = useGameQuery();
 
   return (
@@ -77,7 +79,7 @@ export function ListHeader({ keywords, onKeywordsChange }: { keywords: string; o
 
         <label className={styles.search}>
           <img className={styles.icon} src={searchSvg.src} alt="" />
-          <input type="text" placeholder="Tìm kiếm..." value={keywords} onChange={(e) => onKeywordsChange(e.target.value)} />
+          <input type="text" placeholder="Tìm kiếm..." value={keywords} onChange={(e) => setKeywords(e.target.value)} />
         </label>
       </div>
       {showMenu && currentCategory && (

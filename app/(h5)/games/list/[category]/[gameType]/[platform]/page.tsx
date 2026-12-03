@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { GameProvider } from "@/features/games/core/games-provider";
 import { GamesPage } from "@/features/games/core/games-page";
-import { getLobbyData, getSupplierGames } from "@/features/games/core/server";
+import { getLobbyData, getSupplierGames, type SupplierGames } from "@/features/games/core/server";
 import { hasSubList, isSelfSports } from "@/features/games/core/shared";
 import type { GameCategory, Games } from "@/features/games/core/types";
 import { GameList } from "@/features/games/list/game-list";
@@ -34,15 +34,18 @@ type Params = PageProps<"/games/list/[category]/[gameType]/[platform]">["params"
  * 与地址无关的部分（游戏菜单、页面容器）放在 Suspense 外，属于所有厂商共用的页面外壳，站内跳转时立即显示；
  * 读取路由参数和取列表数据放在 Suspense 里。构建时预渲染的厂商页面会直接带上完整列表，
  * 站内跳转则先显示加载动画，再流式填入列表。
+ *
+ * 游戏菜单和厂商列表数据同时开始请求：后者只是先发出去，等到 Suspense 里面才读取结果，不会拖慢页面外壳。
  */
 export default async function GameListPage({ params }: PageProps<"/games/list/[category]/[gameType]/[platform]">) {
+  const supplierData = params.then(({ gameType, platform }) => getSupplierGames(gameType, platform));
   const lobby = await getLobbyData();
 
   return (
     <GameProvider initialGames={lobby.games}>
       <GamesPage>
         <Suspense fallback={<FullPageLoading />}>
-          <SupplierGameList params={params} games={lobby.games} />
+          <SupplierGameList params={params} games={lobby.games} data={supplierData} />
         </Suspense>
       </GamesPage>
     </GameProvider>
@@ -56,13 +59,13 @@ function isListedSupplier(games: Games, category: string, supplierKey: string): 
 }
 
 /**
- * 读取路由参数，取第一页游戏和今日热门（均有缓存）后渲染列表。
+ * 读取路由参数，等第一页游戏和今日热门（均有缓存，页面一开始就已发出请求）到达后渲染列表。
  * 地址是用户可以随便改的：分类或厂商不在菜单里时回到大厅（菜单没取到时无法判断，照常渲染）
  */
-async function SupplierGameList({ params, games }: { params: Params; games: Games | null }) {
+async function SupplierGameList({ params, games, data: dataPromise }: { params: Params; games: Games | null; data: Promise<SupplierGames> }) {
   const { category, gameType, platform } = await params;
   if (games && !isListedSupplier(games, category, `${gameType}/${platform}`)) redirect("/games");
-  const data = await getSupplierGames(gameType, platform);
+  const data = await dataPromise;
 
   return (
     <ListQueryProvider category={category as GameCategory} gameType={gameType} platform={platform}>

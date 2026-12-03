@@ -19,6 +19,9 @@ const SwiperCarousel = lazy(() => import("./banner-swiper"));
 /** 图片宽度（设计稿 px），与 banner.module.scss 里 .swiper-slide / .item 的 674px 一致 */
 const SLIDE_WIDTH = 674;
 
+/** 一张轮播图；静态第一帧和 Swiper 用同一份 */
+type Slide = { key: string; node: ReactNode };
+
 /** 轮播的 coverflow 参数，Swiper 和静态第一帧共用 */
 const COVERFLOW = { rotate: 50, stretch: 0, depth: 200, modifier: 1, slideShadows: false };
 
@@ -27,27 +30,27 @@ const COVERFLOW = { rotate: 50, stretch: 0, depth: 200, modifier: 1, slideShadow
  * 写死每张图的 3D 变换，画面与 Swiper 初始化后完全一致，浏览器接管时不会跳动。
  * （Swiper 渲染时会读取当前时间，不能直接放进预渲染的静态页面）
  */
-function StaticCoverflow({ count, renderSlide }: { count: number; renderSlide: (index: number) => ReactNode }) {
+function StaticCoverflow({ slides }: { slides: Slide[] }) {
   return (
     <div className={`swiper swiper-coverflow swiper-3d swiper-initialized swiper-horizontal ${styles.swiperInner}`}>
       {/* centeredSlides：把第一张移到正中，偏移 = (容器宽 - 图片宽) / 2；translate 的百分比相对 wrapper 自身（与容器同宽） */}
       <div className="swiper-wrapper" style={{ transform: `translate3d(calc((100% - ${SLIDE_WIDTH} * var(--h5-px)) / 2), 0px, 0px)` }}>
-        {Array.from({ length: count }, (_, i) => (
+        {slides.map((slide, i) => (
           <div
-            key={i}
+            key={slide.key}
             className={`swiper-slide${i === 0 ? " swiper-slide-active" : i === 1 ? " swiper-slide-next" : ""}`}
             style={{
               transform: `translate3d(0px, 0px, ${-COVERFLOW.depth * i * COVERFLOW.modifier}px) rotateX(0deg) rotateY(${-COVERFLOW.rotate * i * COVERFLOW.modifier}deg) scale(1)`,
               zIndex: 1 - i,
             }}
           >
-            {renderSlide(i)}
+            {slide.node}
           </div>
         ))}
       </div>
       <div className="swiper-pagination swiper-pagination-clickable swiper-pagination-bullets swiper-pagination-horizontal">
-        {Array.from({ length: count }, (_, i) => (
-          <span key={i} className={`swiper-pagination-bullet${i === 0 ? " swiper-pagination-bullet-active" : ""}`} />
+        {slides.map((slide, i) => (
+          <span key={slide.key} className={`swiper-pagination-bullet${i === 0 ? " swiper-pagination-bullet-active" : ""}`} />
         ))}
       </div>
     </div>
@@ -73,21 +76,22 @@ export function Banner({ initialList }: { initialList: BannerItem[] | null }) {
     }
   };
 
-  const slide = (el: BannerItem) => (
-    <div className={styles.item} style={{ backgroundImage: `url(${fileUrl(el.bannerUrl)})` }} onClick={() => jumpPage(el.link)} />
-  );
+  const slides: Slide[] = list.map((el) => ({
+    key: el.id,
+    node: <div className={styles.item} style={{ backgroundImage: `url(${fileUrl(el.bannerUrl)})` }} onClick={() => jumpPage(el.link)} />,
+  }));
 
-  if (list.length === 1) {
-    return <div className={styles.single}>{slide(list[0])}</div>;
+  if (slides.length === 1) {
+    return <div className={styles.single}>{slides[0].node}</div>;
   }
 
-  const staticFrame = <StaticCoverflow count={list.length} renderSlide={(i) => slide(list[i])} />;
+  const staticFrame = <StaticCoverflow slides={slides} />;
 
   return (
     <div className={styles.wrapper}>
       {hydrated ? (
         <Suspense fallback={staticFrame}>
-          <SwiperCarousel className={styles.swiperInner} coverflow={COVERFLOW} slides={list.map((el) => ({ key: el.id, node: slide(el) }))} />
+          <SwiperCarousel className={styles.swiperInner} coverflow={COVERFLOW} slides={slides} />
         </Suspense>
       ) : (
         staticFrame

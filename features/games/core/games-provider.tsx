@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, use, type ReactNode } from "react";
 import { FullPageLoading } from "@/features/shell/loading";
 import { useFallbackData } from "@/lib/h5/hooks";
 import { getGameMenu } from "./api";
@@ -12,7 +12,7 @@ const GamesContext = createContext<Games | null>(null);
 
 /** 大厅分类和厂商（游戏菜单） */
 export function useGames() {
-  const games = useContext(GamesContext);
+  const games = use(GamesContext);
   if (!games) throw new Error("useGames 必须在 GameProvider 内使用");
   return games;
 }
@@ -36,9 +36,9 @@ export function GameProvider({ initialGames, children }: { initialGames: Games |
   if (!games) return <FullPageLoading />;
 
   return (
-    <GamesContext.Provider value={games}>
+    <GamesContext value={games}>
       <EntryLoading />
       {children}
-    </GamesContext.Provider>
+    </GamesContext>
   );
 }

@@ -1,56 +1,78 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { fileUrl } from "@/lib/h5/files";
 import { CATEGORY_ORDER } from "../core/build-games";
 import { useGames } from "../core/games-provider";
-import { gameListHref, hasSubList, isSelfSports } from "../core/shared";
+import { supplierAction } from "../core/shared";
 import type { GameCategory, GameCategoryData, GameSupplier } from "../core/types";
 import { useGameEntry } from "../play/use-game-entry";
 import styles from "./sections.module.scss";
 
+type ImageLoading = "eager" | "lazy";
+
 /**
  * 厂商入口图：图片加载完成前显示骨架闪烁（对应 h5 ProgressiveImage + Skeleton）。
- * 纯 CSS 实现：骨架在底层，图片盖在上面，图片加载完自然盖住骨架。
- * 不依赖 JS 判断加载状态，服务端返回的 HTML 里就是完整图片，脚本加载前也能显示。
- *
- * 首屏以外的分类图片懒加载（eager 为 false），滚动到附近才请求。
- * 有站内页面的厂商（href）渲染成链接，Next 会提前预取目标页面；没有二级列表的厂商点击后直接进入游戏（onEnter）。
+ * 纯 CSS 实现：骨架在底层（.item 的背景），图片盖在上面，加载完自然盖住骨架，不依赖 JS。
  */
-function SupplierTile({ item, href, eager, onEnter }: { item: GameSupplier; href?: string; eager: boolean; onEnter: () => void }) {
-  const cover = <img className={styles.cover} src={fileUrl(item.icon)} alt="" loading={eager ? undefined : "lazy"} />;
+function TileCover({ item, loading }: { item: GameSupplier; loading: ImageLoading }) {
+  return <img className={styles.cover} src={fileUrl(item.icon)} alt="" loading={loading} />;
+}
 
-  if (item.status === 0) {
-    return (
-      <div className={`${styles.item} ${styles.maintenance}`}>
-        {cover}
-        <div className={styles.btnMaintenance} />
-      </div>
-    );
-  }
-  if (href) {
-    return (
-      <Link className={styles.item} href={href} aria-label={item.name}>
-        {cover}
-      </Link>
-    );
-  }
+/** 维护中：置灰，不能点击 */
+function MaintenanceTile({ children }: { children: ReactNode }) {
   return (
-    <div className={styles.item} onClick={onEnter}>
-      {cover}
+    <div className={`${styles.item} ${styles.maintenance}`}>
+      {children}
+      <div className={styles.btnMaintenance} />
     </div>
   );
 }
 
-/** eager：第一个分类在首屏内，图片立即加载 */
-function Section({ item, category, eager }: { item: GameCategoryData; category: GameCategory; eager: boolean }) {
+/** 有站内页面（体育首页、厂商列表）：渲染成链接，Next 会提前预取目标页面 */
+function LinkTile({ href, label, children }: { href: string; label: string; children: ReactNode }) {
+  return (
+    <Link className={styles.item} href={href} aria-label={label}>
+      {children}
+    </Link>
+  );
+}
+
+/** 没有二级列表：点击直接进入游戏 */
+function EnterTile({ item, children }: { item: GameSupplier; children: ReactNode }) {
   const { enterGame } = useGameEntry();
+  const enter = () =>
+    void enterGame({ item: { casinoName: item.platform, gameCode: item.gameCode, gameType: item.gameType, gameCategory: item.gameCategory } });
 
-  /** 站内页面的地址：自营体育去体育首页，有二级列表的去厂商列表；其余没有站内页面 */
-  const hrefOf = (el: GameSupplier) => (isSelfSports(el) ? "/sports" : hasSubList(el) ? gameListHref(category, el.key) : undefined);
-  const enter = (el: GameSupplier) =>
-    void enterGame({ item: { casinoName: el.platform, gameCode: el.gameCode, gameType: el.gameType, gameCategory: el.gameCategory } });
+  return (
+    <div className={styles.item} onClick={enter}>
+      {children}
+    </div>
+  );
+}
 
+/** 厂商入口：按点击行为（见 supplierAction）选择对应的形态 */
+function SupplierTile({ category, item, loading }: { category: GameCategory; item: GameSupplier; loading: ImageLoading }) {
+  const cover = <TileCover item={item} loading={loading} />;
+  const action = supplierAction(category, item);
+
+  switch (action.type) {
+    case "maintenance":
+      return <MaintenanceTile>{cover}</MaintenanceTile>;
+    case "link":
+      return (
+        <LinkTile href={action.href} label={item.name}>
+          {cover}
+        </LinkTile>
+      );
+    case "enter":
+      return <EnterTile item={item}>{cover}</EnterTile>;
+  }
+}
+
+/** 一个分类；imageLoading：第一个分类在首屏内立即加载图片，其余滚动到附近才加载 */
+function Section({ item, category, imageLoading }: { item: GameCategoryData; category: GameCategory; imageLoading: ImageLoading }) {
   return (
     <div className={styles.section}>
       <div className={styles.title}>
@@ -60,7 +82,7 @@ function Section({ item, category, eager }: { item: GameCategoryData; category: 
       </div>
       <div className={styles.list}>
         {item.items.map((el) => (
-          <SupplierTile key={el.key} item={el} href={hrefOf(el)} eager={eager} onEnter={() => enter(el)} />
+          <SupplierTile key={el.key} category={category} item={el} loading={imageLoading} />
         ))}
       </div>
     </div>
@@ -73,7 +95,7 @@ export function Sections() {
   return (
     <div className={styles.sections}>
       {CATEGORY_ORDER.filter((k) => games[k]?.items.length).map((k, i) => (
-        <Section key={k} category={k} item={games[k]!} eager={i === 0} />
+        <Section key={k} category={k} item={games[k]!} imageLoading={i === 0 ? "eager" : "lazy"} />
       ))}
     </div>
   );

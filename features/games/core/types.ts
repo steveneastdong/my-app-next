@@ -43,7 +43,6 @@ export interface GameSupplier {
   logo: string;
   /** 0 表示维护中 */
   status: number;
-  sort: number;
   gameCode: string;
   gameType: string;
   platform: string;

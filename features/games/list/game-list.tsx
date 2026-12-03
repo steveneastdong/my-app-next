@@ -2,10 +2,9 @@
 
 import { useRef } from "react";
 import { fileUrl } from "@/lib/h5/files";
-import { useDebounced } from "@/lib/h5/hooks";
 import { getGamePage } from "../core/api";
 import { ListHeader } from "./list-header";
-import { useListKeywords } from "./list-keywords";
+import { useSearchTerm } from "./list-keywords";
 import { useGameQuery } from "./list-query";
 import { Pinned } from "./pinned";
 import type { Page } from "../core/shared";
@@ -16,12 +15,11 @@ import styles from "./game-list.module.scss";
 
 export function GameList({ initial, initialHot }: { initial: Page<GameItem> | null; initialHot: GameItem[] | null }) {
   const { gameType, platform, currentSupplier } = useGameQuery();
-  const { keywords, setKeywords } = useListKeywords();
   const { enterGame } = useGameEntry();
   const sentinel = useRef<HTMLDivElement>(null);
 
-  // 输入停顿 300ms 后才搜索
-  const vnName = useDebounced(keywords.trim(), 300);
+  // 防抖后的搜索词：打字过程中列表不会重新渲染
+  const vnName = useSearchTerm();
   const { list, error, empty, retry } = usePagedList({
     key: `${gameType}/${platform}|${vnName}`,
     seed: initial && { key: `${gameType}/${platform}|`, page: initial },
@@ -31,7 +29,7 @@ export function GameList({ initial, initialHot }: { initial: Page<GameItem> | nu
 
   return (
     <div className={styles.wrapper}>
-      <ListHeader keywords={keywords} onKeywordsChange={setKeywords} />
+      <ListHeader />
       <Pinned initialList={initialHot} />
       <div className={styles.list}>
         {list.map((el) => (

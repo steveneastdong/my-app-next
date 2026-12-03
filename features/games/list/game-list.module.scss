@@ -16,6 +16,9 @@
     max-width: 250px;
     padding: 7px;
     cursor: pointer;
+    // 屏幕外的卡片跳过渲染（滚动加载后列表可能有几百张）；高度 = 卡片 275 + 上下内边距 14
+    content-visibility: auto;
+    contain-intrinsic-size: auto 289px;
 
     > div {
         display: flex;

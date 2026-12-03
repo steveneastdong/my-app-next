@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildGames, CATEGORY_ORDER } from "./build-games";
-import { gameListHref, hasSubList, isSelfSports, toBanners, toGamePage } from "./shared";
-import { GameCategory, type GameItem, type GameMenuItem } from "./types";
+import { gameListHref, hasSubList, isMaintenance, isSelfSports, supplierAction, toBanners, toGamePage } from "./shared";
+import { GameCategory, type GameItem, type GameMenuItem, type GameSupplier } from "./types";
 
 const menuItem = (patch: Partial<GameMenuItem>): GameMenuItem => ({
   gameLogo: "/logo.png",
@@ -28,7 +28,6 @@ describe("buildGames", () => {
         name: "PG SLOT",
         logo: "/logo.png",
         icon: "/h5.png",
-        sort: 1,
         status: 1,
         gameType: "1",
         platform: "PG",
@@ -93,5 +92,26 @@ describe("toBanners", () => {
       { id: "a", bannerSort: 1, bannerUrl: "/a", link: undefined },
       { id: "b", bannerSort: 2, bannerUrl: "/b", link: "/x" },
     ]);
+  });
+});
+
+describe("supplierAction", () => {
+  const supplier = (patch: Partial<GameSupplier>): GameSupplier => ({
+    ...buildGames({ [GameCategory.slot]: [menuItem({})] })[GameCategory.slot]!.items[0],
+    ...patch,
+  });
+
+  it("维护中的不能点，优先于其他规则", () => {
+    expect(isMaintenance(supplier({ status: 0 }))).toBe(true);
+    expect(supplierAction(GameCategory.sports, supplier({ status: 0, gameCode: "2Q" }))).toEqual({ type: "maintenance" });
+  });
+  it("自营体育去体育首页", () => {
+    expect(supplierAction(GameCategory.sports, supplier({ gameCode: "2Q", gameLevel: "2" }))).toEqual({ type: "link", href: "/sports" });
+  });
+  it("有二级列表的去厂商列表", () => {
+    expect(supplierAction(GameCategory.slot, supplier({}))).toEqual({ type: "link", href: "/games?category=1&supplier=1%2FPG" });
+  });
+  it("没有二级列表的直接进入游戏", () => {
+    expect(supplierAction(GameCategory.slot, supplier({ gameLevel: "1" }))).toEqual({ type: "enter" });
   });
 });

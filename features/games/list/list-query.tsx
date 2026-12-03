@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, use, type ReactNode } from "react";
 import { useGames } from "../core/games-provider";
 import type { GameCategory } from "../core/types";
 
@@ -13,7 +13,7 @@ const ListQueryContext = createContext<ListQuery | null>(null);
  * 不读 useSearchParams，所以列表页可以整页在服务端渲染。
  */
 export function ListQueryProvider({ children, ...query }: ListQuery & { children: ReactNode }) {
-  return <ListQueryContext.Provider value={query}>{children}</ListQueryContext.Provider>;
+  return <ListQueryContext value={query}>{children}</ListQueryContext>;
 }
 
 /**
@@ -21,7 +21,7 @@ export function ListQueryProvider({ children, ...query }: ListQuery & { children
  * 地址与 h5 一致：/games?category=1&supplier=1/PG（next.config.ts 在服务端改写到 /games/list/1/1/PG）
  */
 export function useGameQuery() {
-  const query = useContext(ListQueryContext);
+  const query = use(ListQueryContext);
   if (!query) throw new Error("useGameQuery 必须在 ListQueryProvider 内使用");
   const games = useGames();
 

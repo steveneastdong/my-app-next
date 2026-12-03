@@ -25,7 +25,6 @@ const toSupplier = (el: GameMenuItem): GameSupplier => ({
   name: el.gameName,
   logo: el.gameLogo,
   icon: el.h5Logo,
-  sort: el.sort,
   status: el.status,
   gameType: el.gameType,
   platform: el.platform,

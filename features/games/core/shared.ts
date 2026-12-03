@@ -46,6 +46,20 @@ export const isSelfSports = (s: Pick<GameSupplier, "gameCode">) => s.gameCode ==
 /** 是否有二级游戏列表（否则点击直接进入游戏） */
 export const hasSubList = (s: Pick<GameSupplier, "gameLevel">) => Number(s.gameLevel) > 1;
 
+/** 维护中：入口置灰，不能点击 */
+export const isMaintenance = (s: Pick<GameSupplier, "status">) => s.status === 0;
+
+/** 点击大厅里的厂商入口后做什么：维护中不能点；有站内页面的跳转（link）；其余直接进入游戏（enter） */
+export type SupplierAction = { type: "maintenance" } | { type: "link"; href: string } | { type: "enter" };
+
 /** 厂商游戏列表的地址，与 h5 一致（next.config.ts 在服务端改写到 /games/list/...） */
 export const gameListHref = (category: GameCategory, supplierKey: string) =>
   `/games?${new URLSearchParams({ category, supplier: supplierKey })}`;
+
+/** 厂商入口的点击行为：自营体育去体育首页，有二级列表的去厂商列表，其余直接进入游戏 */
+export function supplierAction(category: GameCategory, s: GameSupplier): SupplierAction {
+  if (isMaintenance(s)) return { type: "maintenance" };
+  if (isSelfSports(s)) return { type: "link", href: "/sports" };
+  if (hasSubList(s)) return { type: "link", href: gameListHref(category, s.key) };
+  return { type: "enter" };
+}
