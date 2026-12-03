@@ -87,7 +87,8 @@ function SportsBody({ initial }: { initial: SportsInitial }) {
       <StatisticsPoller />
       <HotMatch initial={initial.hot} />
       <div className="inner">
-        <div className="fixed-header" style={{ marginTop: "calc(-72 * var(--h5-px))" }}>
+        {/* h5 里这是行内样式，不经过 px 换算，就是真实的 72 像素（不随屏幕缩放），照搬 */}
+        <div className="fixed-header" style={{ marginTop: "-72px" }}>
           <NavBar />
           <FilterBar />
         </div>

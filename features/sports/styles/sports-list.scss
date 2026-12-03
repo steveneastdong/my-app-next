@@ -32,6 +32,8 @@
 		bottom: 120px;
 		width: 80px;
 		height: 80px;
+		// h5 原样没有层级，滚动时会被赔率滑块区域盖住；提到最前，低于联赛筛选等弹层（1010）
+		z-index: 1000;
 
 		&:active {
 			opacity: 0.8;
