@@ -1,0 +1,313 @@
+// 对应 h5 pages/mine/Login/style.module.scss（svg 改为 <img> 引入，antd-mobile Checkbox 换成原生 checkbox）
+.loginWrap {
+    min-height: 100%;
+    min-height: var(--app-height, 100vh);
+    overflow-y: auto;
+    background-size: cover;
+
+    .login-submit {
+        width: 250px;
+        height: 60px;
+        color: white;
+        background-color: #1b1b1b;
+        border-radius: 10px;
+    }
+
+    .label-title {
+        margin-right: 10px;
+        font-size: 30px;
+    }
+
+    .loginForm {
+        display: flex;
+        width: 668px;
+        margin: 0 auto;
+
+        .left {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+            background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 35%) 100%);
+            border-top-left-radius: 30px;
+            border-bottom-left-radius: 30px;
+            box-shadow: 0 3px 20px 0 #0066ff40;
+
+            .sportLogo {
+                width: 81px;
+                height: 81px;
+                margin-top: 25px;
+
+                img,
+                svg {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+            .title {
+                margin-top: 21px;
+                font-size: 34px;
+                font-weight: 800;
+                line-height: 41.45px;
+                color: #35c0ff;
+            }
+
+            .list {
+                width: 100%;
+                margin-top: 40px;
+
+                .item {
+                    display: flex;
+                    align-items: center;
+                    height: 55px;
+                    padding-right: 20px;
+                    padding-left: 15px;
+                    margin-bottom: 49px;
+                    background-color: white;
+                    border-radius: 80px;
+                    box-shadow: 2px 4px 6px 0 rgb(76 217 248 / 25%);
+
+                    .svgWrap {
+                        width: 30px;
+                        height: 30px;
+
+                        img,
+                        svg {
+                            display: block;
+                            width: 100%;
+                            height: 100%;
+                        }
+                    }
+
+                    .inputWrap {
+                        position: relative;
+                        display: flex;
+                        flex: 1;
+                        align-items: center;
+                        height: 100%;
+                        margin-left: 10px;
+                    }
+                }
+            }
+
+            .passwordControl {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                padding: 0 5px;
+
+                .checkbox {
+                    display: flex;
+                    align-items: center;
+
+                    input {
+                        display: none;
+                    }
+                }
+
+                .checkboxIcon {
+                    position: relative;
+                    width: 18px;
+                    height: 18px;
+                    background-color: white;
+                    border: 1px solid #ccc;
+                    border-radius: 4px;
+                }
+
+                .checked .checkboxIcon {
+                    background-color: #2f71f2;
+                    border-color: #2f71f2;
+
+                    // 勾
+                    &::after {
+                        position: absolute;
+                        top: 18%;
+                        left: 34%;
+                        width: 25%;
+                        height: 45%;
+                        content: '';
+                        border: solid #fff;
+                        border-width: 0 2PX 2PX 0;
+                        transform: rotate(45deg);
+                    }
+                }
+
+                .checkboxContent {
+                    padding-left: 3px;
+                    font-size: 24px;
+                    font-weight: 500;
+                    line-height: 32px;
+                    color: #5a5a5a;
+                }
+
+                .forgetPassword {
+                    font-family: Montserrat;
+                    font-size: 24px;
+                    font-weight: 500;
+                    line-height: 32px;
+                    color: #5a5a5a;
+                    text-decoration: underline;
+                }
+            }
+
+            .handleSubmit {
+                display: block;
+                padding: 0;
+                border: none;
+                width: 220px;
+                height: 60px;
+                margin-top: 49px;
+                margin-bottom: 38px;
+                font-family: Montserrat;
+                font-size: 24px;
+                font-weight: 600;
+                line-height: 60px;
+                color: rgb(255 255 255 / 100%);
+                text-align: center;
+                letter-spacing: 0;
+                background: linear-gradient(0deg, #02b7f0 -14.06%, #8cc4f8 148.44%);
+                border-radius: 58px;
+                box-shadow:
+                    18px 4px 30px 0 rgb(186 252 248 / 75%) inset,
+                    -7px 4px 8px 0 rgb(215 250 255 / 55%) inset;
+
+                &:active {
+                    opacity: 0.8;
+                }
+            }
+            .captcha {
+                width: 100%;
+                margin-top: 20px;
+                margin-bottom: 38px;
+            }
+            .captcha > div:nth-of-type(2) {
+                display: none;
+            }
+        }
+
+        .right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 68px;
+            background: linear-gradient(
+                173.83deg,
+                rgb(255 255 255 / 40%) 4.82%,
+                rgb(255 255 255 / 0.01%) 38.08%,
+                rgb(255 255 255 / 0.01%) 56.68%,
+                rgb(255 255 255 / 10%) 95.1%
+            );
+            background-color: #76c6e6;
+            border-top-right-radius: 30px;
+            border-bottom-right-radius: 30px;
+
+            .userAdd {
+                width: 50px;
+                height: 50px;
+
+                img,
+                svg {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+            .rightTitleWrap {
+                position: relative;
+                width: 100%;
+                height: 100px;
+
+                .rightTitle {
+                    position: absolute;
+                    top: 90%;
+                    left: 50%;
+                    width: 200px;
+                    font-family: Montserrat;
+                    font-size: 34px;
+                    font-weight: 700;
+                    color: white;
+                    transform: translateX(-50%) rotate(90deg);
+                }
+            }
+        }
+    }
+
+    .concactUs {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 20px;
+
+        .concactItem {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+
+        .kefu,
+        .backMain {
+            width: 50px;
+            height: 50px;
+
+            img {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .title {
+            margin-left: 15px;
+            font-family: Montserrat;
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 29.26px;
+            color: #5a5a5a;
+            text-decoration: underline;
+
+            &:active {
+                opacity: 0.8;
+            }
+        }
+    }
+
+    .boxSwipers {
+        position: relative;
+        width: 668px;
+        height: 246px;
+        margin: 0 auto;
+        margin-top: 40px;
+        margin-bottom: 40px;
+
+        .swiperImg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 246px;
+
+            &.rotate {
+                transition: transform 0.5s;
+                transform: translateY(200px);
+            }
+        }
+    }
+}
+
+.errorTitle {
+    line-height: 40px;
+    font-weight: 500;
+}
+.serviceTxt {
+    font-weight: 600;
+    font-style: normal;
+    color: #4098d8;
+}
+.errorContent {
+    @extend .errorTitle;
+    margin-top: 5px;
+}
+

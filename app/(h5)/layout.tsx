@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { Toaster } from "react-hot-toast";
 import "@/styles/h5/base.scss";
+import { AnnouncementHost } from "@/features/login/announcement";
 import { ModalHost } from "@/features/shell/modal";
+import { ServiceHelpHost } from "@/features/shell/service-help";
 import { getShellData } from "@/features/shell/server";
 import { Tabs } from "@/features/shell/tabs";
 
@@ -15,6 +17,8 @@ export default async function H5Layout({ children }: LayoutProps<"/">) {
       <Suspense fallback={null}>
         <Tabs liveUrl={shell.liveUrl} />
       </Suspense>
+      <AnnouncementHost />
+      <ServiceHelpHost />
       <ModalHost />
       <Toaster toastOptions={{ style: { maxWidth: "100%", borderRadius: "40px" } }} />
     </div>

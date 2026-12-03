@@ -17,6 +17,7 @@
 }
 
 .body {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 30px;
@@ -26,6 +27,14 @@
     padding: 31px 22px 30px;
     background: #fff;
     border-radius: 30px;
+}
+
+.closeImg {
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 60px;
+    height: 60px;
 }
 
 .icon {

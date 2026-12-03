@@ -1,0 +1,227 @@
+// 对应 h5 mine/components/Announcement/style.module.scss
+// h5 用 antd-mobile Modal（.adm-*），这里换成自己的 .mask / .modal / .body / .close，样式取值不变
+.mask {
+    position: fixed;
+    inset: 0;
+    z-index: 2600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.modal {
+    position: relative;
+    width: 680px;
+    margin-bottom: 90px;
+}
+
+.close {
+    position: absolute;
+    bottom: -90px;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    background: url('../../../assets/h5/mine/announcement-close.png') no-repeat 50% 50%;
+    background-size: contain;
+    transform: translateX(-50%);
+}
+
+.body {
+    position: relative;
+    margin-top: 100px;
+
+    &::before {
+        position: absolute;
+        inset: 0;
+        content: '';
+        background: #297AFD;
+        backdrop-filter: blur(4px);
+        border: 1px solid rgb(46 200 255 / 80%);
+        border-radius: 30px;
+        box-shadow: 0 4px 4px 0 rgb(0 0 0 / 25%);
+        opacity: 0.8;
+    }
+
+    &::after {
+        position: absolute;
+        top: -291px;
+        left: 50%;
+        width: 450px;
+        height: 392px;
+        margin-left: -225px;
+        content: '';
+        background: url('https://thang.2qwin.top/file/static/sports/images/mine/img/announcement-logo.png') no-repeat;
+        background-size: contain;
+    }
+}
+
+.wrapper {
+    position: relative;
+    z-index: 1005;
+    padding-top: 71px;
+    padding-bottom: 42px;
+
+    >div {
+        max-height: 720px;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+}
+
+.list {
+    margin: 0 14px;
+
+    .item {
+        margin-top: 30px;
+        background: #FFF;
+        border-radius: 15px;
+    }
+
+    .caption {
+        display: flex;
+        align-items: stretch;
+
+        .title {
+            position: relative;
+            z-index: 1006;
+            flex: 1;
+            padding: 19px 37px;
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 32px;
+            color: #FFF;
+            background: #54C0F9;
+            border-radius: 13px;
+        }
+
+        .arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            padding-left: 14px;
+            margin-top: 5px;
+            margin-left: -14px;
+
+            img,
+            svg {
+                display: block;
+                width: 26px;
+                height: 14px;
+            }
+        }
+    }
+
+    .content {
+        display: none;
+        padding-bottom: 30px;
+    }
+
+    .expanded {
+        .caption {
+            .arrow {
+                background: url('../../../assets/h5/mine/announcement-caption-bg.png') no-repeat 100% 100%;
+                background-size: contain;
+
+                img,
+                svg {
+                    transform: rotate(180deg);
+                }
+            }
+        }
+
+        .content {
+            display: block;
+        }
+    }
+}
+
+.swiper {
+    position: relative;
+    padding-top: 20px;
+
+    .swiperInner {
+        padding-bottom: 20px;
+    }
+
+    .picture {
+        width: 620px;
+        height: 413.3px;
+        margin: 0 auto;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    .customIndicator {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 10px;
+
+        a {
+            width: 10px;
+            height: 10px;
+            margin: 0 5px;
+            overflow: hidden;
+            background-color: #54C0F9;
+            border-radius: 50%;
+            transition: all .3s;
+        }
+
+        .current {
+            width: 40px;
+            height: 5px;
+            margin: 0 4px;
+            border-radius: 3px;
+        }
+    }
+
+}
+
+.textContent {
+    width: 576px;
+    padding-top: 30px;
+    margin: 0 auto;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 29px;
+    color: #5A5A5A;
+
+    :global(p:last-of-type) {
+        margin-bottom: 0;
+    }
+
+    :global(img) {
+        max-width: 100% !important;
+    }
+}
+
+.preferred {
+    margin: 30px 5px 0;
+
+    .title{
+        padding: 0 80px;
+        text-align: center;
+        color: white;
+        @include fontStyle(26,700,32);
+    }
+
+    .swiper {
+        .customIndicator {
+            a {
+                background-color: #fff;
+            }
+        }
+    }
+
+    .textContent {
+        width: 610px;
+        color: #fff;
+        // text-align: center;
+    }
+}

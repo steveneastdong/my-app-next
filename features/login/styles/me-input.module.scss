@@ -1,0 +1,81 @@
+// 对应 h5 components/MeInput/style.module.scss（antd-mobile Input 换成原生 input）
+.meField {
+	position: relative;
+	display: flex;
+	flex: 1;
+	align-items: center;
+	height: 100%;
+
+	.input {
+		position: relative;
+		z-index: 100;
+		flex: 1;
+		width: 0;
+		height: 100%;
+		padding: 0;
+		font-family: Montserrat;
+		font-size: 24px;
+		font-weight: 500;
+		line-height: 29.26px;
+		color: #5a5a5a;
+		background: transparent;
+		border: none;
+		outline: none;
+		-webkit-appearance: none;
+	}
+
+	.placeholder {
+		position: absolute;
+		top: 50%;
+		left: 0;
+		z-index: 99;
+		width: 100%;
+		overflow: hidden;
+		font-family: Montserrat;
+		font-size: 24px;
+		font-weight: 500;
+		color: #bfbfbf;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		pointer-events: none;
+		transform: translateY(-50%);
+
+		.required {
+			margin-left: 5px;
+			color: #35c0ff;
+		}
+	}
+
+	.inputError {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: 105%;
+		padding-top: 10px;
+		font-family: Montserrat;
+		font-size: 24px;
+		font-weight: 500;
+		line-height: 29.26px;
+		color: #d40000;
+	}
+}
+
+.eye {
+	position: relative;
+	z-index: 101;
+	flex: none;
+	padding: 4px;
+	margin-left: 8px;
+	cursor: pointer;
+
+	.svgWrap {
+		width: 30px;
+		height: 30px;
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+	}
+}

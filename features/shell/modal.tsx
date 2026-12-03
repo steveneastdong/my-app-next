@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, type ReactNode } from "react";
+import closeImg from "@/assets/h5/common/img/close.png";
 import errTip from "@/assets/h5/common/svg/errTip.svg";
 import styles from "./modal.module.scss";
 
@@ -16,6 +17,10 @@ export type AlertConfig = {
   /** 自动关闭的毫秒数 */
   autoClose?: number;
   closeOnMaskClick?: boolean;
+  /** 右上角显示关闭按钮（点它关闭时不触发 onConfirm） */
+  hasCloseIcon?: boolean;
+  /** 只在点确认按钮时触发，先于 onClose */
+  onConfirm?: () => void;
   onClose?: () => void;
 };
 
@@ -58,11 +63,19 @@ export function ModalHost() {
     return (
       <div key={id} className={styles.mask} onClick={maskClosable ? () => close(id) : undefined}>
         <div className={styles.body} role="alertdialog" aria-modal onClick={(e) => e.stopPropagation()}>
+          {config.hasCloseIcon && <img className={styles.closeImg} src={closeImg.src} alt="close" onClick={() => close(id)} />}
           <div className={styles.icon}>{config.icon ?? <img src={errTip.src} alt="" />}</div>
           {config.subTitle && <div className={styles.subTitle}>{config.subTitle}</div>}
           <div className={styles.text}>{message}</div>
           {!config.autoClose && (
-            <button type="button" className={styles.btn} onClick={() => close(id)}>
+            <button
+              type="button"
+              className={styles.btn}
+              onClick={() => {
+                config.onConfirm?.();
+                close(id);
+              }}
+            >
               {config.confirmText ?? "确定"}
             </button>
           )}

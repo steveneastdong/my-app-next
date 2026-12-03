@@ -1,0 +1,99 @@
+// 对应 h5 components/ServiceHelp/styles.module.scss（antd-mobile Popup 换成自己的底部弹层）
+.mask {
+	position: fixed;
+	inset: 0;
+	z-index: 2500;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	background: rgba(0, 0, 0, 0.55);
+	animation: fade 0.2s ease-out;
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes slideUp {
+	from {
+		transform: translateY(100%);
+	}
+}
+
+.popupWrap {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 0 20px;
+	background-color: #f0faff;
+	background-image: url('../../assets/h5/common/img/service-help-bg.png');
+	background-repeat: no-repeat;
+	background-position: left;
+	background-size: contain;
+	border-top-left-radius: 28px;
+	border-top-right-radius: 28px;
+	animation: slideUp 0.25s ease-out;
+
+	.title {
+		margin-top: 52px;
+		font-family: Montserrat;
+		font-size: 32px;
+		font-weight: 800;
+		color: #35c0ff;
+	}
+
+	.list {
+		width: 100%;
+		padding: 0 5px;
+		margin-top: 67px;
+
+		.item {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 74px;
+			margin-top: 10px;
+			background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+			border-radius: 15px;
+			box-shadow: 0 3px 20px 0 #0066ff40;
+
+			.svgWrap {
+				width: 50px;
+				height: 50px;
+
+				img {
+					display: block;
+					width: 100%;
+					height: 100%;
+				}
+			}
+
+			span {
+				width: 240px;
+				margin-left: 30px;
+				font-family: Montserrat;
+				font-size: 24px;
+				font-weight: 600;
+				color: #5a5a5a;
+				text-transform: capitalize;
+			}
+		}
+	}
+
+	.cancelBtn {
+		width: 100%;
+		height: 93px;
+		margin-top: 40px;
+		margin-bottom: 22px;
+		font-size: 28px;
+		font-weight: 600;
+		line-height: 93px;
+		color: #6c7aab;
+		text-align: center;
+		background: linear-gradient(180deg, rgb(255 255 255 / 40%) 0%, #fff 100%);
+		border-radius: 15px;
+		box-shadow: 0 4px 4px 0 #00000040;
+	}
+}

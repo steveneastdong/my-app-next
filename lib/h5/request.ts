@@ -23,18 +23,33 @@ function locale() {
   return value;
 }
 
-export async function post<T = unknown>(url: string, data: unknown = {}, init?: { signal?: AbortSignal }): Promise<ApiResult<T>> {
+export type PostInit = {
+  signal?: AbortSignal;
+  /** 额外请求头 */
+  headers?: Record<string, string>;
+  /** 拼到 URL 上的查询参数（对应 axios 的 params） */
+  query?: Record<string, string | number | undefined>;
+};
+
+/** data 为 URLSearchParams 时按表单提交（与 axios 一致），否则按 JSON 提交 */
+export async function post<T = unknown>(url: string, data: unknown = {}, init?: PostInit): Promise<ApiResult<T>> {
+  const isForm = data instanceof URLSearchParams;
   const headers: Record<string, string> = {
-    "Content-Type": "application/json",
+    "Content-Type": isForm ? "application/x-www-form-urlencoded" : "application/json",
     "Accept-Language": locale(),
+    ...init?.headers,
   };
   const token = getToken();
   if (token) headers.token = token;
 
-  const res = await fetch(`${BASE}${url}`, {
+  const query = new URLSearchParams();
+  for (const [k, v] of Object.entries(init?.query ?? {})) if (v !== undefined) query.set(k, String(v));
+  const qs = query.toString();
+
+  const res = await fetch(`${BASE}${url}${qs ? `?${qs}` : ""}`, {
     method: "POST",
     headers,
-    body: JSON.stringify(data ?? {}),
+    body: isForm ? data.toString() : JSON.stringify(data ?? {}),
     signal: init?.signal,
   });
 

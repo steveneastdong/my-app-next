@@ -1,0 +1,184 @@
+// 对应 h5 components/RiskOtpModal/style.module.scss，外层弹窗样式来自 h5 Login 的 .riskWrapper
+.mask {
+    position: fixed;
+    inset: 0;
+    z-index: 2800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.body {
+    position: relative;
+    width: 660px;
+    max-width: 660px;
+    padding: 30px 14px;
+    background: #fff;
+    border-radius: 15px;
+}
+
+
+.riskModalContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+
+    .closeBtn {
+        width: 45px;
+        height: 45px;
+        position: absolute;
+        top: -20px;
+        right: -20px;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .mainColorStyle {
+        color: $blue-2Q;
+        font-family: Montserrat;
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 35px;
+    }
+
+    .icon {
+        width: 66px;
+        height: 65px;
+
+        img,
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .title {
+        font-size: 32px;
+        font-weight: 800;
+        color: $blue-2Q;
+    }
+
+    .text {
+        width: 100%;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 35px;
+        color: #5a5a5a;
+        text-align: center;
+        white-space: pre-line;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        row-gap: 10px;
+
+        .inputTime {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            column-gap: 18px;
+
+            .inputWrap {
+                display: flex;
+                align-items: center;
+                column-gap: 20px;
+                .inputItem {
+                    width: 65px;
+                    height: 65px;
+                    border-radius: 10px;
+                    border: 2px solid #36abff;
+                    background: #fff;
+
+                    color: #25548b;
+                    text-align: center;
+                    font-family: Montserrat;
+                    font-size: 24px;
+                    font-style: normal;
+                    font-weight: 700;
+                    line-height: normal;
+
+                    &:focus {
+                        outline: none;
+                    }
+
+                    // 去掉 number 输入框的上下箭头
+                    -moz-appearance: textfield;
+                    &::-webkit-inner-spin-button,
+                    &::-webkit-outer-spin-button {
+                        margin: 0;
+                        -webkit-appearance: none;
+                    }
+                }
+            }
+
+            .timeButton {
+                max-width: 72px;
+                width: 60px;
+                padding: 9px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                color: #fff;
+                text-align: center;
+                font-family: Montserrat;
+                font-size: 24px;
+                font-style: normal;
+                font-weight: 700;
+                line-height: normal;
+            }
+        }
+
+        .errMsg {
+            min-height: 30px;
+            padding: 0px 20px;
+            display: flex;
+            justify-content: center;
+            column-gap: 5px;
+
+            .iconError {
+                margin-top: 8px;
+                flex-shrink: 0;
+                width: 16px;
+                height: 16px;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+            .errText {
+                color: #d40000;
+                text-align: center;
+                font-family: Montserrat;
+                font-size: 24px;
+                font-style: normal;
+                font-weight: 500;
+                line-height: normal;
+            }
+        }
+    }
+
+    .emailTip {
+        color: #5a5a5a;
+        text-align: center;
+        font-family: Montserrat;
+        font-size: 24px;
+        font-weight: 500;
+    }
+}
+.modalContent {
+    color: #5a5a5a;
+    @include fontStyle(24, 400, 40);
+}

@@ -31,6 +31,15 @@ export function useSession() {
 export const getToken = () => read("token")();
 export const hasUser = () => !!read("userName")();
 
+/** 登录成功后写入登录信息并通知各处刷新 */
+export function setSession(token: string, userName: string) {
+  try {
+    window.localStorage.setItem("token", token);
+    window.localStorage.setItem("userName", userName);
+  } catch {}
+  window.dispatchEvent(new Event(EVENT));
+}
+
 /** 清空登录信息（对应 h5 的 clearAllStorage + localStorage.clear） */
 export function clearSession() {
   try {
