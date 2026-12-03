@@ -1,0 +1,127 @@
+.wrapper {
+    min-height: 100%;
+    min-height: var(--app-height);
+    background: rgba(240, 250, 255, 1);
+    overflow: hidden;
+}
+
+.outright {
+    padding-top: 116px;
+
+    // 外层 overflow: hidden 让 sticky 以外层为滚动容器，top 会把标题栏整体下推、盖住第一行（h5 同样有这个问题）
+    .sticky {
+        top: 0;
+    }
+}
+.hidden {
+    height: 100%;
+    overflow: hidden;
+}
+
+.notBet {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+.notBetContent {
+    height: 100%;
+    position: relative;
+    background: rgba(240, 250, 255, 1);
+    display: flex;
+    flex: 1;
+}
+
+.chat {
+    padding-top: 120px;
+}
+
+.sticky {
+    position: sticky;
+    top: 116px;
+    left: 0;
+    right: 0;
+    padding: 16px 0 0;
+    z-index: 99;
+    &.isShowMatch {
+        position: relative;
+    }
+}
+
+.sections,.live {
+    margin-top: 16px;
+    padding-bottom: 29px;
+    margin-left: 28px;
+    margin-right: 28px;
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    height: var(--app-height);
+}
+
+.empty {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+
+    svg,
+
+    img {
+        width: 100px;
+        height: 100px;
+    }
+
+    p {
+        color: #6C7AAB;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 29px;
+    }
+}
+
+.locked {
+    margin-top: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    svg,
+
+    img {
+        width: 250px;
+        height: 245px;
+    }
+
+    .desc {
+        margin-top: 20px;
+        color: #6C7AAB;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 29px;
+    }
+}
+// 对应 antd-mobile SpinLoading（默认 32 像素、主色）
+.spinner {
+    width: 32PX;
+    height: 32PX;
+    stroke: #1677ff;
+    animation: spinner-rotate 0.8s linear infinite;
+}
+
+@keyframes spinner-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}

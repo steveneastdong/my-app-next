@@ -12,6 +12,8 @@ export type ShellData = {
   notices: Notice[];
   /** 底部导航 Live 入口的外部直播地址 */
   liveUrl: string | null;
+  /** 赛前引导视频（视频地址或 Cloudflare Stream 的视频 id），赛事详情页未开赛时播放 */
+  liveGuideVideo: string | null;
 };
 
 /** 页头、底部导航用到的公开数据：都不依赖登录态，服务端取数并缓存几分钟 */
@@ -30,5 +32,6 @@ export async function getShellData(): Promise<ShellData> {
     logoUrl: banners?.find((it) => it.isMain == 1 && it.type == 1)?.picUrl ?? null,
     notices: (marquee?.list ?? []).map(({ id, radioTxt }) => ({ id, radioTxt })),
     liveUrl: config?.find((it) => it.configKey === "external_live_link")?.configValue || null,
+    liveGuideVideo: config?.find((it) => it.configKey === "live_guide_video")?.configValue || null,
   };
 }

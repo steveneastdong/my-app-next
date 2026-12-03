@@ -23,3 +23,19 @@ export async function serverPost<T>(path: string, body: unknown = {}): Promise<T
     return null;
   }
 }
+
+/** 服务端直连后端的 GET 请求（公开接口），失败返回 null */
+export async function serverGet<T>(path: string): Promise<T | null> {
+  if (!MEMBER) return null;
+  try {
+    const res = await fetch(`${MEMBER}/member${path}`, {
+      headers: { "Accept-Language": "vi-VN,vi;" },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as ApiResult<T>;
+    return json.code === 0 ? json.data : null;
+  } catch {
+    return null;
+  }
+}

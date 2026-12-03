@@ -6,7 +6,7 @@ import type { MatchItem, MatchListPage, MatchQuery, SportsLanguage, Statistics }
 
 /**
  * 语言文件（运动名、比赛阶段名等），对应 h5 auth-context 里的 fbLanguageFile。
- * 整份有 40 多 KB，页面只用到其中两张表，只把这两张传给浏览器。很少变化，缓存几小时。
+ * 整份有 40 多 KB，页面只用到其中几张表，只把这几张传给浏览器。很少变化，缓存几小时。
  */
 export async function getSportsLanguage(): Promise<SportsLanguage | null> {
   "use cache";
@@ -14,7 +14,7 @@ export async function getSportsLanguage(): Promise<SportsLanguage | null> {
   cacheTag("h5-sports-language");
 
   const data = await serverPost<Record<string, Record<string, string>>>("/v1/match/language/codeName", { sourceType: 1 });
-  return data ? { sports: data.sports ?? {}, matchPeriod: data.matchPeriod ?? {} } : null;
+  return data ? { sports: data.sports ?? {}, matchPeriod: data.matchPeriod ?? {}, matchStatus: data.matchStatus ?? {} } : null;
 }
 
 /** 与 h5 NavBar 一致：当前运动在该分类下没有赛事时，换成排序最靠前的有赛事的运动 */

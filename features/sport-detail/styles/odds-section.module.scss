@@ -1,0 +1,211 @@
+.oddsSection {
+    margin-top: 8px;
+    background: linear-gradient(180deg, #FFF 0%, rgb(255 255 255 / 0%) 100%);
+    border-radius: 28px;
+    box-shadow: 0 3px 20px 0 rgb(0 102 255 / 25%);
+
+    &:first-of-type {
+        margin-top: 0;
+    }
+
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 18px 0 16px;
+    margin: 0 16px;
+
+    .dot {
+        width: 3px;
+        height: 27px;
+        margin-top: 7px;
+        background: #4098d8;
+        border-radius: 2px;
+    }
+
+    .label {
+        padding: 0 8px;
+        margin-top: 6px;
+        margin-left: 7px;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 30px;
+        color: #fff;
+        background-color: #4098d8;
+        border-radius: 13px;
+    }
+
+    .title {
+        flex: 1;
+        margin-top: 2px;
+        margin-left: 7px;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 39px;
+        color: #6c7aab;
+
+        &.titleChampion {
+            color: #5A5A5A;
+        }
+    }
+
+    .arrow {
+        width: 38px;
+        height: 38px;
+        margin-top: 2px;
+
+        svg,
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+}
+
+.parties {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 12px 16px 20px;
+
+    >div {
+        flex: 1;
+        width: 10px;
+    }
+
+    .even {
+        text-align: center;
+    }
+
+    .team {
+        display: flex;
+        align-items: center;
+    }
+
+    .logo {
+        width: 64px;
+        height: 64px;
+        margin-right: 13px;
+        background-repeat: no-repeat;
+        background-position: 50% 50%;
+        background-size: contain;
+    }
+
+    .name {
+        flex: 1;
+        overflow: hidden;
+        font-size: 24px;
+        font-weight: 800;
+        color: rgb(108 122 171 / 100%);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.oddsList {
+    padding-bottom: 14px;
+    margin: 0 16px;
+}
+
+.oddsRow {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 8px;
+
+    >div {
+        flex: 1;
+    }
+}
+
+.loose {
+    gap: 74px;
+}
+
+.oddsItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 16px;
+    background: rgb(255 255 255 / 100%);
+    border-radius: 28px;
+    box-shadow: 0 1px 6px 0 rgb(0 178 255 / 11%);
+
+    .label {
+        font-size: 24px;
+        font-weight: 500;
+        color: rgb(108 122 171 / 100%);
+
+        &.labelChampion {
+            color: #5A5A5A;
+        }
+    }
+
+    .value {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        font-size: 24px;
+        font-weight: 600;
+        color: rgb(44 46 46 / 100%);
+
+        &.oddsDown {
+            color: rgb(9 187 27 / 100%);
+        }
+
+        &.oddsUp {
+            color: rgb(212 0 0 / 100%);
+        }
+
+        .oddsChange {
+            width: 9px;
+            height: 5px;
+            margin-left: 5px;
+        }
+    }
+
+    .iconLock {
+        width: 20px;
+        height: 20px;
+
+        svg,
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &.current {
+        background-color: rgb(53 192 255 / 100%);
+
+        .label,
+        .value {
+            color: #fff;
+        }
+
+    }
+}
+
+.fix-bet-limit-toast {
+	font-family: Montserrat;
+	font-size: 24px;
+
+	.fix-bet-limit-toast-content {
+		display: flex;
+		align-items: center;
+
+		img {
+			width: 30px;
+			height: 30px;
+			margin-right: 10px;
+		}
+	}
+}

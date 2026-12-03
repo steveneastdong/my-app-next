@@ -118,8 +118,9 @@ export interface OnSaleLeague {
   firstChar: string;
 }
 
-/** 语言文件里用到的两张表：运动名、比赛阶段名 */
+/** 语言文件里用到的几张表：运动名、比赛阶段名、比赛状态名 */
 export interface SportsLanguage {
   sports: Record<string, string>;
   matchPeriod: Record<string, string>;
+  matchStatus: Record<string, string>;
 }

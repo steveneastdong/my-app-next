@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Toaster } from "react-hot-toast";
 import "@/styles/h5/base.scss";
 import { ModalHost } from "@/features/shell/modal";
@@ -10,7 +11,10 @@ export default async function H5Layout({ children }: LayoutProps<"/">) {
   return (
     <div className="h5-root">
       {children}
-      <Tabs liveUrl={shell.liveUrl} />
+      {/* 底部导航按当前路径决定是否显示；动态路由（如赛事详情）的路径要到请求时才知道，需放在 Suspense 里 */}
+      <Suspense fallback={null}>
+        <Tabs liveUrl={shell.liveUrl} />
+      </Suspense>
       <ModalHost />
       <Toaster toastOptions={{ style: { maxWidth: "100%", borderRadius: "40px" } }} />
     </div>

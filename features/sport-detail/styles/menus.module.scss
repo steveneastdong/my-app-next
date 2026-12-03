@@ -1,0 +1,28 @@
+.menus {
+    margin: 0px 20px 0;
+    border-radius: 85px;
+    background: #FFF;
+    box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.14), 0px 2px 21px 1px rgba(108, 210, 231, 0.32);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    .menuItem {
+        flex: 1;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #6C7AAB;
+        @include fontStyle(24, 700, 30);
+        line-height: normal;
+    }
+
+    .current {
+        border-radius: 58px;
+        background: linear-gradient(0deg, #02B7F0 -14.06%, #8CC4F8 148.44%);
+        box-shadow: -7px 4px 8px 0px rgba(215, 250, 255, 0.55) inset;
+        color: #fff;
+    }
+}
