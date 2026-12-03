@@ -15,6 +15,7 @@ import singleTriangle from "@/assets/h5/sports/img/SportsList/singleTriangle.png
 import starIcon from "@/assets/h5/sports/img/SportsList/star.png";
 import starNoSubscribeIcon from "@/assets/h5/sports/img/SportsList/starNoSubscribe.png";
 import upIcon from "@/assets/h5/sports/img/SportsList/up.png";
+import { useAddBet, useIsSelected } from "@/features/betting/add-bet";
 import {
   COMPANY_LOGO,
   CRICKET_FORMAT,
@@ -34,7 +35,7 @@ import {
   TITLE_FIRST,
   TITLE_SECOND,
 } from "./constants";
-import { useAddBet, useMatchTimer, useToggleSubscribe } from "./hooks";
+import { useMatchTimer, useToggleSubscribe } from "./hooks";
 import { useSports } from "./store";
 import type { Market, MarketGroup, MatchItem } from "./types";
 import { getCurrentSc, getMks } from "./utils";
@@ -114,6 +115,23 @@ function prevIndex(list: MatchItem[]) {
   return index;
 }
 
+/** 一个赔率格子，已加入投注单的高亮 */
+function OddsCell({ matchId, marketId, ty, onClick, children }: { matchId: number; marketId?: number; ty?: number; onClick: () => void; children: ReactNode }) {
+  const selected = useIsSelected(matchId, marketId, ty);
+  return (
+    <div
+      className={`card-item odds${selected ? " isSelected" : ""}`}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        onClick();
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
 /** 一列玩法（标题 + 两到三个赔率），对应 h5 RenderOp */
 function RenderOp({ item, group }: { item: MatchItem; group: OddsColumn }) {
   const { mty, nm, mks } = group;
@@ -125,6 +143,7 @@ function RenderOp({ item, group }: { item: MatchItem; group: OddsColumn }) {
   });
   const prevOds = useMemo(() => (prevOdsKey ? prevOdsKey.split(",").map(Number) : null), [prevOdsKey]);
   const addBet = useAddBet();
+  const type = useSports((s) => s.query.type);
 
   const market = mks[0];
   return (
@@ -135,13 +154,13 @@ function RenderOp({ item, group }: { item: MatchItem; group: OddsColumn }) {
           const prevOd = prevOds?.[idx];
           const compare = op?.od && prevOd ? Math.sign(op.od - prevOd) : 0;
           return (
-            <div
+            <OddsCell
               key={idx}
-              className="card-item odds"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                if (market.ss == 1) addBet();
+              matchId={item.id}
+              marketId={market.id}
+              ty={op?.ty}
+              onClick={() => {
+                if (market.ss == 1) addBet({ match: item, mg: group, mk: market, op, type });
               }}
             >
               {market.ss == 1 ? (
@@ -155,7 +174,7 @@ function RenderOp({ item, group }: { item: MatchItem; group: OddsColumn }) {
               ) : (
                 <img className="lock-status" src={lockIcon.src} alt="" />
               )}
-            </div>
+            </OddsCell>
           );
         })}
       </div>

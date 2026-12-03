@@ -10,6 +10,8 @@ export interface MatchOption {
   od?: number;
   /** 展示用赔率 */
   bod?: number;
+  /** 盘口类型（欧 / 港 / 马来 / 印尼） */
+  odt?: number;
   li?: string;
 }
 
@@ -17,6 +19,8 @@ export interface Market {
   id?: number;
   /** 销售状态，1 为可投注 */
   ss?: number;
+  /** 是否支持串关：1 支持 */
+  au?: number;
   op: MatchOption[];
   li?: string;
 }
@@ -27,6 +31,8 @@ export interface MarketGroup {
   /** 时段 */
   pe: number;
   nm?: string;
+  /** 玩法标签 */
+  tps?: string[];
   mks: Market[];
 }
 

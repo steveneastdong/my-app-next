@@ -83,15 +83,3 @@ export function useToggleSubscribe() {
     );
   };
 }
-
-/** 点赔率：未登录去登录页；已登录暂时提示（投注单在下一个模块迁移） */
-export function useAddBet() {
-  const router = useRouter();
-  return () => {
-    if (localStorage.getItem("userName") === null) {
-      router.push("/login");
-      return;
-    }
-    toast("Tính năng đặt cược sắp ra mắt");
-  };
-}

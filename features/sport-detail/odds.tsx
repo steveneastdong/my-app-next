@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, type MouseEvent } from "react";
-import toast from "react-hot-toast";
 import emptyPageSvg from "@/assets/h5/common/svg/empty-page.svg";
 import downIcon from "@/assets/h5/sports/img/SportsList/down.png";
 import upIcon from "@/assets/h5/sports/img/SportsList/up.png";
@@ -11,6 +10,7 @@ import iconUpSvg from "@/assets/h5/sports/svg/icon-up.svg";
 import lockSvg from "@/assets/h5/sports/svg/lock.svg";
 import upArrowSvg from "@/assets/h5/sports/svg/up_arrow.svg";
 import upArrowActiveSvg from "@/assets/h5/sports/svg/up_arrow_active.svg";
+import { useAddBet, useIsSelected } from "@/features/betting/add-bet";
 import { COMPANY_LOGO } from "@/features/sports/constants";
 import { useHydrated } from "@/features/sports/hooks";
 import { formatBeginTime } from "@/features/sports/utils";
@@ -137,11 +137,13 @@ function Parties({ item }: { item: DetailMarketGroup }) {
   );
 }
 
-/** 单个赔率：锁盘显示锁，否则显示赔率和涨跌箭头；点击投注（投注单在下一个模块迁移） */
-function OddsItem({ item, mk, id }: { item: DetailOption; mk: DetailMarket; id: string }) {
+/** 单个赔率：锁盘显示锁，否则显示赔率和涨跌箭头；点击加入投注单，已加入的高亮 */
+function OddsItem({ item, mk, mg, id }: { item: DetailOption; mk: DetailMarket; mg: DetailMarketGroup; id: string }) {
   const router = useRouter();
   const { isLogin } = useSession();
-  const { cachedOdds, type } = useDetail();
+  const { data, cachedOdds, type } = useDetail();
+  const addBet = useAddBet();
+  const isCurrent = useIsSelected(data.id, mk.id, item.ty);
   // 接口偶尔会给出没有赔率的选项（h5 遇到会直接报错），按锁盘处理
   const od = typeof item.od === "number" && typeof item.bod === "number" ? item.od : null;
   const isLocked = mk.ss !== MARKET_ACTIVE || od === null || od < 0;
@@ -151,11 +153,11 @@ function OddsItem({ item, mk, id }: { item: DetailOption; mk: DetailMarket; id: 
   const onClick = () => {
     if (!isLogin) return router.push("/login");
     if (isLocked) return;
-    toast("Tính năng đặt cược sắp ra mắt");
+    addBet({ match: data, mg, mk, op: item, type });
   };
 
   return (
-    <div className={oddsStyles.oddsItem} onClick={onClick}>
+    <div className={`${oddsStyles.oddsItem} ${isCurrent ? oddsStyles.current : ""}`} onClick={onClick}>
       <div className={`${oddsStyles.label} ${type === OUTRIGHT_PLAY_TYPE ? oddsStyles.labelChampion : ""}`}>{item.nm}</div>
       {isLocked ? (
         <div className={oddsStyles.iconLock}>
@@ -172,10 +174,10 @@ function OddsItem({ item, mk, id }: { item: DetailOption; mk: DetailMarket; id: 
 }
 
 /** 一个盘口的所有选项：波胆按主胜 / 平 / 客胜分三列；选项多或名字长时每行一个；否则一行排开 */
-function OddsGroup({ mk, correctScore }: { mk: DetailMarket; correctScore: boolean }) {
+function OddsGroup({ mk, mg, correctScore }: { mk: DetailMarket; mg: DetailMarketGroup; correctScore: boolean }) {
   const odds = mk.op ?? [];
   const key = (el: DetailOption) => `${mk.id}/${el.na}`;
-  const cell = (el: DetailOption) => <OddsItem key={key(el)} id={key(el)} item={el} mk={mk} />;
+  const cell = (el: DetailOption) => <OddsItem key={key(el)} id={key(el)} item={el} mk={mk} mg={mg} />;
 
   if (correctScore) {
     const groups: DetailOption[][] = [[], [], []];
@@ -250,7 +252,7 @@ function OddsSection({ item }: { item: DetailMarketGroup }) {
           <Parties item={item} />
           <div className={oddsStyles.oddsList}>
             {mks.map((el) => (
-              <OddsGroup key={el.id} mk={el} correctScore={correctScore} />
+              <OddsGroup key={el.id} mk={el} mg={item} correctScore={correctScore} />
             ))}
           </div>
         </>

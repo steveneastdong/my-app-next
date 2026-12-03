@@ -1,0 +1,47 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import cartCenterImg from "@/assets/h5/sports/img/betCart-center.png";
+import { useSession } from "@/lib/h5/session";
+import { BetList } from "./bet-list";
+import { useOrderSocket } from "./order-events";
+import type { BetLanguage } from "./server";
+import { useBetStore } from "./store";
+import "./betting.scss";
+
+/** 只在体育列表、直播和赛事详情页显示悬浮的投注单按钮 */
+const showCart = (pathname: string) => ["/sports", "/live", "/liveBroadcastSchedule"].includes(pathname) || pathname.includes("/sport-detail");
+
+/**
+ * 投注单入口，挂在布局里跨页面保持，对应 h5 pages/sports/Betting：
+ * 右下角悬浮按钮（显示选中数量）+ 投注单弹窗；登录后连接订单推送
+ */
+export function BetHost({ language }: { language: BetLanguage | null }) {
+  const pathname = usePathname();
+  const { token } = useSession();
+  const count = useBetStore((s) => s.betList.length);
+  const setVisible = useBetStore((s) => s.setVisible);
+
+  // 投注单存在 localStorage，进入浏览器后再读出来；读完之前不渲染弹窗
+  // （弹窗挂载时就会写状态，先写会把存着的投注单覆盖成空的）
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    void Promise.resolve(useBetStore.persist.rehydrate()).then(() => setReady(true));
+  }, []);
+  useOrderSocket(token);
+
+  return (
+    <>
+      {ready && count > 0 && showCart(pathname) && (
+        <div className="bet-cart-container" onClick={() => setVisible(true)}>
+          <div className="bet-cart-wrap">
+            <div className="bet-cart-num">{count}</div>
+            <img className="bet-cart-img-center" src={cartCenterImg.src} alt="" />
+          </div>
+        </div>
+      )}
+      {ready && <BetList language={language} />}
+    </>
+  );
+}

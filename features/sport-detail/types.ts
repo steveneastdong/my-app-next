@@ -12,12 +12,16 @@ export interface DetailOption {
   od?: number;
   /** 展示用赔率 */
   bod?: number;
+  /** 盘口类型（欧 / 港 / 马来 / 印尼） */
+  odt?: number;
 }
 
 export interface DetailMarket {
   id: number;
   /** 销售状态：1 开售，0 暂停，-1 未开售 */
   ss: number;
+  /** 是否支持串关：1 支持 */
+  au?: number;
   op: DetailOption[];
 }
 

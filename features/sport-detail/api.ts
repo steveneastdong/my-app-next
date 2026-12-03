@@ -48,7 +48,7 @@ const refreshToken = () =>
     .then((res) => localStorage.setItem(TOKEN_KEY, JSON.stringify(res.data)))
     .catch(() => {});
 
-async function fbPost<T>(path: string, body: unknown, signal?: AbortSignal): Promise<ApiResult<T>> {
+export async function fbPost<T>(path: string, body: unknown, signal?: AbortSignal): Promise<ApiResult<T>> {
   const base = await fbApiUrl();
   if (!base) throw new Error("FB 服务地址不存在");
   const headers: Record<string, string> = { "Content-Type": "application/json" };

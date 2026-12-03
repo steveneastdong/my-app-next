@@ -1,0 +1,872 @@
+// 投注单样式，来自 h5 pages/sports/Betting/style.scss、BetList/style.scss、components/KeyBoardInput/style.scss、SubmitButton。
+// 类名沿用 h5（全局样式，由 bet-host.tsx 引入），antd-mobile 的 Popup / Tabs / Input 换成了自己的结构
+
+@keyframes bet-rotation {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes bet-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes bet-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes bet-slide-up {
+	from {
+		transform: translateY(100%);
+	}
+}
+
+@keyframes bet-slide-down {
+	to {
+		transform: translateY(100%);
+	}
+}
+
+// ---- 弹出层（原 antd-mobile Popup：.adm-mask + .adm-popup-body） ----
+.popup-bet {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+
+	.popup-bet-mask {
+		position: absolute;
+		inset: 0;
+		background: rgb(0 0 0 / 55%);
+		animation: bet-fade-in 0.3s;
+		touch-action: none;
+	}
+
+	.popup-bet-body {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		display: flex;
+		flex-direction: column;
+		max-height: 100%;
+		background: #fff;
+		animation: bet-slide-up 0.3s ease-out;
+	}
+
+	&.popup-bet-leaving {
+		pointer-events: none;
+
+		.popup-bet-mask {
+			animation: bet-fade-out 0.3s forwards;
+		}
+
+		.popup-bet-body {
+			animation: bet-slide-down 0.3s ease-in forwards;
+		}
+	}
+
+	p {
+		margin: 0;
+	}
+}
+
+.popup-container-bet {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	background: #f0faff;
+
+	.popup-title {
+		display: flex;
+		flex-direction: column;
+		padding: 0 20px;
+		background: linear-gradient(180deg, #fff 0%, #f0faff 100%);
+		box-shadow: 0 3px 20px 0 #0066ff40;
+
+		.popup-title-container {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			height: 79px;
+
+			.popup-left-container {
+				display: flex;
+				align-items: center;
+				height: 53px;
+
+				.popup-left-container-line {
+					width: 5px;
+					height: 53px;
+					background-color: #4098d8;
+					border-radius: 3px;
+				}
+
+				.cart-number {
+					width: 38px;
+					height: 38px;
+					margin-left: 15px;
+					font-size: 24px;
+					font-weight: 800;
+					color: white;
+					text-align: center;
+					background-color: #d40000;
+					border: 1px solid red;
+					border-radius: 38px;
+				}
+
+				.popup-left-title {
+					margin-left: 10px;
+					font-size: 34px;
+					font-weight: 800;
+					color: #4098d8;
+				}
+
+				.popup-left-confirm {
+					margin-left: 15px;
+					font-size: 34px;
+					font-weight: 800;
+					line-height: 41.45px;
+					color: #4098d8;
+				}
+
+				.popup-left-order-success {
+					margin-left: 15px;
+					font-size: 34px;
+					font-weight: 800;
+					line-height: 41.45px;
+					color: #00b31d;
+				}
+
+				.popup-left-order-fail {
+					margin-left: 15px;
+					font-size: 34px;
+					font-weight: 800;
+					line-height: 41.45px;
+					color: #d40000;
+				}
+
+				.popup-left-loading {
+					width: 30px;
+					height: 30px;
+					margin-left: 20px;
+					animation: bet-rotation 15s linear infinite;
+				}
+
+				.popup-left-img-order-success {
+					width: 34.5px;
+					height: 34.5px;
+					margin-left: 20px;
+				}
+			}
+
+			.popup-right-container {
+				display: flex;
+				align-items: center;
+
+				.wallet-icon {
+					width: 40px;
+					height: 40px;
+					margin-left: 10px;
+				}
+
+				.available-amount {
+					margin-left: 12px;
+					font-size: 32px;
+					font-weight: 600;
+					color: #d40000;
+				}
+			}
+		}
+
+		&.popup-title-confirm {
+			border-bottom-right-radius: 15px;
+			border-bottom-left-radius: 15px;
+
+			.popup-title-container {
+				border-bottom: 1px solid #b4dfff;
+
+				.popup-left-container {
+					.popup-left-container-line {
+						height: 41px;
+					}
+				}
+			}
+		}
+
+		// 原 antd-mobile Tabs：两个标签平分宽度，选中项下方是与文字同宽的蓝线
+		.bet-tabs {
+			display: flex;
+
+			.bet-tabs-wrapper {
+				display: flex;
+				flex: 1;
+				justify-content: center;
+			}
+
+			.bet-tabs-tab {
+				position: relative;
+				padding: 5px 0 10px;
+				font-size: 30px;
+				font-weight: 800;
+				line-height: 36.57px;
+				color: #5a5a5a;
+				text-align: center;
+				cursor: pointer;
+
+				&.bet-tabs-tab-active {
+					color: #4098d8;
+
+					&::after {
+						position: absolute;
+						right: 0;
+						bottom: 0;
+						left: 0;
+						height: 5px;
+						content: '';
+						background: #4098d8;
+						border-radius: 2PX;
+					}
+				}
+			}
+		}
+	}
+
+	.popup-bet-content {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		max-height: calc(100vh - 550px);
+		overflow: hidden;
+	}
+
+	.bet-amount-wrap {
+		padding-bottom: 15px;
+
+		.bet-amount-wrap-orderList {
+			margin-top: 5px;
+
+			.bet-amount-wrap-orderList-item {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				font-size: 24px;
+				font-weight: 700;
+				line-height: 29.26px;
+				color: #6c7aab;
+
+				.bet-amount-item-mty-left {
+					min-width: 100px;
+					padding-right: 10px;
+				}
+
+				.bet-amount-item-mty {
+					display: flex;
+					flex: 1;
+					align-items: center;
+					justify-content: space-between;
+				}
+			}
+		}
+	}
+
+	.total-amount {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 50px;
+		padding-top: 20px;
+		font-size: 24px;
+		white-space: nowrap;
+
+		.amount-item {
+			display: flex;
+			flex: 1;
+			align-items: center;
+			font-size: 24px;
+			font-weight: 500;
+			line-height: 29px;
+			text-align: left;
+
+			.name {
+				color: #d40000;
+			}
+
+			.capital {
+				font-size: 24px;
+				line-height: 22px;
+				color: #d40000;
+			}
+
+			&.win-amout {
+				display: flex;
+				justify-content: flex-end;
+				text-align: right;
+			}
+		}
+	}
+}
+
+// ---- 投注单列表 ----
+.straight-bet {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+
+	.straight-bet-list {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-height: 60px;
+		overflow: hidden;
+
+		.straight-bet-list-content {
+			height: 100%;
+			padding: 20px;
+			overflow-y: auto;
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
+
+			.tipMsg {
+				margin-top: 10px;
+				font-size: 24px;
+				font-weight: 500;
+				line-height: 29px;
+				color: rgb(212 0 0 / 100%);
+				text-align: center;
+			}
+
+			.match-odd-item.straight-bet-item-info {
+				position: relative;
+				background: linear-gradient(180deg, #fff 0%, #f0faff 100%);
+				border-radius: 15px;
+				box-shadow: 0 3px 20px 0 #0066ff40;
+
+				.straight-bet-item-info-wrap {
+					padding: 20px;
+
+					.match-option-detail {
+						display: flex;
+						width: 100%;
+						height: 100%;
+						padding-bottom: 31px;
+
+						.match-option {
+							flex: 1;
+
+							.match-option-name {
+								font-size: 34px;
+								font-weight: 800;
+								color: #6c7aab;
+							}
+
+							.match-name {
+								margin-top: 10px;
+								font-size: 24px;
+								font-weight: 700;
+								color: #6c7aab;
+							}
+
+							.match-line,
+							.match-league {
+								margin-top: 5px;
+								font-size: 24px;
+								font-weight: 500;
+								color: #5a5a5a;
+							}
+						}
+
+						.match-tools {
+							display: flex;
+							flex-direction: column;
+							align-items: flex-end;
+							justify-content: space-between;
+							width: 200px;
+							padding-bottom: 3px;
+
+							.match-odd-box {
+								.match-odd-wrap {
+									.match-odd {
+										position: relative;
+										display: flex;
+										align-items: center;
+										justify-content: flex-end;
+
+										.match-odd-value {
+											padding-right: 4px;
+											font-weight: 800;
+											color: #4098d8;
+
+											.text-odd-block {
+												font-size: 34px;
+											}
+										}
+									}
+
+									&.match-odd-wrap-change {
+										.match-odd .match-odd-value {
+											color: #d40000;
+										}
+									}
+								}
+
+								.match-profit {
+									font-size: 24px;
+									font-weight: 500;
+									line-height: 29.26px;
+									color: #d40000;
+									text-align: right;
+								}
+							}
+
+							.delete-btn {
+								width: 36px;
+								height: 36px;
+							}
+						}
+					}
+				}
+
+				.straight-bet-item-info-tip {
+					display: flex;
+					align-items: center;
+					width: 100%;
+					height: 59px;
+					padding: 0 15px;
+					margin-top: -15px;
+					font-size: 26px;
+					font-weight: 500;
+					color: #fff;
+					background-color: #5a5a5a;
+					border-bottom-right-radius: 15px;
+					border-bottom-left-radius: 14px;
+					opacity: 0.7;
+
+					.order-tip {
+						width: 36px;
+						height: 36px;
+						margin-right: 10px;
+					}
+
+					&.isHasRepeat {
+						background-color: #5a5a5a;
+					}
+
+					&.isBetClosed {
+						background-color: rgb(212 0 0 / 100%);
+					}
+
+					&.noParlay {
+						background-color: #5a5a5a;
+					}
+
+					&.isOdChange {
+						background-color: rgb(230 152 0 / 100%);
+					}
+				}
+
+				&:not(:first-child) {
+					margin-top: 15px;
+				}
+			}
+		}
+	}
+
+	.straight-bet-bottom-wrap {
+		background: linear-gradient(180deg, #fff 0%, #f0faff 100%);
+		border-radius: 15px;
+		box-shadow: 0 3px 20px 0 #0066ff40;
+
+		.straight-bet-content {
+			max-height: 30vh;
+			padding: 20px 20px 0;
+
+			.straight-fund-all-container {
+				max-height: calc(30vh - 80px);
+				overflow-y: auto;
+
+				&::-webkit-scrollbar {
+					display: none;
+				}
+
+				.keyboard-money-container-wrap {
+					&:not(:first-child) {
+						margin-top: 20px;
+					}
+				}
+			}
+		}
+
+		.straight-bet-footer {
+			display: flex;
+			align-items: center;
+			padding: 20px;
+
+			.bet-delete {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 95px;
+				height: 90px;
+				margin-right: 14px;
+				background-color: white;
+				border-radius: 12px;
+				box-shadow: 0 4px 7px 0 #00b2ff26;
+
+				.bet-delete-img {
+					width: 37px;
+					height: 46px;
+				}
+			}
+		}
+	}
+}
+
+// 原 components/SubmitButton（高度 90）
+.bet-submit-button {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 90px;
+	font-size: 28px;
+	font-weight: 800;
+	color: #fff;
+	text-align: center;
+	white-space: nowrap;
+	cursor: pointer;
+	background: linear-gradient(180deg, #5de1ff 0%, #3075f2 100%);
+	border-radius: 8px;
+
+	&:active {
+		background: linear-gradient(180deg, #0084fc 0%, #0048cb 108.4%);
+		opacity: 0.95;
+	}
+
+	&.isDisabled {
+		color: #afafaf;
+		pointer-events: none;
+		cursor: not-allowed;
+		background: linear-gradient(180deg, #fefeff 0%, #c1dcff 108.4%);
+	}
+}
+
+// ---- 金额输入框和数字键盘 ----
+.keyboard-money-container {
+	.bet-money {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		height: 82px;
+		padding-left: 30px;
+		font-weight: 800;
+		background-color: white;
+		border: 1px solid rgb(0 102 255 / 25%);
+		border-radius: 20px;
+
+		// 原 antd-mobile Input 的 .adm-input-element
+		.bet-money-input {
+			flex: auto;
+			width: 100%;
+			min-height: 1.5em;
+			padding: 0;
+			margin: 0;
+			font-family: inherit;
+			font-size: 26px;
+			line-height: 1.5;
+			color: #d40000;
+			background: transparent;
+			border: 0;
+			outline: none;
+			appearance: none;
+
+			&::placeholder {
+				color: #ccc;
+			}
+		}
+	}
+
+	.straight-fund-all {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0;
+
+		&.betKey .bet-money .bet-money-input {
+			color: #5a5a5a;
+		}
+
+		.fund-all-title-wrap {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			height: 82px;
+
+			.fund-all-title.fund-all-title-multi {
+				position: absolute;
+				top: 50%;
+				transform: translateY(-50%);
+			}
+		}
+
+		&.straight-fund-all-active {
+			.fund-all-title-wrap,
+			.bet-money {
+				height: 89px;
+			}
+		}
+
+		.fund-all-title {
+			padding-right: 10px;
+			font-size: 26px;
+			font-weight: 800;
+			line-height: 25px;
+			color: rgb(108 122 171 / 100%);
+			text-align: left;
+
+			&.fund-all-title-hidden {
+				height: 0;
+				visibility: hidden;
+			}
+		}
+	}
+}
+
+.num-keyboard {
+	display: flex;
+	width: 100%;
+	padding: 15px 20px;
+	margin-top: 15px;
+	background: linear-gradient(180deg, #fff 0%, #fff 100%);
+	border-radius: 10px;
+	box-shadow: 0 0 5px 0 #0066ff40 inset;
+
+	.num-key {
+		display: flex;
+		flex: 3;
+		flex-direction: column;
+
+		.col-key {
+			display: flex;
+			width: 100%;
+
+			&:not(:first-child) {
+				margin-top: 15px;
+			}
+
+			.row-key {
+				box-sizing: border-box;
+				display: flex;
+				flex: 1;
+				align-items: center;
+				justify-content: center;
+				height: 43px;
+				font-size: 26px;
+				font-weight: 800;
+				line-height: 31.69px;
+				color: #6c7aab;
+				cursor: pointer;
+				background-color: #f0faff;
+				border: 0.5px solid #4098d8;
+				border-radius: 6px;
+
+				&:not(:first-child) {
+					margin-left: 20px;
+				}
+
+				&:active {
+					background: linear-gradient(209.78deg, rgb(81 159 255 / 10%) 19.56%, rgb(162 95 255 / 0%) 92.82%);
+				}
+			}
+		}
+	}
+
+	.fast-key {
+		flex: 1;
+
+		.row-fast {
+			margin-left: 20px;
+
+			&:not(:first-child) {
+				margin-top: 15px;
+			}
+
+			.fast-item {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 100%;
+				height: 43px;
+				font-size: 26px;
+				font-weight: 800;
+				color: #6c7aab;
+				cursor: pointer;
+				background: #f0faff;
+				border: 0.5px solid #4098d8;
+				border-radius: 6px;
+
+				&.max {
+					height: 101px;
+					color: #4098d8;
+				}
+
+				.keyboard-icon {
+					width: 34px;
+					height: 32px;
+				}
+			}
+		}
+	}
+}
+
+// ---- 悬浮的投注单按钮 ----
+.bet-cart-container {
+	position: fixed;
+	right: 1px;
+	bottom: 200px;
+	z-index: 999;
+
+	.bet-cart-wrap {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 150px;
+		height: 150px;
+		cursor: pointer;
+		background-image: url('../../assets/h5/sports/img/betCart.png');
+		background-size: cover;
+
+		.bet-cart-num {
+			position: absolute;
+			top: 35px;
+			right: 35px;
+			width: 32px;
+			height: 32px;
+			font-size: 20px;
+			font-weight: 800;
+			line-height: 32px;
+			color: white;
+			text-align: center;
+			background-color: #d40000;
+			border-radius: 32px;
+		}
+
+		.bet-cart-img-center {
+			width: 61.11px;
+			height: 55px;
+			margin-top: 10px;
+			margin-right: 10px;
+		}
+	}
+}
+
+// ---- 提示（react-hot-toast） ----
+// 自定义内容的 toast 外层（来自 h5 src/index.scss，体育列表页也有一份）
+.fix-toast-container {
+	max-width: unset !important;
+	background-color: unset !important;
+	box-shadow: unset !important;
+
+	div:first-child {
+		margin: 0 !important;
+		box-shadow: unset !important;
+	}
+}
+
+// 下单后每笔订单的处理中 / 成功 / 失败提示
+.dialog-order {
+	z-index: 1200;
+	display: flex;
+	align-items: center;
+	width: 694px;
+	min-height: 100px;
+	padding: 16px 28px 16px 43px;
+	background-color: white;
+	border-radius: 60px;
+
+	.iconStarSvg {
+		width: 40px;
+		height: 40px;
+		margin-left: 40px;
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	.dialog-text {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-left: 40px;
+
+		.dialog-text-title {
+			font-size: 24px;
+			font-weight: 800;
+		}
+
+		.dialog-text-content {
+			font-size: 24px;
+			font-weight: 600;
+			color: #6c7aab;
+		}
+	}
+
+	&.dialog-order-loading {
+		border: 1px solid #4098d8;
+
+		.dialog-text-title {
+			color: #4098d8;
+		}
+	}
+
+	&.dialog-order-success {
+		border: 1px solid #09bb1b;
+
+		.dialog-text-title {
+			color: #09bb1b;
+		}
+	}
+
+	&.dialog-order-fail {
+		border: 1px solid #d40000;
+
+		.dialog-text-title {
+			color: #d40000;
+		}
+	}
+}
+
+// 投注单满 10 项的提示
+.fix-bet-limit-toast {
+	font-size: 24px;
+
+	.fix-bet-limit-toast-content {
+		display: flex;
+		align-items: center;
+
+		img {
+			width: 30px;
+			height: 30px;
+			margin-right: 10px;
+		}
+	}
+}

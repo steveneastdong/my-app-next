@@ -16,6 +16,7 @@
     "react-fast-marquee": "^1.6.5",
     "react-hot-toast": "^2.6.1",
     "server-only": "^0.0.1",
+    "socket.io-client": "^4.8.4",
     "swiper": "^14.5.0",
     "zustand": "^5.1.0"
   },

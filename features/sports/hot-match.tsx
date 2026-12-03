@@ -9,13 +9,14 @@ import downIcon from "@/assets/h5/sports/img/SportsList/down.png";
 import lockIcon from "@/assets/h5/sports/img/SportsList/od-lock.png";
 import rightPolygon from "@/assets/h5/sports/img/SportsList/rightPolygon.png";
 import upIcon from "@/assets/h5/sports/img/SportsList/up.png";
+import { matchType, useAddBet, useIsSelected } from "@/features/betting/add-bet";
 import { useSession } from "@/lib/h5/session";
 import { getConfigHotMatchList } from "./api";
 import { COMPANY_LOGO, HOT_MTY_HANDICAP, hotSportOptions, sportImg } from "./constants";
-import { useAddBet, useMatchTimer, useToggleSubscribe } from "./hooks";
+import { useMatchTimer, useToggleSubscribe } from "./hooks";
 import { usePolling } from "./polling";
 import { useSports } from "./store";
-import type { MarketGroup, MatchItem } from "./types";
+import type { Market, MarketGroup, MatchItem, MatchOption } from "./types";
 import styles from "./hot-match.module.scss";
 
 const handicapGroup = (item: MatchItem) => {
@@ -33,8 +34,29 @@ function MatchTimer({ item }: { item: MatchItem }) {
   );
 }
 
-function Odds({ group, prev }: { group: MarketGroup | undefined; prev: MarketGroup | undefined }) {
+/** 一个赔率格子，已加入投注单的高亮；分组按比赛状态判断（滚球 / 今日 / 早盘），与 h5 HotMatch 一致 */
+function OddsCell({ item, group, market, op, compare }: { item: MatchItem; group: MarketGroup; market: Market; op: MatchOption; compare: number }) {
   const addBet = useAddBet();
+  const selected = useIsSelected(item.id, market.id, op.ty);
+  return (
+    <div
+      className={`${styles.teamOddsItem} ${selected ? styles.isSelected : ""}`}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        addBet({ match: item, mg: group, mk: market, op, type: matchType(item) });
+      }}
+    >
+      <span className={styles.oddsName}>{op.nm}</span>
+      <span className={styles.oddsNumber}>
+        {op.od === -999 ? <img className={styles.lockStatus} src={lockIcon.src} alt="" /> : op.bod?.toFixed(2)}
+        {compare !== 0 && <img className={styles["change-arrow"]} src={(compare > 0 ? upIcon : downIcon).src} alt="" />}
+      </span>
+    </div>
+  );
+}
+
+function Odds({ item, group, prev }: { item: MatchItem; group: MarketGroup | undefined; prev: MarketGroup | undefined }) {
   const market = group?.mks[0];
   const lock = (key: number) => (
     <div className={styles.teamOddsItem} key={key}>
@@ -46,28 +68,12 @@ function Odds({ group, prev }: { group: MarketGroup | undefined; prev: MarketGro
     <div className={styles.oddsItemContanier}>
       <div className={styles.oddsItemTitle}>{group?.nm || "Cược Chấp"}</div>
       <div className={styles.oddsBox}>
-        {market
+        {group && market
           ? market.op.map((op, index) => {
               if (market.ss != 1) return lock(index);
               const prevOd = prev?.mks[0]?.op[index]?.od;
               const compare = op.od && prevOd ? Math.sign(op.od - prevOd) : 0;
-              return (
-                <div
-                  className={styles.teamOddsItem}
-                  key={index}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    addBet();
-                  }}
-                >
-                  <span className={styles.oddsName}>{op.nm}</span>
-                  <span className={styles.oddsNumber}>
-                    {op.od === -999 ? <img className={styles.lockStatus} src={lockIcon.src} alt="" /> : op.bod?.toFixed(2)}
-                    {compare !== 0 && <img className={styles["change-arrow"]} src={(compare > 0 ? upIcon : downIcon).src} alt="" />}
-                  </span>
-                </div>
-              );
+              return <OddsCell key={index} item={item} group={group} market={market} op={op} compare={compare} />;
             })
           : [lock(0), lock(1)]}
       </div>
@@ -154,7 +160,7 @@ export function HotMatch({ initial }: { initial: MatchItem[] | null }) {
               <p className={styles.teamName}>{item.ts[1]?.na}</p>
             </div>
           </div>
-          <Odds group={handicapGroup(item)} prev={prevGroups.get(item.id)} />
+          <Odds item={item} group={handicapGroup(item)} prev={prevGroups.get(item.id)} />
         </div>
       ))}
     </div>
