@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import backIcon from "@/assets/h5/sports/svg/lef-back-page.svg";
-import { useSession } from "@/lib/h5/session";
+import { useSession } from "@/lib/session";
 import { getOnSaleLeagues } from "../core/api";
 import { PlayType } from "../core/constants";
 import { groupByFirstChar, ScrollChar, SearchInput, useLetterIndex } from "./letter-index";

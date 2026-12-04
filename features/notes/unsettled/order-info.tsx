@@ -1,7 +1,7 @@
 "use client";
 
 import defaultSport from "@/assets/h5/common/img/defaultSport.png";
-import { useHydrated } from "@/lib/h5/hooks";
+import { useHydrated } from "@/lib/hooks";
 import { COUNTDOWN_SIDS, showByMatchStatus, sportImg } from "@/features/sports/core/constants";
 import { formatBeginTime } from "@/features/sports/core/utils";
 import { useMatchClock } from "@/features/sports/match/match-timer";

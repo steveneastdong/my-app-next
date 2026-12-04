@@ -1,7 +1,7 @@
 "use client";
 
-import { fileUrl } from "@/lib/h5/files";
-import { useFallbackData } from "@/lib/h5/hooks";
+import { fileUrl } from "@/lib/files";
+import { useFallbackData } from "@/lib/hooks";
 import { getHotGames } from "../core/api";
 import { useGameQuery } from "./list-query";
 import type { GameItem } from "../core/types";

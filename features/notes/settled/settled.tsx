@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, use, useCallback, useRef, useState, type ReactNode } from "react";
-import { usePagedList } from "@/lib/h5/use-paged-list";
+import { usePagedList } from "@/lib/use-paged-list";
 import defaultSport from "@/assets/h5/common/img/defaultSport.png";
 import detailSvg from "@/assets/h5/common/svg/detail.svg";
 import downArrow from "@/assets/h5/sports/notes/downArrow.svg";

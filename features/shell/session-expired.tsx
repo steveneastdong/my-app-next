@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { setSessionExpiredHandler } from "@/lib/h5/request";
-import { clearSession } from "@/lib/h5/session";
+import { setSessionExpiredHandler } from "@/lib/request";
+import { clearSession } from "@/lib/session";
 import { alertModal } from "./modal";
 
 let open = false;

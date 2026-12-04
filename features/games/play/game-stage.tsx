@@ -1,6 +1,6 @@
 "use client";
 
-import { useHydrated } from "@/lib/h5/hooks";
+import { useHydrated } from "@/lib/hooks";
 import { QuickIcons } from "./quick-icons";
 import { EMPTY_STAGE, readStage } from "./stage-store";
 import styles from "./game-stage.module.scss";

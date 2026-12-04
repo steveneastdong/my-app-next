@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
-import { getToken, useSession } from "@/lib/h5/session";
+import { getToken, useSession } from "@/lib/session";
 
 /**
  * 需要登录的页面，对应 h5 routes 里的 protectedLoader：登录信息在 localStorage，

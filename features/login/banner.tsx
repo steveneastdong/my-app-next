@@ -5,8 +5,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
-import { useHydrated } from "@/lib/h5/hooks";
-import { fileUrl } from "@/lib/h5/files";
+import { useHydrated } from "@/lib/hooks";
+import { fileUrl } from "@/lib/files";
 import styles from "./styles/banner.module.scss";
 
 export type LoginBanner = { id: number; picUrl: string };

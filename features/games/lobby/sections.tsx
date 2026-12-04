@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { fileUrl } from "@/lib/h5/files";
+import { fileUrl } from "@/lib/files";
 import { CATEGORY_ORDER } from "../core/build-games";
 import { useGames } from "../core/games-provider";
 import { supplierAction } from "../core/shared";

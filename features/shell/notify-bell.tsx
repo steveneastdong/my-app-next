@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { post } from "@/lib/h5/request";
-import { useSession } from "@/lib/h5/session";
+import { post } from "@/lib/request";
+import { useSession } from "@/lib/session";
 import styles from "./notify-bell.module.scss";
 
 /** 消息铃铛：登录后显示未读数，点击进入站内信，对应 h5 components/Notifty */

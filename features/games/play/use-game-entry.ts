@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 import { alertModal } from "@/features/shell/modal";
-import { hasUser } from "@/lib/h5/session";
+import { hasUser } from "@/lib/session";
 import { getGameEntry } from "../core/api";
 import { useGameEntryLoading } from "../core/entry-loading";
 import { saveStageHtml, saveStageUrl, setStagePlatform } from "./stage-store";

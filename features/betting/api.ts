@@ -1,7 +1,7 @@
 "use client";
 
 import { fbPost } from "@/features/sport-detail/api";
-import { post } from "@/lib/h5/request";
+import { post } from "@/lib/request";
 import type { JumpLineResult } from "./types";
 
 /** 投注前查询选中盘口的实时赔率、限额和串关组合，对应 h5 api/bet queryTheOddOfBetting */

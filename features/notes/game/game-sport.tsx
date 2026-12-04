@@ -9,7 +9,7 @@ import goBackImg from "@/assets/h5/sports/notes/goBack.svg";
 import { showServiceHelp } from "@/features/shell/service-help";
 import { sportImg } from "@/features/sports/core/constants";
 import { getGameBetList } from "../core/api";
-import { usePagedList } from "@/lib/h5/use-paged-list";
+import { usePagedList } from "@/lib/use-paged-list";
 import { CopyText, ListFooter } from "../shared/common";
 import { Spin, WinLost } from "../shared/filter-kit";
 import { BACK_FLAG, GAME_SPORT_STATE } from "./game-history";

@@ -2,7 +2,7 @@
 
 import { createContext, use, type ReactNode } from "react";
 import { FullPageLoading } from "@/features/shell/loading";
-import { useFallbackData } from "@/lib/h5/hooks";
+import { useFallbackData } from "@/lib/hooks";
 import { getGameMenu } from "./api";
 import { buildGames } from "./build-games";
 import type { Games } from "./types";

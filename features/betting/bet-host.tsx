@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import cartCenterImg from "@/assets/h5/sports/img/betCart-center.png";
 import { fetchFbToken } from "@/features/sport-detail/api";
-import { useSession } from "@/lib/h5/session";
+import { useSession } from "@/lib/session";
 import { BetList } from "./bet-list";
 import { useOrderSocket } from "./order-events";
 import type { BetLanguage } from "./server";

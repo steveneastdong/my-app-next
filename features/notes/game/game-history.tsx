@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import downArrow from "@/assets/h5/sports/notes/downArrow.svg";
 import manageImg from "@/assets/h5/sports/notes/manage.svg";
-import { fileUrl } from "@/lib/h5/files";
+import { fileUrl } from "@/lib/files";
 import { getGameBetTotal } from "../core/api";
 import { CancelButton, CenterAlert, h5px, LinkButton, ListFooter, SubmitButton } from "../shared/common";
 import { DateRangeInputs, FilterIcon, Spin, twoMonthsAgo, useDraftRange, WinLost } from "../shared/filter-kit";

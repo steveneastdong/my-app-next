@@ -1,6 +1,6 @@
 "use client";
 
-import { post, send } from "@/lib/h5/request";
+import { post, send } from "@/lib/request";
 import { sportsRequests } from "./shared";
 import type { MatchQuery, OnSaleLeague } from "./types";
 

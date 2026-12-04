@@ -1,6 +1,6 @@
 "use client";
 
-import { post } from "@/lib/h5/request";
+import { post } from "@/lib/request";
 
 /** 登录接口返回，对应 h5 api/user loginApi */
 export type LoginResult = { token: string; uName: string; aName?: string };

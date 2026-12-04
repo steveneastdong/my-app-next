@@ -1,4 +1,4 @@
-import { FILE_BASE } from "@/lib/h5/files";
+import { FILE_BASE } from "@/lib/files";
 import type { MatchQuery } from "./types";
 
 /** 体育图标放在后端静态目录，对应 h5 utils getS3Url */

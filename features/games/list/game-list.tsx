@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { fileUrl } from "@/lib/h5/files";
+import { fileUrl } from "@/lib/files";
 import { getGamePage } from "../core/api";
 import { ListHeader } from "./list-header";
 import { useSearchTerm } from "./list-keywords";
@@ -10,7 +10,7 @@ import { Pinned } from "./pinned";
 import type { Page } from "../core/shared";
 import type { GameItem } from "../core/types";
 import { useGameEntry } from "../play/use-game-entry";
-import { usePagedList } from "@/lib/h5/use-paged-list";
+import { usePagedList } from "@/lib/use-paged-list";
 import styles from "./game-list.module.scss";
 
 export function GameList({ initial, initialHot }: { initial: Page<GameItem> | null; initialHot: GameItem[] | null }) {

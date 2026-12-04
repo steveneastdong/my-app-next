@@ -1,4 +1,4 @@
-import { formatImgPath } from "@/lib/h5/files";
+import { formatImgPath } from "@/lib/files";
 import { GameCategory, type GameMenu, type GameMenuItem, type Games, type GameSupplier } from "./types";
 
 /**

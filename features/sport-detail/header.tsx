@@ -10,7 +10,7 @@ import iconCorner2Svg from "@/assets/h5/sports/svg/icon-corner-2.svg";
 import iconHt2Svg from "@/assets/h5/sports/svg/icon-ht-2.svg";
 import { getMatchList } from "@/features/sports/core/api";
 import { COMPANY_LOGO, s3Url } from "@/features/sports/core/constants";
-import { useHydrated, useLockBodyScroll } from "@/lib/h5/hooks";
+import { useHydrated, useLockBodyScroll } from "@/lib/hooks";
 import type { MatchItem } from "@/features/sports/core/types";
 import { formatBeginTime, formatDay } from "@/features/sports/core/utils";
 import { getScores, MatchStatus, OUTRIGHT_MATCH, ScoreType } from "./constants";

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
-import { usePagedList } from "@/lib/h5/use-paged-list";
+import { usePagedList } from "@/lib/use-paged-list";
 import { getBulletinPage, type Bulletin } from "../core/api";
 import { WithBackHeader } from "../shared/back-header";
 import { ListFooter } from "../shared/common";

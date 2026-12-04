@@ -1,7 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import { post } from "@/lib/h5/request";
+import { post } from "@/lib/request";
 
 type Amount = { totalAvailableAmount?: number | string };
 

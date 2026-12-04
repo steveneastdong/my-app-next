@@ -2,7 +2,7 @@
 
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
-import { useLockBodyScroll } from "@/lib/h5/hooks";
+import { useLockBodyScroll } from "@/lib/hooks";
 import { formatFloat } from "../core/utils";
 import styles from "./filter-kit.module.scss";
 

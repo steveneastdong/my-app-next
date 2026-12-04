@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { serverPost, serverSend as send } from "@/lib/h5/server";
+import { serverPost, serverSend as send } from "@/lib/server";
 import { DEFAULT_QUERY } from "./constants";
 import { pickSportId, sportsRequests } from "./shared";
 import type { MatchItem, MatchListPage, MatchQuery, SportsLanguage, Statistics } from "./types";

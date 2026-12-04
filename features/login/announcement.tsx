@@ -5,7 +5,7 @@ import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide, type SwiperRef } from "swiper/react";
 import "swiper/css";
 import blueArrowSvg from "@/assets/h5/mine/svg/blue-arrow.svg";
-import { fileUrl } from "@/lib/h5/files";
+import { fileUrl } from "@/lib/files";
 import { checkRecord, getLoginPrompt, type LoginPrompt } from "./api";
 import styles from "./styles/announcement.module.scss";
 

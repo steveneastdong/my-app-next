@@ -1,4 +1,4 @@
-import { apiRequest } from "@/lib/h5/api-request";
+import { apiRequest } from "@/lib/api-request";
 import { SPORTS_ORDER } from "./constants";
 import type { MatchItem, MatchListPage, MatchQuery, Statistics } from "./types";
 

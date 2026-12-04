@@ -5,7 +5,7 @@ import closeImg from "@/assets/h5/common/img/close.png";
 import warningRedImg from "@/assets/h5/common/img/warningRed.png";
 import warningSvg from "@/assets/h5/common/svg/warning.svg";
 import { alertModal } from "@/features/shell/modal";
-import type { ApiResult } from "@/lib/h5/types";
+import type { ApiResult } from "@/lib/types";
 import { checkRiskOtpApi, sendRiskOtpApi } from "./api";
 import styles from "./styles/risk-otp.module.scss";
 

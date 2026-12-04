@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { serverPost } from "@/lib/h5/server";
-import type { Pagination } from "@/lib/h5/types";
+import { serverPost } from "@/lib/server";
+import type { Pagination } from "@/lib/types";
 
 export type Notice = { id: string; radioTxt: string };
 

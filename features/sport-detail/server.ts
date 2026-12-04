@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { serverGet } from "@/lib/h5/server";
-import type { ApiResult } from "@/lib/h5/types";
+import { serverGet } from "@/lib/server";
+import type { ApiResult } from "@/lib/types";
 import type { MatchDetail } from "./types";
 
 /** FB 数据源的服务地址（会员后台下发），很少变化 */

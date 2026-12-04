@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { serverSend as send } from "@/lib/h5/server";
+import { serverSend as send } from "@/lib/server";
 import { buildGames } from "./build-games";
 import { gameRequests, toBanners, toGamePage, type Page } from "./shared";
 import type { BannerItem, GameItem, Games } from "./types";

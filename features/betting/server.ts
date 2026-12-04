@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { serverPost } from "@/lib/h5/server";
+import { serverPost } from "@/lib/server";
 
 /** 投注单要用的两张语言表：玩法时段名（period）和比赛阶段名（matchPeriod） */
 export type BetLanguage = { period: Record<string, string>; matchPeriod: Record<string, string> };

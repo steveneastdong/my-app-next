@@ -7,7 +7,7 @@ import defaultSport from "@/assets/h5/common/img/defaultSport.png";
 import backImg from "@/assets/h5/sports/notes/back.svg";
 import moreImg from "@/assets/h5/sports/notes/more.svg";
 import settingImg from "@/assets/h5/sports/notes/setting.svg";
-import { useHydrated } from "@/lib/h5/hooks";
+import { useHydrated } from "@/lib/hooks";
 import { sportImg } from "@/features/sports/core/constants";
 import { ParlaySlider, parlayInitial, PartialSlider, partialInitial, ReserveSlider, reserveInitial } from "./amount-slider";
 import { CancelButton, CopyText, SubmitButton } from "../shared/common";

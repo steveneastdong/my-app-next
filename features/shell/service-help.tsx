@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { getContactList, type Contact } from "@/features/login/api";
-import { fileUrl } from "@/lib/h5/files";
+import { fileUrl } from "@/lib/files";
 import styles from "./service-help.module.scss";
 
 /**

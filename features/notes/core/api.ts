@@ -1,7 +1,7 @@
 "use client";
 
 import { fbPost } from "@/features/sport-detail/api";
-import { post } from "@/lib/h5/request";
+import { post } from "@/lib/request";
 import type { CashOutPrice, GameBetSum, GameRecordPage, MatchResultNsg, OrderListPage } from "./types";
 
 /** 注单相关接口，对应 h5 api/notes */

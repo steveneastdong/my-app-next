@@ -6,7 +6,7 @@ import filterIcon from "@/assets/h5/sports/img/SportsList/filter.png";
 import filterActiveIcon from "@/assets/h5/sports/img/SportsList/filter-active.png";
 import searchIcon from "@/assets/h5/sports/img/SportsList/search.png";
 import toogleIcon from "@/assets/h5/sports/img/SportsList/toogle.png";
-import { useSession } from "@/lib/h5/session";
+import { useSession } from "@/lib/session";
 import { getMatchCount } from "../core/api";
 import { PlayType } from "../core/constants";
 import { useSports } from "../core/store";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useHydrated } from "@/lib/h5/hooks";
+import { useHydrated } from "@/lib/hooks";
 import { COUNTDOWN_SIDS, showByMatchStatus } from "../core/constants";
 import { useSports } from "../core/store";
 import type { MatchItem } from "../core/types";

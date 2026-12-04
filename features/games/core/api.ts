@@ -1,6 +1,6 @@
 "use client";
 
-import { post, send } from "@/lib/h5/request";
+import { post, send } from "@/lib/request";
 import { gameRequests, toBanners, toGamePage, type GameListParams } from "./shared";
 import type { GameEntryRes } from "./types";
 

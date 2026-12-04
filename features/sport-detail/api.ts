@@ -1,7 +1,7 @@
 "use client";
 
-import { post } from "@/lib/h5/request";
-import type { ApiResult } from "@/lib/h5/types";
+import { post } from "@/lib/request";
+import type { ApiResult } from "@/lib/types";
 import type { MatchDetail } from "./types";
 
 /**

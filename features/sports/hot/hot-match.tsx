@@ -7,7 +7,7 @@ import starNoSubscribeIcon from "@/assets/h5/hotMatch/starNoSubscribe.png";
 import vsImg from "@/assets/h5/hotMatch/vs.png";
 import rightPolygon from "@/assets/h5/sports/img/SportsList/rightPolygon.png";
 import { matchType } from "@/features/betting/add-bet";
-import { useSession } from "@/lib/h5/session";
+import { useSession } from "@/lib/session";
 import { getConfigHotMatchList } from "../core/api";
 import { COMPANY_LOGO, HOT_MTY_HANDICAP, hotSportOptions, PlayType, sportImg } from "../core/constants";
 import { useToggleSubscribe } from "../match/subscribe";

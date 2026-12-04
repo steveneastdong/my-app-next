@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import starSvg from "@/assets/h5/sports/svg/star.svg";
 import starUnSubscribeSvg from "@/assets/h5/sports/svg/star-unSubscribe.svg";
-import { useSession } from "@/lib/h5/session";
+import { useSession } from "@/lib/session";
 import { postMatchSubscribe } from "../core/api";
 import { useSports } from "../core/store";
 import type { MatchItem } from "../core/types";
