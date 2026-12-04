@@ -1,6 +1,7 @@
 "use client";
 
 import { post } from "@/lib/request";
+import { LocalKey, SessionKey } from "@/lib/storage";
 
 /** 登录接口返回，对应 h5 api/user loginApi */
 export type LoginResult = { token: string; uName: string; aName?: string };
@@ -25,17 +26,17 @@ export type CaptchaResult = Record<string, string>;
  * - base-url 头告诉后端当前站点地址
  */
 export function loginApi(params: LoginParams, captcha: CaptchaResult = {}) {
-  localStorage.setItem("userName", params.userName);
-  const fireToken = localStorage.getItem("fireToken");
+  localStorage.setItem(LocalKey.UserName, params.userName);
+  const fireToken = localStorage.getItem(LocalKey.FireToken);
   if (fireToken) Object.assign(params, { by: 5, fireToken, device: "android-h5" });
-  sessionStorage.setItem("quickEntryShow", "");
+  sessionStorage.setItem(SessionKey.QuickEntryShow, "");
 
   return post<LoginResult>("/member/login", params, {
     // h5 本地开发时传的是后端地址，线上传站点地址；这里只在 https 站点上传
     headers: location.origin.startsWith("https") ? { "base-url": location.origin } : undefined,
     query: captcha,
   }).then((res) => {
-    if (res.code === 0 && res.data.aName) localStorage.setItem("agentAcct", res.data.aName);
+    if (res.code === 0 && res.data.aName) localStorage.setItem(LocalKey.AgentAcct, res.data.aName);
     return res;
   });
 }
@@ -63,11 +64,11 @@ type SettingItem = { codes: string; fcodes: string; secondList: { codes: string;
 export async function syncOddsSetting() {
   let current: { codes?: string } | null = null;
   try {
-    current = JSON.parse(localStorage.getItem("currentSettingItem") ?? "null");
+    current = JSON.parse(localStorage.getItem(LocalKey.PendingOddsSetting) ?? "null");
   } catch {}
   if (!current) return;
   const { data } = await post<SettingItem[]>("/v1/match/config/info", { sourceType: 1 });
   const item = data?.find((el) => el.fcodes === "odds_type")?.secondList.find((el) => el.codes === current.codes);
   if (item) await post("/v1/match/config/update", { sourceType: 1, codes: item.codes, setValues: 1, fcodes: item.fcodes });
-  localStorage.removeItem("currentSettingItem");
+  localStorage.removeItem(LocalKey.PendingOddsSetting);
 }

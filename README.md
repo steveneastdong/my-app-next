@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# my-app-next
 
-## Getting Started
+2Q 的 H5 站点，用 Next.js 重写的版本。目标是功能与 `../game-sport-h5` 保持一致，对接同一套后端；界面文案是越南语，代码注释是中文。
 
-First, run the development server:
+技术栈：Next.js 16（App Router，开启 `cacheComponents`）、React 19、TypeScript、zustand、SCSS Modules、vitest。
+
+> Next.js 16 的 API 和约定与旧版本差别较大，写 Next 相关代码前先看 `node_modules/next/dist/docs/`（见 `AGENTS.md`）。
+
+## 开发
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # 测试环境后端，http://localhost:3000
+pnpm dev:prod     # 线上后端，http://localhost:3002（注意：是真实数据）
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| 命令 | 作用 |
+| --- | --- |
+| `pnpm lint` | ESLint，包含模块依赖方向规则 |
+| `pnpm typecheck` | 生成路由类型后跑 `tsc --noEmit` |
+| `pnpm test` | 单测（vitest，只测纯函数和请求层） |
+| `pnpm build` / `pnpm start` | 生产构建 / 启动 |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+推送到 `main` 或提 PR 时，GitHub Actions 会跑 lint、typecheck、test（`.github/workflows/ci.yml`）。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 环境变量
 
-## Learn More
+`.env.development` 是测试环境（`pnpm dev`），`.env.production` 是线上环境（`pnpm build`、`pnpm start`、`pnpm dev:prod`）。临时指向别的后端时复制 `.env.example` 为 `.env.local`。各变量的说明见 `.env.example`。
 
-To learn more about Next.js, take a look at the following resources:
+| 变量 | 说明 |
+| --- | --- |
+| `APP_PROXY_MEMBER` | 会员接口域名。浏览器请求同源的 `/member/*`，由 Next 转发；服务端渲染时直连 |
+| `APP_FILE_URL` | 静态文件域名，浏览器请求 `/file/*` 时转发到这里 |
+| `NEXT_PUBLIC_WEBSOCKET_URL` | 订单结果推送地址，不配置时只靠轮询 |
+| `NEXT_PUBLIC_IMG_CDN` | 静态图 CDN，不配置时用 h5 里写死的地址 |
+| `HEALTH_CHECK_TOKEN` | `/api/health?token=...` 的口令，只在部署平台里配置 |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 目录结构
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/                路由。只做组装：取服务端数据、放 Suspense、引用 features 里的组件
+  (h5)/             所有页面，共用底部导航、弹窗等外壳；error.tsx 是页面出错时的兜底
+  api/health/       部署连通性检查
+features/           业务模块
+  shell/            外壳：顶部栏、底部导航、弹窗、客服、钱包
+  betting/          投注单
+  sports/           体育列表页
+  sport-detail/     赛事详情
+  notes/            注单（未结算、已结算、游戏注单、公告）
+  login/            登录、风控验证、登录公告
+  games/            游戏大厅、列表、进入游戏
+lib/                各模块共用的代码，不依赖 features
+  request.ts        浏览器端请求（登录过期、维护等统一处理）
+  server.ts         服务端取数（失败返回 null，由浏览器兜底）
+  session.ts        登录信息（存在 localStorage）
+  storage.ts        localStorage / sessionStorage 的键名
+  fb-api.ts         FB 体育数据源
+  sports/           体育业务的公共类型、常量、工具函数
+styles/h5/          从 h5 迁移来的全局样式和 SCSS 变量
+assets/h5/          从 h5 迁移来的图片
+```
 
-## Deploy on Vercel
+### 模块依赖方向
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+lib ← shell ← betting ← sports ← sport-detail ← notes
+              login、games 只依赖 shell
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+每个模块只能引用排在它前面的模块，`lib` 不能引用 `features`。反方向的引用会被 ESLint 报错（`eslint.config.mjs` 里的 `FEATURE_DEPS`）。多个模块都要用的代码放到 `lib`。
+
+## 约定
+
+- **数据获取**：不需要登录的公开数据在各模块的 `server.ts` 里用 `"use cache"` + `cacheLife` + `cacheTag` 取，失败返回 `null`，页面再让浏览器请求一次。需要登录的数据只在浏览器里请求（token 在 localStorage，服务端拿不到）。
+- **缓存标签**：`h5-shell`、`h5-games`、`h5-games-{类型}-{厂商}`、`h5-sports`、`h5-sports-language`、`h5-sport-detail`、`h5-fb-api-url`。
+- **登录态**：与 h5 一致，`token` / `userName` 存在 localStorage，读写走 `lib/session.ts`。需要登录的页面用 `RequireLogin` 包住，在浏览器里判断后跳转。
+- **样式**：h5 的设计稿宽 750，SCSS 里直接写设计稿上的 px，由 `scripts/postcss-h5-px.cjs` 换算；`$color-primary` 等变量和 mixin 可以直接用。Tailwind 只处理 `app/globals.css`。
+- **与 h5 对照**：迁移来的代码在注释里写了对应的 h5 文件（“对应 h5 xxx”）。行为以 h5 为准，有意不一致的地方在注释里说明。
+- **本地存储键名**：不要手写字符串，用 `lib/storage.ts` 里的常量；键名的值要和 h5 一致，不能改。

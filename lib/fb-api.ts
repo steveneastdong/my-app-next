@@ -2,14 +2,15 @@
 
 import { post } from "@/lib/request";
 import type { ApiResult } from "@/lib/types";
+import { LocalKey, SessionKey } from "./storage";
 
 /**
  * FB 数据源（第三方体育数据服务），对应 h5 api/fbApi.ts：
  * - 服务地址由会员后台 GET /v1/match/getUrl 下发，缓存在 localStorage（fbMatchApiUrl）
  * - 已登录时带上 /v1/match/getToken 换来的令牌（fbMatchApiToken），未登录不带也能取数
  */
-const API_URL_KEY = "fbMatchApiUrl";
-const TOKEN_KEY = "fbMatchApiToken";
+const API_URL_KEY = LocalKey.FbApiUrl;
+const TOKEN_KEY = LocalKey.FbToken;
 
 function readToken(): { token?: string; apiUrl?: string } | null {
   try {
@@ -70,7 +71,7 @@ export async function fbPost<T>(path: string, body: unknown, signal?: AbortSigna
   const json = (await res.json()) as ApiResult<T>;
   // 体育维护
   if (json.code === 8) {
-    sessionStorage.setItem("isMaintaining", "true");
+    sessionStorage.setItem(SessionKey.SportMaintaining, "true");
     location.href = "/sportMaintenance";
     throw json;
   }

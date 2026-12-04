@@ -3,9 +3,10 @@
 import { post, send } from "@/lib/request";
 import { sportsRequests } from "./shared";
 import type { MatchQuery, OnSaleLeague } from "@/lib/sports/types";
+import { getOddsType } from "@/lib/storage";
 
 /** 用户设置的赔率格式，对应 h5 localStorage oddsType */
-export const oddsType = () => Number(localStorage.getItem("oddsType") || 1);
+export const oddsType = getOddsType;
 
 /** 赛事统计（各分类、各运动的赛事数量） */
 export const getMatchStatistical = () => send(sportsRequests.statistical());

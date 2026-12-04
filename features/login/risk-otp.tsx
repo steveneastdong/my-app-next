@@ -6,6 +6,7 @@ import warningRedImg from "@/assets/h5/common/img/warningRed.png";
 import warningSvg from "@/assets/h5/common/svg/warning.svg";
 import { alertModal } from "@/features/shell/modal";
 import type { ApiResult } from "@/lib/types";
+import { getUserName } from "@/lib/session";
 import { checkRiskOtpApi, sendRiskOtpApi } from "./api";
 import styles from "./styles/risk-otp.module.scss";
 
@@ -65,7 +66,7 @@ export function RiskOtpModal({ onClose, onSuccess }: { onClose: () => void; onSu
     setLoading(true);
     setErrMsg("");
     try {
-      const res = await sendRiskOtpApi(new URLSearchParams({ userName: localStorage.getItem("userName") ?? "" }));
+      const res = await sendRiskOtpApi(new URLSearchParams({ userName: getUserName() ?? "" }));
       if (res.code === 0) {
         setVerificationType(res.data[0]);
         setVerificationVal(res.data[3]);
@@ -83,7 +84,7 @@ export function RiskOtpModal({ onClose, onSuccess }: { onClose: () => void; onSu
 
   const checkOtp = async (code: string) => {
     try {
-      const res = await checkRiskOtpApi(new URLSearchParams({ userName: localStorage.getItem("userName") ?? "", inputOtp: code }));
+      const res = await checkRiskOtpApi(new URLSearchParams({ userName: getUserName() ?? "", inputOtp: code }));
       if (res.code === 0) onSuccess();
       else handleError(res);
     } catch {}

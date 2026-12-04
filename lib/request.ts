@@ -3,6 +3,7 @@
 import { clearSession, getToken } from "./session";
 import type { ApiRequest } from "./api-request";
 import type { ApiResult } from "./types";
+import { LocalKey } from "./storage";
 
 /**
  * 浏览器端请求封装，对应 h5 的 src/api/index.ts（axios 实例）：
@@ -19,10 +20,10 @@ export const SYSTEM_BUSY_MSG = "Hệ thống bận, vui lòng thử lại sau";
 let cachedLocale: string | null = null;
 function locale() {
   if (cachedLocale) return cachedLocale;
-  let value = localStorage.getItem("locale");
+  let value = localStorage.getItem(LocalKey.Locale);
   if (!value) {
     value = DEFAULT_LOCALE;
-    localStorage.setItem("locale", value);
+    localStorage.setItem(LocalKey.Locale, value);
   }
   cachedLocale = value;
   return value;
@@ -81,7 +82,7 @@ export async function post<T = unknown>(url: string, data: unknown = {}, init?: 
   if (res.status === 302) {
     const body = await res.json().catch(() => null);
     const end = body?.data?.maitainEndTime;
-    if (end) localStorage.setItem("globalMaintenanceTime", new Date(end).toLocaleString("sv").replace(/-/g, "/"));
+    if (end) localStorage.setItem(LocalKey.MaintenanceEnd, new Date(end).toLocaleString("sv").replace(/-/g, "/"));
     if (location.pathname !== "/globalMaintenance") location.href = "/globalMaintenance";
     throw res;
   }

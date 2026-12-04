@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import betLimitImg from "@/assets/h5/sports/img/betLimit-alert.jpg";
 import { PlayType, showByMatchStatus } from "@/lib/sports/constants";
 import type { ScoreGroup } from "@/lib/sports/types";
+import { getUserName } from "@/lib/session";
 import { useBetStore } from "./store";
 
 /** 投注单最多 10 项 */
@@ -54,7 +55,7 @@ function limitToast() {
 export function useAddBet() {
   const router = useRouter();
   return ({ match, mg, mk, op, type }: AddBetParams) => {
-    if (localStorage.getItem("userName") === null) {
+    if (getUserName() === null) {
       router.push("/login");
       return;
     }

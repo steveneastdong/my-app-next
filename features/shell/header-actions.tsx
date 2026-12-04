@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import appdown from "@/assets/h5/sports/img/appdown.gif";
 import closeImg from "@/assets/h5/sports/img/close.png";
 import iconMenu from "@/assets/h5/common/svg/icon-menu.svg";
+import { LocalKey, SessionKey } from "@/lib/storage";
 import styles from "./with-header.module.scss";
 
 /** 顶部 App 下载条 */
@@ -15,7 +16,7 @@ export function AppDownloadBar() {
     <div
       className={styles.appDownloadGif}
       onClick={() => {
-        sessionStorage.setItem("entryPosition", "top");
+        sessionStorage.setItem(SessionKey.EntryPosition, "top");
         router.push("/h5appdown");
       }}
     >
@@ -26,7 +27,7 @@ export function AppDownloadBar() {
         alt="close"
         onClick={(e) => {
           e.stopPropagation();
-          localStorage.setItem("isClose", "1");
+          localStorage.setItem(LocalKey.AppDownloadClosed, "1");
           document.documentElement.dataset.hideAppDownload = "true";
         }}
       />

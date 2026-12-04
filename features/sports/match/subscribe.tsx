@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import starSvg from "@/assets/h5/sports/svg/star.svg";
 import starUnSubscribeSvg from "@/assets/h5/sports/svg/star-unSubscribe.svg";
-import { useSession } from "@/lib/session";
+import { getUserName, useSession } from "@/lib/session";
 import { postMatchSubscribe } from "../core/api";
 import { useSports } from "../core/store";
 import type { MatchItem } from "@/lib/sports/types";
@@ -24,7 +24,7 @@ export function useToggleSubscribe() {
     }
     const next = !item.subscribe;
     try {
-      await postMatchSubscribe({ matchId: item.id, sportId: item.sid, isSubscribe: next, type, userName: localStorage.getItem("userName") });
+      await postMatchSubscribe({ matchId: item.id, sportId: item.sid, isSubscribe: next, type, userName: getUserName() });
     } catch {}
     refetchNow();
     toast(

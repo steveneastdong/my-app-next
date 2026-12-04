@@ -12,6 +12,7 @@ import { alertModal } from "@/features/shell/modal";
 import { loadContacts, showServiceHelp } from "@/features/shell/service-help";
 import { s3Url } from "@/lib/sports/constants";
 import { getToken, setSession } from "@/lib/session";
+import { LocalKey } from "@/lib/storage";
 import { loginApi, syncOddsSetting, type LoginParams } from "./api";
 import { showAnnouncement } from "./announcement";
 import { Banner, type LoginBanner } from "./banner";
@@ -96,7 +97,7 @@ export function LoginView({ banners, verify }: { banners: LoginBanner[]; verify:
   // 已登录直接回体育页（对应 h5 loginLoader）；带出记住的密码
   useEffect(() => {
     if (getToken()) return router.replace("/sports");
-    const saved = localStorage.getItem("password");
+    const saved = localStorage.getItem(LocalKey.SavedPassword);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- 只能在浏览器里读 localStorage
     if (saved) setPassword(saved);
     void loadContacts();
@@ -143,7 +144,7 @@ export function LoginView({ banners, verify }: { banners: LoginBanner[]; verify:
       }
 
       setSession(res.data.token, res.data.uName);
-      localStorage.setItem("isClose", "0");
+      localStorage.setItem(LocalKey.AppDownloadClosed, "0");
       window.flutter_inappwebview?.callHandler("sendtoflutterToken", res.data.token);
       // 聊天室未迁移，跳过 h5 这里的聊天登录
       await syncOddsSetting().catch(() => {});

@@ -2,6 +2,7 @@
 
 import { fbPost } from "@/lib/fb-api";
 import { post } from "@/lib/request";
+import { setOddsType } from "@/lib/storage";
 import type { JumpLineResult } from "./types";
 
 /** 投注前查询选中盘口的实时赔率、限额和串关组合，对应 h5 api/bet queryTheOddOfBetting */
@@ -47,7 +48,7 @@ export async function getOddsSetting() {
     const pick = (codes: string) => data?.find((el) => el.codes === codes)?.secondList?.find((el) => el.setValue === 1)?.codes;
     oddsType = ODDS_TYPE[pick("odds_type") ?? ""] ?? 1;
     oddsChange = ODDS_CHANGE[pick("betting_rules") ?? ""] ?? 1;
-    localStorage.setItem("oddsType", String(oddsType));
+    setOddsType(oddsType);
   } catch {}
   return { oddsType, oddsChange };
 }

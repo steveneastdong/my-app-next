@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import tipFail from "@/assets/h5/common/svg/fail.svg";
 import tipPending from "@/assets/h5/common/svg/pending.svg";
 import tipSuccess from "@/assets/h5/common/svg/success.svg";
+import { getUserName } from "@/lib/session";
 import { cancelCashOutReserve, cashOutBet, cashOutReserve, queryCashOut } from "../core/api";
 import { useNotesStore } from "../core/store";
 import type { OrderList } from "../core/types";
@@ -126,7 +127,7 @@ async function drainQueue() {
 export async function startCashOut(order: OrderList, amount: number | string, amt: number) {
   try {
     const res = await cashOutBet({
-      userName: localStorage.getItem("userName"),
+      userName: getUserName(),
       channelType: 1,
       orderNo: order.thirdOrderNo,
       cashOutAmount: Number(amount),

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import downArrow from "@/assets/h5/sports/notes/downArrow.svg";
 import manageImg from "@/assets/h5/sports/notes/manage.svg";
 import { fileUrl } from "@/lib/files";
+import { LocalKey } from "@/lib/storage";
 import { getGameBetTotal } from "../core/api";
 import { CancelButton, CenterAlert, h5px, LinkButton, ListFooter, SubmitButton } from "../shared/common";
 import { DateRangeInputs, FilterIcon, Spin, twoMonthsAgo, useDraftRange, WinLost } from "../shared/filter-kit";
@@ -24,7 +25,7 @@ function initialQuery(time: [number, number]): Query {
   const fallback = { startTime: time[0], endTime: time[1], gameType: null, gameDevice: "2" };
   try {
     if (sessionStorage.getItem(BACK_FLAG)) {
-      const saved = JSON.parse(localStorage.getItem("betHistory") ?? "null") as Query | null;
+      const saved = JSON.parse(localStorage.getItem(LocalKey.GameHistoryQuery) ?? "null") as Query | null;
       if (saved) return { startTime: saved.startTime, endTime: saved.endTime, gameType: saved.gameType, gameDevice: "2" };
     }
   } catch {}
@@ -149,7 +150,7 @@ export function GameHistory() {
 
   const handleDetail = (item: GameBetSum) => {
     const { startTime: s, endTime: e } = queryRef.current;
-    localStorage.setItem("betHistory", JSON.stringify(queryRef.current));
+    localStorage.setItem(LocalKey.GameHistoryQuery, JSON.stringify(queryRef.current));
     sessionStorage.setItem(GAME_SPORT_STATE, JSON.stringify({ item, timeArr: [s, e] }));
     router.push("/gameSport");
   };

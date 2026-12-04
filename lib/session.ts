@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { useHydrated } from "./hooks";
+import { LocalKey } from "./storage";
 
 /** 登录态与 h5 一致：token / userName 存在 localStorage */
 const EVENT = "h5-session-change";
@@ -39,8 +40,8 @@ const subscribe = (cb: () => void) => {
 
 let snapshot: Session = { userName: null, token: null };
 const getSnapshot = () => {
-  const userName = read("userName");
-  const token = read("token");
+  const userName = read(LocalKey.UserName);
+  const token = read(LocalKey.Token);
   if (userName !== snapshot.userName || token !== snapshot.token) snapshot = { userName, token };
   return snapshot;
 };
@@ -58,14 +59,15 @@ export function useSession() {
   return { userName, token, isLogin: !!token, ready };
 }
 
-export const getToken = () => read("token");
-export const hasUser = () => !!read("userName");
+export const getToken = () => read(LocalKey.Token);
+export const getUserName = () => read(LocalKey.UserName);
+export const hasUser = () => !!read(LocalKey.UserName);
 
 /** 登录成功后写入登录信息并通知各处刷新 */
 export function setSession(token: string, userName: string) {
   try {
-    window.localStorage.setItem("token", token);
-    window.localStorage.setItem("userName", userName);
+    window.localStorage.setItem(LocalKey.Token, token);
+    window.localStorage.setItem(LocalKey.UserName, userName);
   } catch {}
   window.dispatchEvent(new Event(EVENT));
 }

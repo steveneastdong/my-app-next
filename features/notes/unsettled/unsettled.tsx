@@ -3,6 +3,7 @@
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { onOrderEvent, publishOrderEvent } from "@/features/betting/order-events";
 import { usePolling } from "@/lib/use-polling";
+import { getUserName } from "@/lib/session";
 import { getCashOutPrice, getOrderList } from "../core/api";
 import { bookCashOut, cancelReserve, startCashOut } from "./cash-out";
 import { CancelButton, CenterAlert, LoadMore, NoData, SubmitButton } from "../shared/common";
@@ -67,7 +68,7 @@ export function Unsettled() {
   const lastPrices = useRef<{ byOrder: Map<string, CashOutPrice>; mxc: number }>({ byOrder: new Map(), mxc: 0 });
 
   const load = async () => {
-    const userName = localStorage.getItem("userName");
+    const userName = getUserName();
     if (!userName) return false;
     const res = await getOrderList({ data: { isSettled: false, currencyId: 1000, userName }, current: 1, size: size.current });
     if (res.code || !res.data) return false;

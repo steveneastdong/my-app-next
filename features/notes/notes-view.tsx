@@ -6,6 +6,7 @@ import iconCs from "@/assets/h5/common/svg/icon-cs.svg";
 import { MenuButton } from "@/features/shell/header-actions";
 import type { BetLanguage } from "@/features/betting/server";
 import { showServiceHelp } from "@/features/shell/service-help";
+import { LocalKey } from "@/lib/storage";
 import { GameHistory } from "./game/game-history";
 import { NotesLanguage } from "./core/language";
 import { SportsNotes } from "./sports-notes";
@@ -40,7 +41,7 @@ export function NotesView({ initialTab, language }: { initialTab: Tab; language:
                 key={t.key}
                 className={`${styles.inActive} ${tab === t.key ? styles.active : ""}`}
                 onClick={() => {
-                  localStorage.removeItem("betHistory");
+                  localStorage.removeItem(LocalKey.GameHistoryQuery);
                   setTab(t.key);
                 }}
               >
