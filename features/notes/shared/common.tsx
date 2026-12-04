@@ -7,7 +7,7 @@ import toast from "react-hot-toast";
 import closeImg from "@/assets/h5/sports/notes/close.png";
 import copyImg from "@/assets/h5/sports/notes/copy.svg";
 import warningImg from "@/assets/h5/sports/notes/warning.svg";
-import { copyToClipboard } from "./utils";
+import { copyToClipboard } from "../core/utils";
 import styles from "./common.module.scss";
 
 /** h5 设计稿 px → 随屏幕缩放的长度（与 scripts/postcss-h5-px 相同），用于行内样式 */

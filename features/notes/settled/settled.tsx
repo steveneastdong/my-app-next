@@ -8,11 +8,11 @@ import downArrow from "@/assets/h5/sports/notes/downArrow.svg";
 import moreImg from "@/assets/h5/sports/notes/more.svg";
 import tipsImg from "@/assets/h5/sports/notes/tips.png";
 import { sportImg } from "@/features/sports/core/constants";
-import { getMatchResultInfo, getOrderList } from "./api";
-import { CancelButton, CenterAlert, CopyText, h5px, ListFooter, NoData, SubmitButton } from "./common";
-import { DateRangeInputs, FilterIcon, Spin, useDraftRange } from "./filter-kit";
-import { usePeriodName } from "./language";
-import type { MatchResultNsg, OrderInfo, OrderList, OrderStat } from "./types";
+import { getMatchResultInfo, getOrderList } from "../core/api";
+import { CancelButton, CenterAlert, CopyText, h5px, ListFooter, NoData, SubmitButton } from "../shared/common";
+import { DateRangeInputs, FilterIcon, Spin, useDraftRange } from "../shared/filter-kit";
+import { usePeriodName } from "../core/language";
+import type { MatchResultNsg, OrderInfo, OrderList, OrderStat } from "../core/types";
 import {
   BET_STATUS_CONFIG,
   BET_STATUS_TXT,
@@ -27,7 +27,7 @@ import {
   SETTLE_RESULT,
   timeOptions,
   winLostColor,
-} from "./utils";
+} from "../core/utils";
 import styles from "./settled.module.scss";
 
 // ---- 赛果详情，对应 h5 settle/resConfigData ----

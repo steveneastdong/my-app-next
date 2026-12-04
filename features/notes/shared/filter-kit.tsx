@@ -3,7 +3,7 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { useLockBodyScroll } from "@/lib/h5/hooks";
-import { formatFloat } from "./utils";
+import { formatFloat } from "../core/utils";
 import styles from "./filter-kit.module.scss";
 
 /** 已结算 / 游戏注单共用的小组件：日期滚轮、加载圈、筛选图标、输赢金额 */

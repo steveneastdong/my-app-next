@@ -2,8 +2,8 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { KeyPad, nextValue } from "@/features/betting/num-keyboard";
-import type { CashOutPrice, OrderList } from "./types";
-import { advanceSettlement, formatFloat, getOriginalInputAmount, rebate, returnCalculate, returnCrossWinAmount, singleWinAmount } from "./utils";
+import type { CashOutPrice, OrderList } from "../core/types";
+import { advanceSettlement, formatFloat, getOriginalInputAmount, rebate, returnCalculate, returnCrossWinAmount, singleWinAmount } from "../core/utils";
 import styles from "./amount-slider.module.scss";
 
 /** 0~100 的百分比滑块，滑块上显示百分比，对应 h5 里 antd-mobile Slider 的用法 */

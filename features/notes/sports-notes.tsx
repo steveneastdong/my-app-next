@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import refreshImg from "@/assets/h5/sports/img/SportsList/refresh.png";
-import { EventNotify } from "./event-notify";
-import { Settled } from "./settled";
-import { useNotesStore, useUnsettledCount } from "./store";
-import { Unsettled } from "./unsettled";
+import { EventNotify } from "./bulletin/event-notify";
+import { Settled } from "./settled/settled";
+import { useNotesStore, useUnsettledCount } from "./core/store";
+import { Unsettled } from "./unsettled/unsettled";
 import styles from "./sports-notes.module.scss";
 
 /** 体育注单：未结算 / 已结算切换 + 公告条，对应 h5 notes/component/sports */

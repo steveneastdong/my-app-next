@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { DetailList } from "@/features/notes/detail-list";
-import { RequireLogin } from "@/features/notes/require-login";
+import { DetailList } from "@/features/notes/bulletin/detail-list";
+import { RequireLogin } from "@/features/notes/shared/require-login";
 
 export const metadata: Metadata = { title: "Vé Cược - 2Q" };
 

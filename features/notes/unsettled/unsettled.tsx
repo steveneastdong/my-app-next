@@ -3,13 +3,13 @@
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { onOrderEvent, publishOrderEvent } from "@/features/betting/order-events";
 import { usePolling } from "@/features/sports/core/polling";
-import { getCashOutPrice, getOrderList } from "./api";
+import { getCashOutPrice, getOrderList } from "../core/api";
 import { bookCashOut, cancelReserve, startCashOut } from "./cash-out";
-import { CancelButton, CenterAlert, LoadMore, NoData, SubmitButton } from "./common";
+import { CancelButton, CenterAlert, LoadMore, NoData, SubmitButton } from "../shared/common";
 import { ParlayCard, SingleCard, type CardActions, type PreDetail } from "./order-cards";
-import { useNotesStore } from "./store";
-import type { CashOutPrice, OrderList } from "./types";
-import { calculateStake, formatFloat, getOriginalInputAmount, getRealBetAmount, rebate } from "./utils";
+import { useNotesStore } from "../core/store";
+import type { CashOutPrice, OrderList } from "../core/types";
+import { calculateStake, formatFloat, getOriginalInputAmount, getRealBetAmount, rebate } from "../core/utils";
 import styles from "./unsettled.module.scss";
 
 const PAGE_SIZE = 50;
@@ -28,6 +28,16 @@ type Dialog =
   | { kind: "replaceBooked"; confirm: Confirm }
   | { kind: "detail"; detail: PreDetail }
   | { kind: "cancelReserve"; order: OrderList };
+
+/**
+ * 报价按单号对应到注单；只有报价都不带单号时才按顺序对应，
+ * 否则缺报价的注单不显示提前结算（避免把别的注单的报价安到这一单上）
+ */
+function matchPrices(list: OrderList[], pr: CashOutPrice[]) {
+  if (pr.every((p) => !p.oid)) return list.map((_, i) => pr[i] ?? EMPTY_PRICE);
+  const byOrder = new Map(pr.map((p) => [p.oid, p]));
+  return list.map((el) => byOrder.get(el.thirdOrderNo) ?? EMPTY_PRICE);
+}
 
 const OrderCard = memo(
   function OrderCard({ row, maxTimes, pending, actions }: { row: Row; maxTimes: number; pending: boolean; actions: CardActions }) {
@@ -53,6 +63,8 @@ export function Unsettled() {
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const close = () => setDialog(null);
   const size = useRef(PAGE_SIZE);
+  /** 最近一次成功取到的报价，报价接口失败时沿用 */
+  const lastPrices = useRef<{ byOrder: Map<string, CashOutPrice>; mxc: number }>({ byOrder: new Map(), mxc: 0 });
 
   const load = async () => {
     const userName = localStorage.getItem("userName");
@@ -60,22 +72,31 @@ export function Unsettled() {
     const res = await getOrderList({ data: { isSettled: false, currencyId: 1000, userName }, current: 1, size: size.current });
     if (res.code || !res.data) return false;
     const { list = [], sts, pages: total } = res.data;
-    let prices: CashOutPrice[] = [];
+    let prices: CashOutPrice[] | null = null;
     let mxc = 0;
     if (list.length) {
       try {
         const price = await getCashOutPrice(list.map((el) => el.thirdOrderNo));
         if (!price.code && price.data) {
           mxc = price.data.mxc;
-          const pr = price.data.pr ?? [];
-          const byOrder = new Map(pr.map((p) => [p.oid, p]));
-          // 报价按单号对应（没有单号时按顺序）
-          prices = list.map((el, i) => byOrder.get(el.thirdOrderNo) ?? pr[i] ?? EMPTY_PRICE);
+          prices = matchPrices(list, price.data.pr ?? []);
         }
       } catch {}
+    } else {
+      prices = [];
+    }
+    const fresh = prices;
+    let rowPrices: CashOutPrice[];
+    if (fresh) {
+      rowPrices = fresh;
+      lastPrices.current = { byOrder: new Map(list.map((el, i) => [el.thirdOrderNo, fresh[i]])), mxc };
+    } else {
+      // 报价接口失败：同一注单沿用上次成功取到的报价（下次轮询会重新取），新注单暂不显示提前结算
+      rowPrices = list.map((el) => lastPrices.current.byOrder.get(el.thirdOrderNo) ?? EMPTY_PRICE);
+      mxc = lastPrices.current.mxc;
     }
     setRows(list.map((item, i) => {
-      const price = prices[i] ?? EMPTY_PRICE;
+      const price = rowPrices[i] ?? EMPTY_PRICE;
       return { item, price, sig: JSON.stringify([item, price]) };
     }));
     setMaxTimes(mxc);

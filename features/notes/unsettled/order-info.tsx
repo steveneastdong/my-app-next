@@ -5,9 +5,9 @@ import { useHydrated } from "@/lib/h5/hooks";
 import { COUNTDOWN_SIDS, showByMatchStatus, sportImg } from "@/features/sports/core/constants";
 import { formatBeginTime } from "@/features/sports/core/utils";
 import { useMatchClock } from "@/features/sports/match/match-timer";
-import { useMatchPeriodNames, usePeriodName } from "./language";
-import type { OrderInfo } from "./types";
-import { formatDate, MARKET_TYPE, matchTitle, PLATE } from "./utils";
+import { useMatchPeriodNames, usePeriodName } from "../core/language";
+import type { OrderInfo } from "../core/types";
+import { formatDate, MARKET_TYPE, matchTitle, PLATE } from "../core/utils";
 import styles from "./order-info.module.scss";
 
 /** 滚球注单的比赛阶段 + 走表时间，对应 h5 InfoItem 里的 RollingInfo（useMatchTimer） */

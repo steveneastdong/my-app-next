@@ -6,8 +6,8 @@ import iconCs from "@/assets/h5/common/svg/icon-cs.svg";
 import { MenuButton } from "@/features/shell/header-actions";
 import type { BetLanguage } from "@/features/betting/server";
 import { showServiceHelp } from "@/features/shell/service-help";
-import { GameHistory } from "./game-history";
-import { NotesLanguage } from "./language";
+import { GameHistory } from "./game/game-history";
+import { NotesLanguage } from "./core/language";
 import { SportsNotes } from "./sports-notes";
 import styles from "./notes.module.scss";
 

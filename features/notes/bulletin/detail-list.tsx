@@ -3,10 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
 import { usePagedList } from "@/lib/h5/use-paged-list";
-import { getBulletinPage, type Bulletin } from "./api";
-import { WithBackHeader } from "./back-header";
-import { ListFooter } from "./common";
-import { formatDate } from "./utils";
+import { getBulletinPage, type Bulletin } from "../core/api";
+import { WithBackHeader } from "../shared/back-header";
+import { ListFooter } from "../shared/common";
+import { formatDate } from "../core/utils";
 import styles from "./detail-list.module.scss";
 
 /** 全部赛事公告 /detailList，对应 h5 notes/component/eventNotify/detailList */

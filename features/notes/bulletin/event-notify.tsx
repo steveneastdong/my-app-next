@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
 import speakerImg from "@/assets/h5/sports/notes/speaker.svg";
-import { getTopBulletins, type Bulletin } from "./api";
+import { getTopBulletins, type Bulletin } from "../core/api";
 import styles from "./event-notify.module.scss";
 
 /** 赛事公告滚动条，点击进入公告列表 /detailList，对应 h5 notes/component/eventNotify */

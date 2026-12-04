@@ -8,14 +8,14 @@ import betRecordBg from "@/assets/h5/sports/notes/betRecordBg.jpg";
 import goBackImg from "@/assets/h5/sports/notes/goBack.svg";
 import { showServiceHelp } from "@/features/shell/service-help";
 import { sportImg } from "@/features/sports/core/constants";
-import { getGameBetList } from "./api";
+import { getGameBetList } from "../core/api";
 import { usePagedList } from "@/lib/h5/use-paged-list";
-import { CopyText, ListFooter } from "./common";
-import { Spin, WinLost } from "./filter-kit";
+import { CopyText, ListFooter } from "../shared/common";
+import { Spin, WinLost } from "../shared/filter-kit";
 import { BACK_FLAG, GAME_SPORT_STATE } from "./game-history";
-import type { GameBetSum, GameRecord } from "./types";
-import { formatDate, formatFloat, GAME_STATUS_IMG, STATUS_2Q_IMG } from "./utils";
-import notesStyles from "./notes.module.scss";
+import type { GameBetSum, GameRecord } from "../core/types";
+import { formatDate, formatFloat, GAME_STATUS_IMG, STATUS_2Q_IMG } from "../core/utils";
+import notesStyles from "../notes.module.scss";
 import styles from "./game-sport.module.scss";
 
 const INFO_LIST: { id: number; key: "" | "betAmount" | "validAmount" | "payoutAmount" | "betTime" | "payoutTime"; txt: string }[] = [

@@ -10,11 +10,11 @@ import settingImg from "@/assets/h5/sports/notes/setting.svg";
 import { useHydrated } from "@/lib/h5/hooks";
 import { sportImg } from "@/features/sports/core/constants";
 import { ParlaySlider, parlayInitial, PartialSlider, partialInitial, ReserveSlider, reserveInitial } from "./amount-slider";
-import { CancelButton, CopyText, SubmitButton } from "./common";
+import { CancelButton, CopyText, SubmitButton } from "../shared/common";
 import { InfoItem, TeamInfoItem } from "./order-info";
-import { useNotesStore } from "./store";
-import type { CashOutPrice, OrderList } from "./types";
-import { advanceSettlement, BET_STATUS_TXT, calculateStake, formatDate, formatFloat, getOriginalInputAmount, matchTitle, singleWinAmount } from "./utils";
+import { useNotesStore } from "../core/store";
+import type { CashOutPrice, OrderList } from "../core/types";
+import { advanceSettlement, BET_STATUS_TXT, calculateStake, formatDate, formatFloat, getOriginalInputAmount, matchTitle, singleWinAmount } from "../core/utils";
 import styles from "./order-cards.module.scss";
 
 export type PreDetail = { cashOutAmount: number; cashOutPayoutAmount: number; betAmount: number; leftTimes: number };
