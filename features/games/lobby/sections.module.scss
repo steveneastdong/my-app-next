@@ -55,8 +55,6 @@
 		cursor: pointer;
 		border-radius: 15px;
 		box-shadow: 0px 0 15px 0px rgba(0, 102, 255, 0.25);
-		// 图片加载中的骨架闪烁（对应 react-loading-skeleton baseColor #0000001f / highlightColor #eee），
-		// 处在图片下面，图片加载完成后被盖住
 		background-color: #0000001f;
 
 		&::after {
@@ -69,7 +67,6 @@
 		}
 	}
 
-	// 等同原来的 background-size: cover（背景默认左上对齐，所以 object-position 也取左上）
 	.cover {
 		position: absolute;
 		inset: 0;
