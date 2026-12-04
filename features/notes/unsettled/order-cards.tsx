@@ -8,7 +8,7 @@ import backImg from "@/assets/h5/sports/notes/back.svg";
 import moreImg from "@/assets/h5/sports/notes/more.svg";
 import settingImg from "@/assets/h5/sports/notes/setting.svg";
 import { useHydrated } from "@/lib/hooks";
-import { sportImg } from "@/features/sports/core/constants";
+import { sportImg } from "@/lib/sports/constants";
 import { ParlaySlider, parlayInitial, PartialSlider, partialInitial, ReserveSlider, reserveInitial } from "./amount-slider";
 import { CancelButton, CopyText, SubmitButton } from "../shared/common";
 import { InfoItem, TeamInfoItem } from "./order-info";

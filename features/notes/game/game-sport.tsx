@@ -7,7 +7,7 @@ import iconCs from "@/assets/h5/common/svg/icon-cs.svg";
 import betRecordBg from "@/assets/h5/sports/notes/betRecordBg.jpg";
 import goBackImg from "@/assets/h5/sports/notes/goBack.svg";
 import { showServiceHelp } from "@/features/shell/service-help";
-import { sportImg } from "@/features/sports/core/constants";
+import { sportImg } from "@/lib/sports/constants";
 import { getGameBetList } from "../core/api";
 import { usePagedList } from "@/lib/use-paged-list";
 import { CopyText, ListFooter } from "../shared/common";

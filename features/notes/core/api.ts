@@ -1,6 +1,6 @@
 "use client";
 
-import { fbPost } from "@/features/sport-detail/api";
+import { fbPost } from "@/lib/fb-api";
 import { post } from "@/lib/request";
 import type { CashOutPrice, GameBetSum, GameRecordPage, MatchResultNsg, OrderListPage } from "./types";
 

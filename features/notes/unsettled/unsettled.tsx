@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { onOrderEvent, publishOrderEvent } from "@/features/betting/order-events";
-import { usePolling } from "@/features/sports/core/polling";
+import { usePolling } from "@/lib/use-polling";
 import { getCashOutPrice, getOrderList } from "../core/api";
 import { bookCashOut, cancelReserve, startCashOut } from "./cash-out";
 import { CancelButton, CenterAlert, LoadMore, NoData, SubmitButton } from "../shared/common";

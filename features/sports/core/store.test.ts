@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createSportsStore } from "./store";
-import type { Statistics } from "./types";
+import type { Statistics } from "@/lib/sports/types";
 
 const stats = (ssl: { sid: number; c: number }[], ty = 1) => ({ sl: [{ ty, ssl }] }) as Statistics;
 

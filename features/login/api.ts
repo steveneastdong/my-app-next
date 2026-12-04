@@ -40,10 +40,6 @@ export function loginApi(params: LoginParams, captcha: CaptchaResult = {}) {
   });
 }
 
-/** 客服联系方式，对应 h5 getContactList */
-export type Contact = { name: string; link: string; icon: string };
-export const getContactList = () => post<Contact[]>("/member/front/contactConfig/list", {});
-
 /** 设备风控 OTP：发送 / 校验（表单提交），返回 [类型, , , 手机号或邮箱] */
 export const sendRiskOtpApi = (data: URLSearchParams) => post<string[]>("/ag/device/otp/send", data);
 export const checkRiskOtpApi = (data: URLSearchParams) => post<unknown>("/ag/device/otp/verify", data);

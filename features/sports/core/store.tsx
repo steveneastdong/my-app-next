@@ -4,7 +4,7 @@ import { createContext, use, useState, type ReactNode } from "react";
 import { createStore, useStore, type StoreApi } from "zustand";
 import { DEFAULT_QUERY } from "./constants";
 import { pickSportId } from "./shared";
-import type { MatchListPage, MatchQuery, SportsLanguage, Statistics } from "./types";
+import type { MatchListPage, MatchQuery, SportsLanguage, Statistics } from "@/lib/sports/types";
 
 /** 已加载的赛事分页；key 是这些数据对应的查询条件（与当前条件不同时表示正在加载） */
 export type MatchData = { key: string; pages: Map<number, MatchListPage>; totalPage: number };

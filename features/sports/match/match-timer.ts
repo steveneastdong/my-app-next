@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useHydrated } from "@/lib/hooks";
-import { COUNTDOWN_SIDS, showByMatchStatus } from "../core/constants";
+import { COUNTDOWN_SIDS, showByMatchStatus } from "@/lib/sports/constants";
 import { useSports } from "../core/store";
-import type { MatchItem } from "../core/types";
-import { formatBeginTime } from "../core/utils";
+import type { MatchItem } from "@/lib/sports/types";
+import { formatBeginTime } from "@/lib/sports/utils";
 
 /**
  * 全页共用的秒表：所有正在走表的比赛订阅同一个 1 秒定时器。

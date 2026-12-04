@@ -1,4 +1,4 @@
-import type { ScoreGroup } from "@/features/sports/core/types";
+import type { ScoreGroup } from "@/lib/sports/types";
 
 /** 赛事详情接口的数据结构（字段沿用后端缩写，对应 h5 enums/sports/matchTypes 的 MatchDetailApiRes） */
 

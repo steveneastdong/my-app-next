@@ -7,11 +7,11 @@ import emptySvg from "@/assets/h5/common/svg/empty.svg";
 import { useSession } from "@/lib/session";
 import { getMatchList, oddsType } from "../core/api";
 import { ItemContent, ItemHeader } from "./match-item";
-import { PlayType } from "../core/constants";
-import { usePolling } from "../core/polling";
+import { PlayType } from "@/lib/sports/constants";
+import { usePolling } from "@/lib/use-polling";
 import { queryKey } from "../core/shared";
 import { useSports } from "../core/store";
-import type { MatchItem, MatchListPage } from "../core/types";
+import type { MatchItem, MatchListPage } from "@/lib/sports/types";
 
 /** sig：这一行数据的序列化结果，用来判断刷新后这一行有没有变化 */
 type Row = MatchItem & { itemKey: string; isFirst: boolean; isLast: boolean; isSingle: boolean; sig: string };

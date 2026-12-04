@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import cartCenterImg from "@/assets/h5/sports/img/betCart-center.png";
-import { fetchFbToken } from "@/features/sport-detail/api";
+import { fetchFbToken } from "@/lib/fb-api";
 import { useSession } from "@/lib/session";
 import { BetList } from "./bet-list";
 import { useOrderSocket } from "./order-events";

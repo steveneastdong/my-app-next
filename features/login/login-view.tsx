@@ -10,7 +10,7 @@ import userAddSvg from "@/assets/h5/common/svg/userAdd.svg";
 import usernameSvg from "@/assets/h5/common/svg/username.svg";
 import { alertModal } from "@/features/shell/modal";
 import { loadContacts, showServiceHelp } from "@/features/shell/service-help";
-import { s3Url } from "@/features/sports/core/constants";
+import { s3Url } from "@/lib/sports/constants";
 import { getToken, setSession } from "@/lib/session";
 import { loginApi, syncOddsSetting, type LoginParams } from "./api";
 import { showAnnouncement } from "./announcement";

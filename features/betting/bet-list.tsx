@@ -12,7 +12,7 @@ import orderFailSvg from "@/assets/h5/sports/svg/order-fail.svg";
 import orderLoadingSvg from "@/assets/h5/sports/svg/order-loading.svg";
 import orderSuccessSvg from "@/assets/h5/sports/svg/order-success.svg";
 import { refreshBalance, useWallet } from "@/features/shell/wallet";
-import { usePolling } from "@/features/sports/core/polling";
+import { usePolling } from "@/lib/use-polling";
 import { useSession } from "@/lib/session";
 import type { ApiResult } from "@/lib/types";
 import { getOddsSetting, getUnsettledOrders, postBetMultiple, postSinglePass, queryBetOdds } from "./api";

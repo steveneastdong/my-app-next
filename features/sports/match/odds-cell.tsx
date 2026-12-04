@@ -6,7 +6,7 @@ import lockIcon from "@/assets/h5/sports/img/SportsList/od-lock.png";
 import upIcon from "@/assets/h5/sports/img/SportsList/up.png";
 import { useAddBet, useIsSelected } from "@/features/betting/add-bet";
 import { useMatchTimer } from "./match-timer";
-import type { Market, MarketGroup, MatchItem, MatchOption } from "../core/types";
+import type { Market, MarketGroup, MatchItem, MatchOption } from "@/lib/sports/types";
 
 /** 赔率涨跌箭头显示多久 */
 const TREND_DURATION = 3000;

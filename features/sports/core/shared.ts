@@ -1,6 +1,6 @@
 import { apiRequest } from "@/lib/api-request";
 import { SPORTS_ORDER } from "./constants";
-import type { MatchItem, MatchListPage, MatchQuery, Statistics } from "./types";
+import type { MatchItem, MatchListPage, MatchQuery, Statistics } from "@/lib/sports/types";
 
 /**
  * 服务端（server.ts → serverPost）和浏览器（api.ts → post）共用的接口定义与规则，

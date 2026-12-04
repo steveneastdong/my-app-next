@@ -7,7 +7,7 @@ import detailSvg from "@/assets/h5/common/svg/detail.svg";
 import downArrow from "@/assets/h5/sports/notes/downArrow.svg";
 import moreImg from "@/assets/h5/sports/notes/more.svg";
 import tipsImg from "@/assets/h5/sports/notes/tips.png";
-import { sportImg } from "@/features/sports/core/constants";
+import { sportImg } from "@/lib/sports/constants";
 import { getMatchResultInfo, getOrderList } from "../core/api";
 import { CancelButton, CenterAlert, CopyText, h5px, ListFooter, NoData, SubmitButton } from "../shared/common";
 import { DateRangeInputs, FilterIcon, Spin, useDraftRange } from "../shared/filter-kit";

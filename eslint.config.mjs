@@ -2,6 +2,36 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
+/**
+ * 模块依赖方向（防止循环依赖回退）：lib ← shell ← betting ← sports ← sport-detail ← notes，
+ * login、games 只依赖 shell。每个模块只能引用排在它前面的模块；各模块共用的代码放 lib。
+ */
+const FEATURE_DEPS = {
+  shell: [],
+  betting: ["shell"],
+  sports: ["shell", "betting"],
+  "sport-detail": ["shell", "betting", "sports"],
+  notes: ["shell", "betting", "sports", "sport-detail"],
+  login: ["shell"],
+  games: ["shell"],
+};
+const FEATURES = Object.keys(FEATURE_DEPS);
+
+const forbid = (names, message) => ({
+  "no-restricted-imports": ["error", { patterns: names.map((name) => ({ group: [`@/features/${name}/**`, `@/features/${name}`], message })) }],
+});
+
+const boundaryRules = [
+  { files: ["lib/**"], rules: forbid(FEATURES, "lib 是公共层，不能引用 features。") },
+  ...FEATURES.map((name) => ({
+    files: [`features/${name}/**`],
+    rules: forbid(
+      FEATURES.filter((other) => other !== name && !FEATURE_DEPS[name].includes(other)),
+      `features/${name} 不能引用这个模块（依赖方向见 eslint.config.mjs 的 FEATURE_DEPS），共用代码请放到 lib。`,
+    ),
+  })),
+];
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -14,6 +44,7 @@ const eslintConfig = defineConfig([
       "@next/next/no-location-assign-relative-destination": "off",
     },
   },
+  ...boundaryRules,
   {
     files: ["scripts/**/*.cjs"],
     rules: { "@typescript-eslint/no-require-imports": "off" },

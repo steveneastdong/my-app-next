@@ -8,9 +8,9 @@ import searchIcon from "@/assets/h5/sports/img/SportsList/search.png";
 import toogleIcon from "@/assets/h5/sports/img/SportsList/toogle.png";
 import { useSession } from "@/lib/session";
 import { getMatchCount } from "../core/api";
-import { PlayType } from "../core/constants";
+import { PlayType } from "@/lib/sports/constants";
 import { useSports } from "../core/store";
-import { endOfDay, formatDay, startOfDay } from "../core/utils";
+import { endOfDay, formatDay, startOfDay } from "@/lib/sports/utils";
 
 type DayCount = { date: string; total: number; perDay: number };
 

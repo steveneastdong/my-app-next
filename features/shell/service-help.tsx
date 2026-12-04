@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { getContactList, type Contact } from "@/features/login/api";
 import { fileUrl } from "@/lib/files";
+import { post } from "@/lib/request";
 import styles from "./service-help.module.scss";
 
 /**
@@ -21,6 +21,10 @@ const subscribe = (l: () => void) => {
 };
 
 export const showServiceHelp = () => setVisible(true);
+
+/** 客服联系方式，对应 h5 getContactList */
+type Contact = { name: string; link: string; icon: string };
+const getContactList = () => post<Contact[]>("/member/front/contactConfig/list", {});
 
 /** 客服列表在整个页面会话内只请求一次 */
 let contactsPromise: Promise<Contact[]> | null = null;

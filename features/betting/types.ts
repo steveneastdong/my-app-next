@@ -1,4 +1,4 @@
-import type { ScoreGroup } from "@/features/sports/core/types";
+import type { ScoreGroup } from "@/lib/sports/types";
 
 /** 投注单里保存的赛事信息（只留展示要用的字段），对应 h5 stores/betting 的 TeamInfo */
 export interface BetTeamInfo {

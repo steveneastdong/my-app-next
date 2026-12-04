@@ -6,7 +6,7 @@ import { getMatchList } from "../core/api";
 import { groupByFirstChar, ScrollChar, SearchInput, useLetterIndex } from "../nav/letter-index";
 import { queryKey } from "../core/shared";
 import { useSports } from "../core/store";
-import type { MatchItem } from "../core/types";
+import type { MatchItem } from "@/lib/sports/types";
 import styles from "./champion.module.scss";
 
 /** 冠军盘：按首字母分组的赛事列表 + 搜索 + 字母索引，对应 h5 SportsList/components/Champion */
