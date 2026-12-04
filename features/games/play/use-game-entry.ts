@@ -6,6 +6,7 @@ import { alertModal } from "@/features/shell/modal";
 import { hasUser } from "@/lib/session";
 import { getGameEntry } from "../core/api";
 import { useGameEntryLoading } from "../core/entry-loading";
+import { entryErrorMessage } from "../core/shared";
 import { saveStageHtml, saveStageUrl, setStagePlatform } from "./stage-store";
 import type { GameEntryRes, GameItem, GameSupplier, PtssForm } from "../core/types";
 
@@ -95,7 +96,7 @@ export function useGameEntry() {
       } catch (error) {
         // 登录过期由请求层统一弹窗，这里不重复提示
         if ((error as { name?: string })?.name !== "logout") {
-          void alertModal(typeof error === "string" ? error : "error unknown", { autoClose: 2000 });
+          void alertModal(entryErrorMessage(error), { autoClose: 2000 });
         }
       } finally {
         useGameEntryLoading.setState(false, true);

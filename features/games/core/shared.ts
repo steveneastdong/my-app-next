@@ -64,3 +64,13 @@ export function supplierAction(category: GameCategory, s: GameSupplier): Supplie
   if (hasSubList(s)) return { type: "link", href: gameListHref(category, s.key) };
   return { type: "enter" };
 }
+
+/**
+ * 进入游戏请求失败时弹窗显示的文案。请求层对账号冻结等状态码抛出的是整个响应（带 msg），
+ * 字符串是系统繁忙一类的提示，其余（断网等）没有可显示的文案
+ */
+export function entryErrorMessage(error: unknown): string {
+  if (typeof error === "string") return error;
+  const msg = (error as { msg?: unknown } | null)?.msg;
+  return typeof msg === "string" && msg ? msg : "error unknown";
+}

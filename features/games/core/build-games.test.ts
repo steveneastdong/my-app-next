@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildGames, CATEGORY_ORDER } from "./build-games";
-import { gameListHref, hasSubList, isMaintenance, isSelfSports, supplierAction, toBanners, toGamePage } from "./shared";
+import { entryErrorMessage, gameListHref, hasSubList, isMaintenance, isSelfSports, supplierAction, toBanners, toGamePage } from "./shared";
 import { GameCategory, type GameItem, type GameMenuItem, type GameSupplier } from "./types";
 
 const menuItem = (patch: Partial<GameMenuItem>): GameMenuItem => ({
@@ -113,5 +113,18 @@ describe("supplierAction", () => {
   });
   it("没有二级列表的直接进入游戏", () => {
     expect(supplierAction(GameCategory.slot, supplier({ gameLevel: "1" }))).toEqual({ type: "enter" });
+  });
+});
+
+describe("entryErrorMessage", () => {
+  it("请求层抛出的带 msg 的响应（账号冻结等）显示后端文案", () => {
+    expect(entryErrorMessage({ code: 75, msg: "Tài khoản bị khóa" })).toBe("Tài khoản bị khóa");
+  });
+
+  it("字符串原样显示，其余情况用兜底文案", () => {
+    expect(entryErrorMessage("Hệ thống bận")).toBe("Hệ thống bận");
+    expect(entryErrorMessage(new TypeError("Failed to fetch"))).toBe("error unknown");
+    expect(entryErrorMessage({ code: 75 })).toBe("error unknown");
+    expect(entryErrorMessage(null)).toBe("error unknown");
   });
 });

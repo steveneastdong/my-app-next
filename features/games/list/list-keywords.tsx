@@ -1,7 +1,6 @@
 "use client";
 
-import { createContext, use, useMemo, useState, type ReactNode } from "react";
-import { useDebounced } from "@/lib/hooks";
+import { createContext, use, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 
 type KeywordsInput = { keywords: string; setKeywords: (v: string) => void };
 
@@ -12,11 +11,25 @@ const SearchTermContext = createContext<string | null>(null);
 
 /**
  * 列表页搜索词。放在列表的 layout 里，切换厂商（换路由参数）时不会被清空，与 h5 一致。
- * 输入框和列表分别订阅：打字时只有输入框重新渲染，游戏列表等防抖结束、搜索词真正变化后才更新
+ * 输入框和列表分别订阅：打字时只有输入框重新渲染，游戏列表等防抖结束、搜索词真正变化后才更新。
+ *
+ * 回到大厅时 Next 只是把列表页藏起来（Activity），state 还在；h5 回大厅会卸载列表、清空搜索词。
+ * 所以在页面被隐藏时把输入和搜索词一起清空（只清输入的话，再显示时列表会先用旧词查一次）
  */
 export function ListKeywordsProvider({ children }: { children: ReactNode }) {
   const [keywords, setKeywords] = useState("");
-  const searchTerm = useDebounced(keywords.trim(), 300);
+  const [searchTerm, setSearchTerm] = useState("");
+  useEffect(() => {
+    const t = setTimeout(() => setSearchTerm(keywords.trim()), 300);
+    return () => clearTimeout(t);
+  }, [keywords]);
+  useLayoutEffect(
+    () => () => {
+      setKeywords("");
+      setSearchTerm("");
+    },
+    [],
+  );
   const input = useMemo(() => ({ keywords, setKeywords }), [keywords]);
 
   return (

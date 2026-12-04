@@ -10,8 +10,6 @@ const PLATFORM_KEY = "platform";
 
 export type Stage = { url: string | null; html: string | null };
 
-export const EMPTY_STAGE: Stage = { url: null, html: null };
-
 /** 用 iframe 打开地址 */
 export function saveStageUrl(url: string) {
   localStorage.setItem(URL_KEY, url);
