@@ -4,6 +4,24 @@ const trim = (url?: string) => url?.replace(/\/$/, "");
 const member = trim(process.env.APP_PROXY_MEMBER);
 const files = trim(process.env.APP_FILE_URL);
 
+/**
+ * 所有响应都带的安全响应头。
+ * 没有限制脚本来源（script-src）：那需要每次请求生成 nonce，页面就不能再静态生成或缓存，
+ * 而且 PG 等厂商的游戏启动页是整段内联脚本。这里只加不影响现有功能的几项。
+ */
+const securityHeaders = [
+  // 不允许被其他站点用 iframe 嵌入（防点击劫持）；禁用 <object>/<embed>；禁止用 <base> 改写相对地址
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  // 不让浏览器猜测文件类型
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  // 跳到其他站点时只带域名，不带完整地址
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  // 页面用不到的设备能力一律关闭
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+];
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -20,6 +38,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
   // 与 h5 的线上部署一致：浏览器始终请求同源的 /member、/file，由服务端转发到后端
   async rewrites() {

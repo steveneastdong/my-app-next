@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide, type SwiperRef } from "swiper/react";
 import "swiper/css";
 import blueArrowSvg from "@/assets/h5/mine/svg/blue-arrow.svg";
 import { fileUrl } from "@/lib/files";
+import { sanitizeHtml } from "@/lib/sanitize-html";
 import { checkRecord, getLoginPrompt, type LoginPrompt } from "./api";
 import styles from "./styles/announcement.module.scss";
 
@@ -38,6 +39,12 @@ function Pictures({ items }: { items: string[] }) {
   );
 }
 
+/** 公告正文是后台编辑的富文本，过滤掉脚本等可执行内容后再显示 */
+function RichText({ html }: { html: string }) {
+  const safe = useMemo(() => sanitizeHtml(html), [html]);
+  return <div className={styles.textContent} dangerouslySetInnerHTML={{ __html: safe }} />;
+}
+
 const pictures = (item: LoginPrompt) => (item.carouselPicture ? item.carouselPicture.split(",") : null);
 
 function Item({ item, expanded, onExpand }: { item: LoginPrompt; expanded: boolean; onExpand: (id: string) => void }) {
@@ -52,7 +59,7 @@ function Item({ item, expanded, onExpand }: { item: LoginPrompt; expanded: boole
       </div>
       <div className={styles.content}>
         {!!arr && <Pictures items={arr} />}
-        <div className={styles.textContent} dangerouslySetInnerHTML={{ __html: item.promptContent }} />
+        <RichText html={item.promptContent} />
       </div>
     </div>
   );
@@ -73,7 +80,7 @@ function Announcement({ items }: { items: LoginPrompt[] }) {
           <div className={styles.preferred}>
             <div className={styles.title}>{preferred.promptTitle}</div>
             {!!prefPics && <Pictures items={prefPics} />}
-            <div className={styles.textContent} dangerouslySetInnerHTML={{ __html: preferred.promptContent }} />
+            <RichText html={preferred.promptContent} />
           </div>
         )}
         <div className={styles.list}>
