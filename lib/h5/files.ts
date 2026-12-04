@@ -4,5 +4,8 @@ export const FILE_BASE = "/file";
 /** 拼接后端返回的图片路径，如 /picture/xxx */
 export const fileUrl = (path?: string | null) => (path ? `${FILE_BASE}${path}` : "");
 
-/** h5 中写死在 CDN 上的静态图（分类头图等） */
-export const formatImgPath = (path: string) => `https://thang.2qwin.top/file${path}`;
+/** 静态图 CDN 域名（分类头图等），h5 中写死为 thang.2qwin.top；可用 NEXT_PUBLIC_IMG_CDN 覆盖 */
+const IMG_CDN = (process.env.NEXT_PUBLIC_IMG_CDN || "https://thang.2qwin.top").replace(/\/$/, "");
+
+/** CDN 上的静态图路径 */
+export const formatImgPath = (path: string) => `${IMG_CDN}/file${path}`;

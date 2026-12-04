@@ -8,6 +8,7 @@ import { FullPageLoading } from "@/features/shell/loading";
 import { ModalHost } from "@/features/shell/modal";
 import { getShellData } from "@/features/shell/server";
 import { ServiceHelpHost } from "@/features/shell/service-help";
+import { SessionExpiredHost } from "@/features/shell/session-expired";
 import { Tabs } from "@/features/shell/tabs";
 
 /** 底部导航：Live 入口地址来自公共配置 */
@@ -22,7 +23,7 @@ async function ShellBetting() {
 }
 
 /**
- * 与 game-sport-h5 一致的页面外壳：底部导航、投注单、全局弹窗、toast。
+ * 与 game-sport-h5 一致的页面外壳：底部导航、投注单、全局弹窗（含登出提示）、toast。
  * 页面和底部导航都要等公共配置（getShellData，缓存几分钟），都放在 Suspense 里：
  * 缓存命中时预渲染照常输出完整页面；缓存过期需要重新请求后端时先显示加载动画，不阻塞整页
  * （否则开发模式会报“uncached data during prerendering”）。
@@ -41,6 +42,7 @@ export default function H5Layout({ children }: LayoutProps<"/">) {
       <AnnouncementHost />
       <ServiceHelpHost />
       <ModalHost />
+      <SessionExpiredHost />
       <Toaster toastOptions={{ style: { maxWidth: "100%", borderRadius: "40px" } }} />
     </div>
   );

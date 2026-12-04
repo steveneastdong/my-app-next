@@ -1,6 +1,5 @@
 "use client";
 
-import { alertModal } from "@/features/shell/modal";
 import { clearSession, getToken } from "./session";
 import type { ApiRequest } from "./api-request";
 import type { ApiResult } from "./types";
@@ -13,15 +12,39 @@ import type { ApiResult } from "./types";
 const BASE = "/member";
 const DEFAULT_LOCALE = "vi-VN,vi;";
 
-let logoutAlertOpen = false;
+/** 500 / 24 没有带文案时的提示 */
+export const SYSTEM_BUSY_MSG = "Hệ thống bận, vui lòng thử lại sau";
 
+/** 请求语言：与 h5 一样存在 localStorage（没有时写入默认值），读一次后缓存在内存里 */
+let cachedLocale: string | null = null;
 function locale() {
+  if (cachedLocale) return cachedLocale;
   let value = localStorage.getItem("locale");
   if (!value) {
     value = DEFAULT_LOCALE;
     localStorage.setItem("locale", value);
   }
+  cachedLocale = value;
   return value;
+}
+
+type SessionExpiredHandler = (msg: string) => void;
+
+/** 登录过期且外壳还没注册处理方式时：直接回登录页 */
+const goLogin: SessionExpiredHandler = () => {
+  location.href = "/login";
+};
+let onSessionExpired: SessionExpiredHandler = goLogin;
+
+/**
+ * 注册登录过期（code 5）时的处理，如弹出登出提示后跳登录页；由页面外壳注册，请求层不依赖具体界面。
+ * 同时有多个请求过期时每次都会调用，去重由处理方负责。返回注销函数
+ */
+export function setSessionExpiredHandler(handler: SessionExpiredHandler) {
+  onSessionExpired = handler;
+  return () => {
+    if (onSessionExpired === handler) onSessionExpired = goLogin;
+  };
 }
 
 export type PostInit = {
@@ -73,18 +96,7 @@ export async function post<T = unknown>(url: string, data: unknown = {}, init?: 
     case 5: // 登录过期
       clearSession();
       if (json.msg?.startsWith("IP")) throw { code: 100000 };
-      if (!logoutAlertOpen) {
-        logoutAlertOpen = true;
-        void alertModal(json.msg ?? "", {
-          confirmText: "BIẾT RỒI",
-          subTitle: "ĐĂNG XUẤT!",
-          onClose: () => {
-            logoutAlertOpen = false;
-            clearSession();
-            location.href = "/login";
-          },
-        });
-      }
+      onSessionExpired(json.msg ?? "");
       throw { name: "logout" };
     case 40017: // IP 被拉黑
     case 75: // 账号冻结
@@ -93,7 +105,7 @@ export async function post<T = unknown>(url: string, data: unknown = {}, init?: 
       throw json;
     case 500:
     case 24:
-      throw json.msg;
+      throw json.msg || json.message || SYSTEM_BUSY_MSG;
   }
 
   return json;
