@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { GameSportView } from "@/features/notes/game-sport";
 import { RequireLogin } from "@/features/notes/require-login";
-import { getSportsLanguage } from "@/features/sports/server";
+import { getSportsLanguage } from "@/features/sports/core/server";
 
 export const metadata: Metadata = { title: "Vé Cược - 2Q" };
 

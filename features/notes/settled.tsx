@@ -1,15 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { createContext, use, useCallback, useRef, useState, type ReactNode } from "react";
+import { usePagedList } from "@/lib/h5/use-paged-list";
 import defaultSport from "@/assets/h5/common/img/defaultSport.png";
 import detailSvg from "@/assets/h5/common/svg/detail.svg";
 import downArrow from "@/assets/h5/sports/notes/downArrow.svg";
 import moreImg from "@/assets/h5/sports/notes/more.svg";
 import tipsImg from "@/assets/h5/sports/notes/tips.png";
-import { sportImg } from "@/features/sports/constants";
-import { getLanguageFile, getMatchResultInfo, getOrderList } from "./api";
-import { CancelButton, CenterAlert, CopyText, h5px, LoadMore, NoData, SubmitButton } from "./common";
-import { DatePicker, dateRangeLabel, FilterIcon, formatDay, Spin, twoMonthsAgo } from "./filter-kit";
+import { sportImg } from "@/features/sports/core/constants";
+import { getMatchResultInfo, getOrderList } from "./api";
+import { CancelButton, CenterAlert, CopyText, h5px, ListFooter, NoData, SubmitButton } from "./common";
+import { DateRangeInputs, FilterIcon, Spin, useDraftRange } from "./filter-kit";
+import { usePeriodName } from "./language";
 import type { MatchResultNsg, OrderInfo, OrderList, OrderStat } from "./types";
 import {
   BET_STATUS_CONFIG,
@@ -55,65 +57,78 @@ const showDetailIcon = (sportId: number) => ![19, 18, 14, 100, 92, 12, 24].inclu
 const sportIcon = (sid: number) => sportImg(sid) ?? defaultSport.src;
 
 type ResultRow = MatchResultNsg & { title?: string };
+type ResultTarget = { matchId: number; sportId: number; matchName: string };
 
-/** 赛果弹窗：点详情图标后拉取各阶段比分，对应 h5 settleSinglePanel / teamInfoItem 里的 showDetailFun */
-function useMatchResult(sportId: number, matchName: string) {
-  const [rows, setRows] = useState<ResultRow[] | null>(null);
+/** 打开赛果弹窗，由列表外层的 MatchResultDialog 提供 */
+const OpenMatchResult = createContext<(target: ResultTarget) => void>(() => {});
+
+/**
+ * 赛果弹窗：点详情图标后拉取各阶段比分，整个列表共用一个弹窗，对应 h5 settleSinglePanel / teamInfoItem 里的 showDetailFun。
+ * 阶段名用页面传下来的语言表
+ */
+function MatchResultDialog({ children }: { children: ReactNode }) {
+  const periodName = usePeriodName();
+  const [result, setResult] = useState<{ target: ResultTarget; rows: ResultRow[] } | null>(null);
   const [loading, setLoading] = useState(false);
-  const [periods, setPeriods] = useState<Record<string, string>>({});
 
-  const open = async (matchId: number) => {
+  const open = useCallback(async (target: ResultTarget) => {
+    const config = RES_CONFIG.get(target.sportId);
     setLoading(true);
     try {
-      const [res, lang] = await Promise.all([getMatchResultInfo(matchId), getLanguageFile().catch(() => null)]);
-      const config = RES_CONFIG.get(sportId);
+      const res = await getMatchResultInfo(target.matchId);
       if (res.code === 0 && config) {
-        if (lang?.period) setPeriods(lang.period);
         const nsg = res.data?.nsg ?? [];
-        setRows(
-          config.flatMap(([pe, tyg, title]) => {
-            const found = nsg.find((el) => el.pe === pe && el.tyg === tyg);
-            return found ? [{ ...found, title }] : [];
-          }),
-        );
+        const rows = config.flatMap(([pe, tyg, title]) => {
+          const found = nsg.find((el) => el.pe === pe && el.tyg === tyg);
+          return found ? [{ ...found, title }] : [];
+        });
+        setResult({ target, rows });
       }
     } catch (e) {
       console.log(e);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  const popup = (
-    <>
-      <CenterAlert visible={!!rows} onClose={() => setRows(null)}>
-        <div className={styles.detailContent}>
-          <div className={styles.head}>KẾT QUẢ</div>
-          <div className={styles.detailTitle}>
-            <img className={styles.icon} src={sportIcon(sportId)} alt="" />
-            <div className={styles.matchName}>{matchTitle(matchName)}</div>
+  return (
+    <OpenMatchResult value={open}>
+      {children}
+      <CenterAlert visible={!!result} onClose={() => setResult(null)}>
+        {result && (
+          <div className={styles.detailContent}>
+            <div className={styles.head}>KẾT QUẢ</div>
+            <div className={styles.detailTitle}>
+              <img className={styles.icon} src={sportIcon(result.target.sportId)} alt="" />
+              <div className={styles.matchName}>{matchTitle(result.target.matchName)}</div>
+            </div>
+            <div className={styles.content}>
+              <ul className={styles.resTable}>
+                {result.rows.map((el, index) => (
+                  <li className={styles.resItem} key={index}>
+                    <div className={styles.resTitle}>{el.title ?? periodName(el.pe)}</div>
+                    <div className={styles.resContent}>{el.sc.join("-")}</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className={styles.content}>
-            <ul className={styles.resTable}>
-              {rows?.map((el, index) => (
-                <li className={styles.resItem} key={index}>
-                  <div className={styles.resTitle}>{el.title ?? periods[el.pe]}</div>
-                  <div className={styles.resContent}>{el.sc.join("-")}</div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        )}
       </CenterAlert>
       {loading && (
         <div className={styles.loadingMask}>
           <Spin size={48} primary />
         </div>
       )}
-    </>
+    </OpenMatchResult>
   );
+}
 
-  return { open, popup };
+/** 赛果详情图标 */
+function ResultDetailIcon({ target }: { target: ResultTarget }) {
+  const open = use(OpenMatchResult);
+  if (!showDetailIcon(target.sportId)) return null;
+  return <img className={styles.icon} src={detailSvg.src} alt="" onClick={() => open(target)} />;
 }
 
 /** 拒单 / 取消原因弹窗 */
@@ -189,7 +204,7 @@ function ResultImg({ status, className, halfClassName }: { status?: number; clas
 
 // ---- 单关，对应 h5 settleSinglePanel + settleInfoItem ----
 
-function SettleInfoItem({ item, onDetail }: { item: OrderInfo; onDetail: (eventId: number) => void }) {
+function SettleInfoItem({ item }: { item: OrderInfo }) {
   return (
     <li className={styles.infoItem}>
       <div className={styles.subTitle}>
@@ -214,7 +229,7 @@ function SettleInfoItem({ item, onDetail }: { item: OrderInfo; onDetail: (eventI
       {item.settelScore && (
         <div className={styles.gameScore}>
           Kết quả: {item.settelScore}
-          {showDetailIcon(item.sportId) && <img className={styles.icon} src={detailSvg.src} alt="" onClick={() => onDetail(Number(item.eventId))} />}
+          <ResultDetailIcon target={{ matchId: Number(item.eventId), sportId: item.sportId, matchName: item.matchName }} />
         </div>
       )}
     </li>
@@ -225,7 +240,6 @@ function SettleSinglePanel({ item }: { item: OrderList }) {
   const { matchName, createTime, sportId } = item.orderInfo[0];
   const [showInfo, setShowInfo] = useState(false);
   const [cancelMsg, setCancelMsg] = useState<string | null>(null);
-  const result = useMatchResult(sportId, matchName);
   const rejected = [2, 3].includes(item.betStatus);
 
   return (
@@ -250,7 +264,7 @@ function SettleSinglePanel({ item }: { item: OrderList }) {
         </div>
         <ul className={styles.infoCon}>
           {item.orderInfo.map((info, index) => (
-            <SettleInfoItem key={index} item={info} onDetail={result.open} />
+            <SettleInfoItem key={index} item={info} />
           ))}
           {!rejected && <ResultImg status={item.winloseStatus} className={styles.statusIcon} halfClassName={styles.halfStatusIcon} />}
         </ul>
@@ -272,7 +286,6 @@ function SettleSinglePanel({ item }: { item: OrderList }) {
       </div>
       <CancelReason msg={cancelMsg} onClose={() => setCancelMsg(null)} />
       <CashOutInfo item={item} visible={showInfo} onClose={() => setShowInfo(false)} />
-      {result.popup}
     </div>
   );
 }
@@ -280,7 +293,6 @@ function SettleSinglePanel({ item }: { item: OrderList }) {
 // ---- 串关，对应 h5 settleCollusionPanel + teamInfoItem ----
 
 function TeamInfoItem({ item }: { item: OrderInfo }) {
-  const result = useMatchResult(item.sportId, item.matchName);
   return (
     <li className={styles.teamInfo}>
       <span className={styles.mainTitle} style={{ alignItems: item.matchName.length < 50 ? "center" : undefined }}>
@@ -310,13 +322,12 @@ function TeamInfoItem({ item }: { item: OrderInfo }) {
       {item.settelScore && (
         <div className={styles.teamScore}>
           Kết Quả: {item.settelScore}
-          {showDetailIcon(item.sportId) && <img className={styles.icon} src={detailSvg.src} alt="" onClick={() => result.open(item.matchId)} />}
+          <ResultDetailIcon target={{ matchId: item.matchId, sportId: item.sportId, matchName: item.matchName }} />
         </div>
       )}
       <p className={styles.result} style={{ color: item.settleResult !== undefined ? RESULT_COLOR[item.settleResult] : undefined }}>
         {item.settleResult !== undefined ? SETTLE_RESULT[item.settleResult] : ""}
       </p>
-      {result.popup}
     </li>
   );
 }
@@ -372,221 +383,178 @@ function SettleCollusionPanel({ item }: { item: OrderList }) {
   );
 }
 
-// ---- 列表 ----
+// ---- 筛选 ----
 
 type Query = { time: [number, number]; status: number | null | undefined };
+type TimeOption = ReturnType<typeof timeOptions>[number];
+
+/** 筛选弹窗内容：打开时挂载，用当前条件初始化待选的时间和状态，点确认后才生效 */
+function FilterPanel({ query, options, onSubmit }: { query: Query; options: TimeOption[]; onSubmit: (q: Query) => void }) {
+  const range = useDraftRange(query.time, options);
+  const [status, setStatus] = useState(query.status);
+  // h5 每次打开都显示“Vui lòng chọn”（选中的状态仍会提交），保持一致
+  const [statusTxt, setStatusTxt] = useState<string>();
+  const [showSelect, setShowSelect] = useState(false);
+  const [showState, setShowState] = useState(false);
+
+  const reset = () => {
+    setStatus(undefined);
+    setStatusTxt(undefined);
+    range.setRange(options[0].time);
+    setShowSelect(false);
+    setShowState(false);
+  };
+
+  return (
+    <div className={styles.myContent}>
+      <p className={styles.title}>Hệ thống hỗ trợ kiểm tra lịch sử cược đến 60 ngày</p>
+      <p className={styles.subTitle}>Thời gian đặt cược</p>
+      <div className={`${styles.content} ${showSelect ? styles.contentActive : ""}`} style={{ marginBottom: 0 }}>
+        <div className={styles.contentItem} onClick={() => setShowSelect((v) => !v)}>
+          <span>{range.label ?? "Vui lòng chọn"}</span>
+          <img className={`${styles.icon} ${showSelect ? styles.upIcon : ""}`} src={downArrow.src} alt="" />
+        </div>
+        {showSelect && (
+          <div className={styles.selectArea}>
+            {options.map((el) => (
+              <span key={el.id} className={`${styles.selectItem} ${range.label === el.txt ? styles.select : ""}`} onClick={() => range.setRange(el.time)}>
+                {el.txt}
+              </span>
+            ))}
+            <DateRangeInputs range={range} endMin={new Date(new Date(range.start).setHours(0, 0, 0, 0))} classes={styles} />
+          </div>
+        )}
+      </div>
+      <p className={styles.subTitle}>Trạng thái đơn cược</p>
+      <div className={styles.content}>
+        <div className={styles.contentItem} onClick={() => setShowState((v) => !v)}>
+          <span>{statusTxt ?? "Vui lòng chọn"}</span>
+          <img className={`${styles.icon} ${showState ? styles.upIcon : ""}`} src={downArrow.src} alt="" />
+        </div>
+        {showState && (
+          <span className={styles.dataPanel} style={{ height: h5px(254) }}>
+            <ul className={styles.gameNames}>
+              {BET_STATUS_CONFIG.map((el) => (
+                <li
+                  className={styles.nameItem}
+                  key={String(el.value)}
+                  onClick={() => {
+                    setStatus(el.value);
+                    setStatusTxt(el.label);
+                    setShowState(false);
+                  }}
+                >
+                  {el.label}
+                </li>
+              ))}
+            </ul>
+          </span>
+        )}
+      </div>
+      <span className={styles.footer}>
+        <SubmitButton text="XÁC NHẬN" onClick={() => onSubmit({ time: [range.start, range.end], status })} />
+        <CancelButton text="ĐẶT LẠI" onClick={reset} />
+      </span>
+    </div>
+  );
+}
+
+// ---- 列表 ----
+
+const PAGE_SIZE = 30;
+
+/** 汇总：总单数、投注额、输赢 */
+function Summary({ totalInfo, onFilter }: { totalInfo?: OrderStat; onFilter: () => void }) {
+  const pa = totalInfo?.pa;
+  return (
+    <div className={styles.countAreaWrap}>
+      <div className={styles.countArea}>
+        <span className={styles.countSide}>
+          <span className={styles.countItem}>
+            <p>TỔNG ĐƠN</p>
+            <p>{totalInfo?.ct ?? 0} VÉ</p>
+          </span>
+          <span className={styles.countItem}>
+            <p>TIỀN CƯỢC</p>
+            <p>{formatFloat(totalInfo?.sa ?? 0)}</p>
+          </span>
+          <span className={styles.countItem}>
+            <p>
+              <i className={styles.win}>THẮNG</i>/<i className={styles.lose}>THUA</i>
+            </p>
+            <p style={{ color: pa !== undefined && pa > 0 ? "#00B31D" : pa === 0 ? undefined : "#D40000" }}>{formatFloat(pa ?? 0)}</p>
+          </span>
+        </span>
+        <FilterIcon className={styles.calendar} onClick={onFilter} />
+      </div>
+    </div>
+  );
+}
 
 /** 已结算注单列表 + 统计 + 筛选弹窗，对应 h5 notes/component/sports/settle */
 export function Settled() {
   const [options] = useState(timeOptions);
   const [query, setQuery] = useState<Query>(() => ({ time: options[0].time, status: undefined }));
-  const [list, setList] = useState<OrderList[]>([]);
-  const [current, setCurrent] = useState(1);
-  const [totalPage, setTotalPage] = useState(0);
+  const [filterOpen, setFilterOpen] = useState(false);
   const [totalInfo, setTotalInfo] = useState<OrderStat | undefined>();
-  const [isLoading, setIsLoading] = useState(false);
-  const reqId = useRef(0);
+  const sentinel = useRef<HTMLDivElement>(null);
 
-  // 筛选弹窗里的临时选择
-  const [visible, setVisible] = useState(false);
-  const [showSelect, setShowSelect] = useState(false);
-  const [showState, setShowState] = useState(false);
-  const [startTime, setStartTime] = useState(options[0].time[0]);
-  const [endTime, setEndTime] = useState(options[0].time[1]);
-  const [startPicker, setStartPicker] = useState(false);
-  const [endPicker, setEndPicker] = useState(false);
-  const [statusItem, setStatusItem] = useState<number | null | undefined>();
-  const [curStateTxt, setCurStateTxt] = useState<string | undefined>();
-
-  const fetchPage = useCallback(async (page: number, q: Query) => {
-    const id = ++reqId.current;
-    if (page === 1) setIsLoading(true);
-    try {
-      const res = await getOrderList({
-        data: {
-          currencyId: 1000,
-          startTime: q.time[0],
-          endTime: q.time[1],
-          betStatus: q.status,
-          isSettled: !q.status || q.status === 5 ? true : null,
+  const { list, loading, error, noMore, empty, retry } = usePagedList<OrderList>({
+    key: JSON.stringify(query),
+    sentinel,
+    fetchPage: async (page, signal) => {
+      const res = await getOrderList(
+        {
+          data: {
+            currencyId: 1000,
+            startTime: query.time[0],
+            endTime: query.time[1],
+            betStatus: query.status,
+            isSettled: !query.status || query.status === 5 ? true : null,
+          },
+          current: page,
+          size: PAGE_SIZE,
         },
-        current: page,
-        size: 30,
-      });
-      if (id !== reqId.current || res.code || !res.data) return;
-      const { list: rows, current: cur, sts, pages } = res.data;
-      const filtered = (rows ?? []).filter((el) => el.orderInfo.length > 0);
-      setList((last) => (cur === 1 ? filtered : [...last, ...filtered]));
-      setTotalInfo(sts?.[0]);
-      setTotalPage(pages);
-      setCurrent(cur);
-    } catch {
-      // 请求失败保持原列表
-    } finally {
-      if (id === reqId.current) setIsLoading(false);
-    }
-  }, []);
+        signal,
+      );
+      if (res.code || !res.data) throw res;
+      const { list: rows, current, sts, pages } = res.data;
+      if (!signal.aborted) setTotalInfo(sts?.[0]);
+      return { list: (rows ?? []).filter((el) => el.orderInfo.length > 0), noMore: current >= pages };
+    },
+  });
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- 筛选条件变化时重新拉第一页
-    void fetchPage(1, query);
-  }, [query, fetchPage]);
-
-  const dateLabel = dateRangeLabel(startTime, endTime, options);
-
-  const openFilter = () => {
-    setStartTime(query.time[0]);
-    setEndTime(query.time[1]);
-    setVisible(true);
-  };
-
-  const closeFilter = () => {
-    setVisible(false);
-    setShowSelect(false);
-    setCurStateTxt(undefined);
-  };
-
-  const handleSearch = () => {
-    setVisible(false);
-    setQuery({ time: [startTime, endTime], status: statusItem });
-  };
-
-  const handleReset = () => {
-    setStatusItem(undefined);
-    setCurStateTxt(undefined);
-    setStartTime(options[0].time[0]);
-    setEndTime(options[0].time[1]);
-    setShowSelect(false);
-    setShowState(false);
-  };
-
-  const pa = totalInfo?.pa;
   return (
     <div className={styles.settleCon}>
-      <div className={styles.countAreaWrap}>
-        <div className={styles.countArea}>
-          <span className={styles.countSide}>
-            <span className={styles.countItem}>
-              <p>TỔNG ĐƠN</p>
-              <p>{totalInfo?.ct ?? 0} VÉ</p>
-            </span>
-            <span className={styles.countItem}>
-              <p>TIỀN CƯỢC</p>
-              <p>{formatFloat(totalInfo?.sa ?? 0)}</p>
-            </span>
-            <span className={styles.countItem}>
-              <p>
-                <i className={styles.win}>THẮNG</i>/<i className={styles.lose}>THUA</i>
-              </p>
-              <p style={{ color: pa !== undefined && pa > 0 ? "#00B31D" : pa === 0 ? undefined : "#D40000" }}>{formatFloat(pa ?? 0)}</p>
-            </span>
-          </span>
-          <FilterIcon className={styles.calendar} onClick={openFilter} />
-        </div>
-      </div>
+      <Summary totalInfo={totalInfo} onFilter={() => setFilterOpen(true)} />
 
-      <CenterAlert className={styles.selectPopup} visible={visible} onClose={closeFilter}>
-        <div className={styles.myContent}>
-          <p className={styles.title}>Hệ thống hỗ trợ kiểm tra lịch sử cược đến 60 ngày</p>
-          <p className={styles.subTitle}>Thời gian đặt cược</p>
-          <div className={`${styles.content} ${showSelect ? styles.contentActive : ""}`} style={{ marginBottom: 0 }}>
-            <div className={styles.contentItem} onClick={() => setShowSelect((v) => !v)}>
-              <span>{dateLabel ?? "Vui lòng chọn"}</span>
-              <img className={`${styles.icon} ${showSelect ? styles.upIcon : ""}`} src={downArrow.src} alt="" />
-            </div>
-            {showSelect && (
-              <div className={styles.selectArea}>
-                {options.map((el) => (
-                  <span
-                    key={el.id}
-                    className={`${styles.selectItem} ${dateLabel === el.txt ? styles.select : ""}`}
-                    onClick={() => {
-                      setStartTime(el.time[0]);
-                      setEndTime(el.time[1]);
-                    }}
-                  >
-                    {el.txt}
-                  </span>
-                ))}
-                <div className={styles.selectTime}>
-                  <div className={styles.selecTimeItem} onClick={() => setStartPicker(true)}>
-                    {formatDay(startTime)}
-                  </div>
-                  <div className={styles.selecTimeLine}>-</div>
-                  <div className={styles.selecTimeItem} onClick={() => setEndPicker(true)}>
-                    {formatDay(endTime)}
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-          <p className={styles.subTitle}>Trạng thái đơn cược</p>
-          <div className={styles.content}>
-            <div className={styles.contentItem} onClick={() => setShowState((v) => !v)}>
-              <span>{curStateTxt ?? "Vui lòng chọn"}</span>
-              <img className={`${styles.icon} ${showState ? styles.upIcon : ""}`} src={downArrow.src} alt="" />
-            </div>
-            {showState && (
-              <span className={styles.dataPanel} style={{ height: h5px(254) }}>
-                <ul className={styles.gameNames}>
-                  {BET_STATUS_CONFIG.map((el) => (
-                    <li
-                      className={styles.nameItem}
-                      key={String(el.value)}
-                      onClick={() => {
-                        setStatusItem(el.value);
-                        setCurStateTxt(el.label);
-                        setShowState(false);
-                      }}
-                    >
-                      {el.label}
-                    </li>
-                  ))}
-                </ul>
-              </span>
-            )}
-          </div>
-          <span className={styles.footer}>
-            <SubmitButton text="XÁC NHẬN" onClick={handleSearch} />
-            <CancelButton text="ĐẶT LẠI" onClick={handleReset} />
-          </span>
-        </div>
+      <CenterAlert className={styles.selectPopup} visible={filterOpen} onClose={() => setFilterOpen(false)}>
+        <FilterPanel
+          query={query}
+          options={options}
+          onSubmit={(q) => {
+            setFilterOpen(false);
+            setQuery(q);
+          }}
+        />
       </CenterAlert>
-      <DatePicker
-        title="Chọn thời gian"
-        max={new Date()}
-        min={twoMonthsAgo()}
-        value={startTime}
-        visible={startPicker}
-        onClose={() => setStartPicker(false)}
-        onConfirm={(date) => setStartTime(date.getTime())}
-      />
-      <DatePicker
-        title="Chọn thời gian"
-        max={new Date()}
-        min={new Date(new Date(startTime).setHours(0, 0, 0, 0))}
-        value={endTime}
-        visible={endPicker}
-        onClose={() => setEndPicker(false)}
-        onConfirm={(date) => setEndTime(new Date(date).setHours(23, 59, 59, 999))}
-      />
 
-      {isLoading && (
+      {loading && list.length === 0 && (
         <div className={styles.loading}>
           <Spin />
         </div>
       )}
-      {list.length > 0 ? (
-        <>
+      {empty ? (
+        <NoData />
+      ) : (
+        <MatchResultDialog>
           <ul className={styles.listCon}>
             {list.map((row) => (row.seriesType === 0 ? <SettleSinglePanel key={row.orderNo} item={row} /> : <SettleCollusionPanel key={row.orderNo} item={row} />))}
           </ul>
           <span className={styles.loadMore}>
-            <LoadMore hasMore={current < totalPage} loadMore={() => fetchPage(current + 1, query)} />
+            <ListFooter ref={sentinel} noMore={noMore} error={error} onRetry={retry} />
           </span>
-        </>
-      ) : (
-        <NoData />
+        </MatchResultDialog>
       )}
     </div>
   );

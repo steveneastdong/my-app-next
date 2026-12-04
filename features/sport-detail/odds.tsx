@@ -11,9 +11,9 @@ import lockSvg from "@/assets/h5/sports/svg/lock.svg";
 import upArrowSvg from "@/assets/h5/sports/svg/up_arrow.svg";
 import upArrowActiveSvg from "@/assets/h5/sports/svg/up_arrow_active.svg";
 import { useAddBet, useIsSelected } from "@/features/betting/add-bet";
-import { COMPANY_LOGO } from "@/features/sports/constants";
+import { COMPANY_LOGO } from "@/features/sports/core/constants";
 import { useHydrated } from "@/lib/h5/hooks";
-import { formatBeginTime } from "@/features/sports/utils";
+import { formatBeginTime } from "@/features/sports/core/utils";
 import { useSession } from "@/lib/h5/session";
 import {
   getMarketTags,

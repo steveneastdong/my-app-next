@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { DetailLoading, DetailView } from "@/features/sport-detail/detail-view";
 import { getFbApiUrl, getMatchDetailInitial } from "@/features/sport-detail/server";
 import { getShellData } from "@/features/shell/server";
-import { getSportsLanguage } from "@/features/sports/server";
+import { getSportsLanguage } from "@/features/sports/core/server";
 
 export const metadata: Metadata = { title: "Thể Thao - 2Q" };
 

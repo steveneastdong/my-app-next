@@ -4,7 +4,7 @@ import { useState } from "react";
 import refreshImg from "@/assets/h5/sports/img/SportsList/refresh.png";
 import { EventNotify } from "./event-notify";
 import { Settled } from "./settled";
-import { useUnsettledCount } from "./store";
+import { useNotesStore, useUnsettledCount } from "./store";
 import { Unsettled } from "./unsettled";
 import styles from "./sports-notes.module.scss";
 
@@ -13,13 +13,12 @@ export function SportsNotes() {
   const count = useUnsettledCount();
   const [index, setIndex] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
-  // 点刷新图标时立即重新拉一次未结算列表（h5 只转圈，列表靠 5 秒轮询）
-  const [refreshKey, setRefreshKey] = useState(0);
 
+  // 点刷新图标时立即重新拉一次未结算列表（h5 只转圈，列表靠 5 秒轮询）
   const refresh = () => {
     if (refreshing) return;
     setRefreshing(true);
-    setRefreshKey((k) => k + 1);
+    useNotesStore.getState().refresh();
     setTimeout(() => setRefreshing(false), 2000);
   };
 
@@ -48,7 +47,7 @@ export function SportsNotes() {
           <EventNotify />
         </div>
       </div>
-      <div className={styles.settleCon}>{index === 1 ? <Settled /> : <Unsettled refreshKey={refreshKey} />}</div>
+      <div className={styles.settleCon}>{index === 1 ? <Settled /> : <Unsettled />}</div>
     </>
   );
 }

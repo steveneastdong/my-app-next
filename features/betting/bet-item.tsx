@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import orderTipImg from "@/assets/h5/sports/img/order-item-tip.png";
 import deleteTrashImg from "@/assets/h5/sports/img/SportsList/deleteTrash.png";
-import { showByMatchStatus } from "@/features/sports/constants";
-import { getCurrentSc } from "@/features/sports/utils";
+import { showByMatchStatus } from "@/features/sports/core/constants";
+import { getCurrentSc } from "@/features/sports/core/utils";
 import { NumKeyBoard } from "./num-keyboard";
 import { ODDS_TYPE_NAME, secToTime, typeTitle, winAmount } from "./odds";
 import type { BetLanguage } from "./server";

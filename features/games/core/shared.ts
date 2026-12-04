@@ -1,5 +1,6 @@
 import { apiRequest } from "@/lib/h5/api-request";
 import type { Pagination } from "@/lib/h5/types";
+import type { Page } from "@/lib/h5/use-paged-list";
 import type { BannerItem, GameCategory, GameItem, GameMenu, GameSupplier } from "./types";
 
 /**
@@ -27,7 +28,7 @@ export const gameRequests = {
 };
 
 /** 一页列表数据 */
-export type Page<T> = { list: T[]; noMore: boolean };
+export type { Page };
 
 export const toGamePage = (data: Pagination<GameItem> | null | undefined): Page<GameItem> => ({
   list: data?.list ?? [],

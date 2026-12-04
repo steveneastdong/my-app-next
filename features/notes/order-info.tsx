@@ -1,16 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import defaultSport from "@/assets/h5/common/img/defaultSport.png";
 import { useHydrated } from "@/lib/h5/hooks";
-import { showByMatchStatus, sportImg } from "@/features/sports/constants";
-import { formatBeginTime } from "@/features/sports/utils";
+import { COUNTDOWN_SIDS, showByMatchStatus, sportImg } from "@/features/sports/core/constants";
+import { formatBeginTime } from "@/features/sports/core/utils";
+import { useMatchClock } from "@/features/sports/match/match-timer";
 import { useMatchPeriodNames, usePeriodName } from "./language";
 import type { OrderInfo } from "./types";
 import { formatDate, MARKET_TYPE, matchTitle, PLATE } from "./utils";
 import styles from "./order-info.module.scss";
-
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /** 滚球注单的比赛阶段 + 走表时间，对应 h5 InfoItem 里的 RollingInfo（useMatchTimer） */
 function RollingInfo({ item }: { item: OrderInfo }) {
@@ -18,25 +16,9 @@ function RollingInfo({ item }: { item: OrderInfo }) {
   const hydrated = useHydrated();
   const { play } = showByMatchStatus(item.matchStatus);
   const mc = item.mc;
-  const second = mc?.s;
-  const countDown = [2, 3, 178, 6].includes(item.sportId);
-  const running = !!(play && second && mc?.r);
-  const key = `${second}-${mc?.pe}-${mc?.r}`;
-  const [tick, setTick] = useState({ key: "", elapsed: 0 });
-  const elapsed = tick.key === key ? tick.elapsed : 0;
-
-  useEffect(() => {
-    if (!running) return;
-    const timer = setInterval(() => setTick((t) => (t.key === key ? { key, elapsed: t.elapsed + 1 } : { key, elapsed: 1 })), 1000);
-    return () => clearInterval(timer);
-  }, [running, key]);
+  const time = useMatchClock({ second: mc?.s, pe: mc?.pe, running: !!(play && mc?.s && mc?.r), countDown: COUNTDOWN_SIDS.includes(item.sportId) });
 
   if (!play) return <span>{hydrated ? formatBeginTime(item.matchTime) : ""}</span>;
-  let time = "";
-  if (second != null && !Number.isNaN(second)) {
-    const total = countDown ? Math.max(0, second - elapsed) : second + elapsed;
-    time = `${pad(Math.floor(total / 60))}:${pad(total % 60)}`;
-  }
   return (
     <>
       <span>{(mc?.pe != null && periods?.[mc.pe]) || ""}</span>

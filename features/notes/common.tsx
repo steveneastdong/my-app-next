@@ -1,7 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import Link from "next/link";
+import { useEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode, type Ref } from "react";
 import { createPortal } from "react-dom";
 import toast from "react-hot-toast";
 import closeImg from "@/assets/h5/sports/notes/close.png";
@@ -48,6 +48,15 @@ export function SubmitButton({
   );
 }
 
+/** 外观同 SubmitButton 的站内链接（可预取目标页） */
+export function LinkButton({ href, text, width }: { href: string; text: ReactNode; width?: number }) {
+  return (
+    <Link href={href} className={`${styles.submitButton} ${styles.linkButton}`} style={sizeStyle(width)}>
+      {text}
+    </Link>
+  );
+}
+
 /** 浅蓝次按钮，对应 h5 components/CancelButton */
 export function CancelButton({ text, onClick, disabled, width, height }: { text: ReactNode; onClick?: () => void; disabled?: boolean; width?: number; height?: number }) {
   return (
@@ -76,12 +85,11 @@ export function CenterAlert({ visible, onClose, className = "", children }: { vi
 
 /** 暂无注单，对应 h5 notes/component/sports/noData */
 export function NoData() {
-  const router = useRouter();
   return (
     <div className={styles.noData}>
       <img src={warningImg.src} alt="warning" />
       <p className={styles.txt}>Chưa có đơn cược nào </p>
-      <SubmitButton text="CƯỢC NGAY" width={300} onClick={() => router.push("/sports")} />
+      <LinkButton href="/sports" text="CƯỢC NGAY" width={300} />
     </div>
   );
 }
@@ -105,35 +113,22 @@ export function CopyText({ title, content, showTxt }: { title?: string; content:
 }
 
 /**
- * 滚动到底自动加载下一页，对应 h5 antd-mobile InfiniteScroll + InfiniteScrollContent。
- * loadMore 返回 Promise，加载中不会重复触发
+ * 列表底部：加载中 / 没有更多 / 加载失败（点“Thử lại”重试），对应 h5 antd-mobile InfiniteScrollContent。
+ * ref 挂在这一行上，作为滚到底加载下一页的哨兵（usePagedList 的 sentinel）
  */
-export function LoadMore({ hasMore, loadMore }: { hasMore: boolean; loadMore: () => Promise<unknown> }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const loading = useRef(false);
-  const latest = useRef(loadMore);
-  useEffect(() => {
-    latest.current = loadMore;
-  });
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !hasMore) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0]?.isIntersecting || loading.current) return;
-        loading.current = true;
-        latest.current().finally(() => (loading.current = false));
-      },
-      { rootMargin: "250px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [hasMore]);
-
+export function ListFooter({ ref, noMore, error, onRetry }: { ref?: Ref<HTMLDivElement>; noMore: boolean; error?: boolean; onRetry?: () => void }) {
   return (
     <div ref={ref} className={styles.loadMore}>
-      {hasMore ? (
+      {error ? (
+        <>
+          <span>Tải dữ liệu thất bại</span>
+          <a className={styles.retry} onClick={onRetry}>
+            Thử lại
+          </a>
+        </>
+      ) : noMore ? (
+        <span>--- Không còn thông tin nào khác ---</span>
+      ) : (
         <>
           <span>đang tải</span>
           <span className={styles.dots}>
@@ -142,9 +137,40 @@ export function LoadMore({ hasMore, loadMore }: { hasMore: boolean; loadMore: ()
             <i />
           </span>
         </>
-      ) : (
-        <span>--- Không còn thông tin nào khác ---</span>
       )}
     </div>
   );
+}
+
+/**
+ * 滚动到底时调用 loadMore（用于未结算列表：加大条数重新拉取）。
+ * loadMore 返回 Promise，加载中不会重复触发；version（如已加载条数）变化时重新观察，底部仍在视口内（内容不满一屏）时继续加载
+ */
+export function LoadMore({ hasMore, loadMore, version }: { hasMore: boolean; loadMore: () => Promise<unknown>; version: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const latest = useRef(loadMore);
+  useEffect(() => {
+    latest.current = loadMore;
+  });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !hasMore) return;
+    let loading = false;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting || loading) return;
+        loading = true;
+        latest
+          .current()
+          .catch(() => {})
+          .finally(() => (loading = false));
+      },
+      { rootMargin: "250px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasMore, version]);
+
+  return <ListFooter ref={ref} noMore={!hasMore} />;
 }

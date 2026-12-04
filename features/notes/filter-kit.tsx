@@ -73,6 +73,74 @@ export function WinLost({ className, winLost }: { className?: string; winLost?: 
   );
 }
 
+// ---- 筛选弹窗里的时间选择，已结算 / 游戏注单共用 ----
+
+type TimeOption = { id: number; txt: string; time: [number, number] };
+
+/**
+ * 筛选弹窗里待确认的起止时间（弹窗打开时挂载，用当前查询条件初始化）。
+ * label 为下拉框里显示的文字（快捷项名或日期区间）
+ */
+export function useDraftRange(initial: [number, number], options: TimeOption[]) {
+  const [[start, end], setRange] = useState(initial);
+  return {
+    start,
+    end,
+    label: dateRangeLabel(start, end, options),
+    setRange,
+    setStart: (t: number) => setRange(([, e]) => [t, e]),
+    setEnd: (t: number) => setRange(([s]) => [s, t]),
+  };
+}
+
+/**
+ * 起止日期两格 + 各自的日期滚轮（开始日期最早两个月前；结束日期取当天 23:59:59，最早 endMin）。
+ * 两个页面的弹窗样式不同，classes 传各自页面里同名的 selectTime / selecTimeItem / selecTimeLine
+ */
+export function DateRangeInputs({
+  range,
+  endMin,
+  classes,
+}: {
+  range: ReturnType<typeof useDraftRange>;
+  endMin: Date;
+  classes: { readonly [key: string]: string };
+}) {
+  const [picker, setPicker] = useState<"start" | "end" | null>(null);
+  const close = () => setPicker(null);
+  return (
+    <>
+      <div className={classes.selectTime}>
+        <div className={classes.selecTimeItem} onClick={() => setPicker("start")}>
+          {formatDay(range.start)}
+        </div>
+        <div className={classes.selecTimeLine}>-</div>
+        <div className={classes.selecTimeItem} onClick={() => setPicker("end")}>
+          {formatDay(range.end)}
+        </div>
+      </div>
+      <DatePicker
+        title="Chọn thời gian"
+        max={new Date()}
+        min={twoMonthsAgo()}
+        value={range.start}
+        visible={picker === "start"}
+        onClose={close}
+        onConfirm={(date) => range.setStart(date.getTime())}
+      />
+      <DatePicker
+        title="Chọn thời gian"
+        max={new Date()}
+        min={endMin}
+        value={range.end}
+        visible={picker === "end"}
+        onClose={close}
+        onConfirm={(date) => range.setEnd(new Date(date).setHours(23, 59, 59, 999))}
+      />
+    </>
+  );
+}
+
 // ---- 日期滚轮，对应 antd-mobile DatePicker（年 / 月 / 日三列） ----
 
 /** antd 选项高度 34px（真实像素） */

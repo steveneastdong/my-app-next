@@ -10,7 +10,7 @@ import { Pinned } from "./pinned";
 import type { Page } from "../core/shared";
 import type { GameItem } from "../core/types";
 import { useGameEntry } from "../play/use-game-entry";
-import { usePagedList } from "./use-paged-list";
+import { usePagedList } from "@/lib/h5/use-paged-list";
 import styles from "./game-list.module.scss";
 
 export function GameList({ initial, initialHot }: { initial: Page<GameItem> | null; initialHot: GameItem[] | null }) {

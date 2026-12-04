@@ -32,12 +32,11 @@ import {
   THREE_COL,
   TITLE_FIRST,
   TITLE_SECOND,
-} from "./constants";
-import { useToggleSubscribe } from "./hooks";
-import { LockCell, MatchTimer, OddsButton, type OddsClasses } from "./odds-cell";
-import { useSports } from "./store";
-import type { Market, MarketGroup, MatchItem } from "./types";
-import { getCurrentSc } from "./utils";
+} from "../core/constants";
+import { useToggleSubscribe } from "../match/subscribe";
+import { lockSrc, MatchTimer, OddsValue, useOddsButton, type OddsTarget } from "../match/odds-cell";
+import type { Market, MarketGroup, MatchItem } from "../core/types";
+import { getCurrentSc } from "../core/utils";
 
 /** 联赛名条 + 展开收起箭头，对应 h5 Lists/ItemHeader */
 export function ItemHeader({ item, expanded }: { item: MatchItem; expanded: boolean }) {
@@ -94,21 +93,33 @@ function OddsSlider({ slides, perView }: { slides: ReactNode[]; perView: number 
 
 type OddsColumn = Omit<MarketGroup, "mty" | "pe"> & { mty?: number; pe?: number; nm: string; mks: Market[] };
 
-const ODDS_CLASSES: OddsClasses = {
-  cell: "card-item odds",
-  selected: "isSelected",
-  content: "odds-item-content",
-  name: "odds-title",
-  number: "odds-number",
-  up: "odds-number-up",
-  down: "odds-number-down",
-  lock: "lock-status",
-  arrow: "change-arrow",
-};
+/** 列表里可投注的赔率格子：已加入投注单的高亮，赔率变化时数字变色并显示箭头 */
+function ListOddsCell(target: OddsTarget) {
+  const { selected, trend, onClick } = useOddsButton(target);
+  const trendClass = trend > 0 ? " odds-number-up" : trend < 0 ? " odds-number-down" : "";
+  return (
+    <div className={selected ? "card-item odds isSelected" : "card-item odds"} onClick={onClick}>
+      <div className="odds-item-content">
+        <span className="odds-title">{target.op.nm}</span>
+        <span className={`odds-number${trendClass}`}>
+          <OddsValue op={target.op} trend={trend} lockClass="lock-status" arrowClass="change-arrow" />
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** 列表里锁盘的格子 */
+function ListLockCell() {
+  return (
+    <div className="card-item odds">
+      <img className="lock-status" src={lockSrc} alt="" />
+    </div>
+  );
+}
 
 /** 一列玩法（标题 + 两到三个赔率），对应 h5 RenderOp */
-function RenderOp({ item, group }: { item: MatchItem; group: OddsColumn }) {
-  const type = useSports((s) => s.query.type);
+function RenderOp({ item, group, type }: { item: MatchItem; group: OddsColumn; type: number }) {
   const market = group.mks[0];
   return (
     <div className="item-content-right-item">
@@ -116,9 +127,9 @@ function RenderOp({ item, group }: { item: MatchItem; group: OddsColumn }) {
       <div className={`card-item-list${market?.op.length === 3 ? " card-item-list-three" : ""}`}>
         {market?.op.map((op, idx) =>
           market.ss == 1 && group.mty != null ? (
-            <OddsButton key={idx} match={item} group={group as MarketGroup} market={market} op={op} type={type} classes={ODDS_CLASSES} />
+            <ListOddsCell key={idx} match={item} group={group as MarketGroup} market={market} op={op} type={type} />
           ) : (
-            <LockCell key={idx} classes={ODDS_CLASSES} />
+            <ListLockCell key={idx} />
           ),
         )}
       </div>
@@ -129,7 +140,7 @@ function RenderOp({ item, group }: { item: MatchItem; group: OddsColumn }) {
 const EMPTY_MKS: Market[] = [{ ss: 0, op: [{}, {}] }];
 
 /** 赔率区：让球 / 大小（足球、篮球再加独赢，足球再加角球），对应 h5 RenderOpWrap */
-function RenderOpWrap({ item }: { item: MatchItem }) {
+function RenderOpWrap({ item, type }: { item: MatchItem; type: number }) {
   const columns = useMemo(() => {
     const options = sportOptions(item.sid, item.mc?.pe);
     const find = (mtys: number[]) => item.mg.find((g) => options.includes(g.pe) && mtys.includes(g.mty));
@@ -150,11 +161,11 @@ function RenderOpWrap({ item }: { item: MatchItem }) {
       ? [columns.slice(0, 2), columns.slice(2, 4)].map((pair, i) => (
           <>
             {pair.map((g, j) => (
-              <RenderOp key={`${g.mty}-${g.pe}-${i}-${j}`} item={item} group={g} />
+              <RenderOp key={`${g.mty}-${g.pe}-${i}-${j}`} item={item} group={g} type={type} />
             ))}
           </>
         ))
-      : columns.map((g, i) => <RenderOp key={`${g.mty}-${g.pe}-${i}`} item={item} group={g} />);
+      : columns.map((g, i) => <RenderOp key={`${g.mty}-${g.pe}-${i}`} item={item} group={g} type={type} />);
 
   return (
     <div className="item-content-right-item-odds">
@@ -259,10 +270,11 @@ function BottomArea({ item, sportId }: { item: MatchItem; sportId: number | null
   );
 }
 
-/** 一场赛事的卡片内容，对应 h5 Lists/ItemContent */
-export function ItemContent({ item, onDetail }: { item: MatchItem; onDetail: () => void }) {
-  const type = useSports((s) => s.query.type);
-  const sportId = useSports((s) => s.query.sportId);
+/**
+ * 一场赛事的卡片内容，对应 h5 Lists/ItemContent。
+ * type、sportId 由列表传入（列表行按数据是否变化跳过渲染，这里不再单独订阅 store）
+ */
+export function ItemContent({ item, type, sportId, onDetail }: { item: MatchItem; type: number; sportId: number | null; onDetail: () => void }) {
   const toggleSubscribe = useToggleSubscribe();
   const elementShow = showByMatchStatus(item.matchStatus);
 
@@ -324,7 +336,7 @@ export function ItemContent({ item, onDetail }: { item: MatchItem; onDetail: () 
             </div>
           </div>
           <div className="render-op-wrap">
-            <RenderOpWrap item={item} />
+            <RenderOpWrap item={item} type={type} />
           </div>
         </div>
       </div>

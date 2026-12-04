@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { KeyPad, nextValue } from "@/features/betting/num-keyboard";
 import type { CashOutPrice, OrderList } from "./types";
 import { advanceSettlement, formatFloat, getOriginalInputAmount, rebate, returnCalculate, returnCrossWinAmount, singleWinAmount } from "./utils";
@@ -111,19 +111,19 @@ function AmountField({
 
 const ratio = (value: number, min: number, max: number) => Math.trunc((Math.max(0, value - min) / (max > min ? max - min : max)) * 100);
 
+/** 部分提前结算金额的初值：剩余全部投注额（不高于最低额时取最低额）；打开面板时父组件用它重置 */
+export function partialInitial(price: CashOutPrice, item: OrderList) {
+  const min = price.smis ?? 0;
+  const max = getOriginalInputAmount(item);
+  return max > min ? max : min;
+}
+
 /** 部分提前结算的金额，对应 h5 singlePanel/sliderInput：默认剩余全部投注额 */
 export function PartialSlider({ price, item, onChange }: { price: CashOutPrice; item: OrderList; onChange: (value: number) => void }) {
   const min = price.smis ?? 0;
   const max = getOriginalInputAmount(item);
   const [text, setText] = useState(String(max));
   const [percent, setPercent] = useState(100);
-
-  const mounted = useRef(false);
-  useEffect(() => {
-    if (mounted.current) return;
-    mounted.current = true;
-    if (max > min) onChange(max);
-  }, [max, min, onChange]);
 
   return (
     <AmountField
@@ -148,6 +148,21 @@ export function PartialSlider({ price, item, onChange }: { price: CashOutPrice; 
   );
 }
 
+/** 单关预约的初值：已有预约（最近一笔状态 4）时回填预约的金额，否则投注额取全部、返还取当前提前结算额 */
+export function reserveInitial(price: CashOutPrice, item: OrderList) {
+  const min = price.smis ?? 0;
+  const max = getOriginalInputAmount(item);
+  const booked = item.cashOutOrders?.at(-1);
+  if (booked?.orderStatus !== 4) return { bet: { text: String(max), percent: 100 }, ret: { text: advanceSettlement(item, price), percent: 0 } };
+  const betValue = Number(booked.cashOutAmount);
+  const returnMin = Number(advanceSettlement(item, price, betValue));
+  const returnMax = returnCalculate(betValue, item);
+  return {
+    bet: { text: String(booked.cashOutAmount), percent: max === min ? 100 : Math.trunc(((booked.cashOutAmount - min) * 100) / (max - min)) },
+    ret: { text: String(booked.expectPayoutAmount), percent: Math.trunc(((booked.expectPayoutAmount - returnMin) / (returnMax - returnMin)) * 100) },
+  };
+}
+
 /**
  * 单关预约提前结算：投注额 + 期望返还，对应 h5 singlePanel/reserveSliderInput。
  * 已有预约（最近一笔状态 4）时回填预约的金额；返还的范围随投注额变化
@@ -166,25 +181,11 @@ export function ReserveSlider({
   const booked = item.cashOutOrders?.at(-1);
   const isBooked = booked?.orderStatus === 4;
 
-  const [bet, setBet] = useState(() => ({
-    text: String(isBooked ? booked.cashOutAmount : max),
-    percent: isBooked ? (max === min ? 100 : Math.trunc(((booked.cashOutAmount - min) * 100) / (max - min))) : 100,
-  }));
+  const [bet, setBet] = useState(() => reserveInitial(price, item).bet);
   const betValue = Number(bet.text) || (isBooked ? booked.cashOutAmount : max);
   const returnMin = Number(advanceSettlement(item, price, betValue));
   const returnMax = returnCalculate(betValue, item);
-
-  const [ret, setRet] = useState(() => {
-    if (!isBooked) return { text: advanceSettlement(item, price), percent: 0 };
-    return { text: String(booked.expectPayoutAmount), percent: Math.trunc(((booked.expectPayoutAmount - returnMin) / (returnMax - returnMin)) * 100) };
-  });
-
-  const mounted = useRef(false);
-  useEffect(() => {
-    if (mounted.current) return;
-    mounted.current = true;
-    onChange(Number(bet.text), Number(ret.text));
-  }, [bet.text, ret.text, onChange]);
+  const [ret, setRet] = useState(() => reserveInitial(price, item).ret);
 
   /** 投注额变了：返还按单位返还重算，返还滑块归零 */
   const setBetValue = (text: string, percent: number) => {
@@ -242,23 +243,21 @@ function crossWinAmount(order: OrderList) {
   return formatFloat(total - order.betAmount);
 }
 
+/** 串关预约期望返还的初值：已有预约时回填，否则取最大可返还 */
+export function parlayInitial(price: CashOutPrice, order: OrderList) {
+  const min = Number(advanceSettlement(order, price));
+  const max = Number(formatFloat(returnCrossWinAmount(order)));
+  const booked = order.cashOutOrders?.at(-1);
+  return booked?.orderStatus === 4
+    ? { text: String(booked.expectPayoutAmount), percent: Math.round(((booked.expectPayoutAmount - min) / (max - min)) * 100) }
+    : { text: String(max), percent: 100 };
+}
+
 /** 串关预约提前结算：只能设期望返还，对应 h5 collusionPanel/collusionSliderInput */
 export function ParlaySlider({ price, order, onChange }: { price: CashOutPrice; order: OrderList; onChange: (payout: number) => void }) {
   const min = Number(advanceSettlement(order, price));
   const max = Number(formatFloat(returnCrossWinAmount(order)));
-  const booked = order.cashOutOrders?.at(-1);
-  const [state, setState] = useState(() =>
-    booked?.orderStatus === 4
-      ? { text: String(booked.expectPayoutAmount), percent: Math.round(((booked.expectPayoutAmount - min) / (max - min)) * 100) }
-      : { text: String(max), percent: 100 },
-  );
-
-  const mounted = useRef(false);
-  useEffect(() => {
-    if (mounted.current) return;
-    mounted.current = true;
-    onChange(Number(state.text));
-  }, [state.text, onChange]);
+  const [state, setState] = useState(() => parlayInitial(price, order));
 
   return (
     <div className={styles.reserveCon}>

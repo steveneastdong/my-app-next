@@ -3,11 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import backIcon from "@/assets/h5/sports/svg/lef-back-page.svg";
 import { useSession } from "@/lib/h5/session";
-import { getOnSaleLeagues } from "./api";
-import { PlayType } from "./constants";
+import { getOnSaleLeagues } from "../core/api";
+import { PlayType } from "../core/constants";
 import { groupByFirstChar, ScrollChar, SearchInput, useLetterIndex } from "./letter-index";
-import { useSports } from "./store";
-import type { OnSaleLeague } from "./types";
+import { useSports } from "../core/store";
+import type { OnSaleLeague } from "../core/types";
 import styles from "./leagues-filter.module.scss";
 
 /** 联赛筛选弹窗（右侧滑入），对应 h5 components/LeaguesFilter */
@@ -41,8 +41,9 @@ function LeaguesPopup({ items, selected, onChange, onClose }: { items: OnSaleLea
   const lastHeight = lastGroup ? 34 * lastGroup.list.length : 0;
   const paddingBottom = !lastGroup || lastHeight > containerHeight ? 100 : containerHeight - lastHeight - 50;
 
-  const allIds = filterItems.map((el) => el.leagueId);
-  const selectedFinal = selectedCache.filter((id) => allIds.includes(id));
+  const selectedSet = useMemo(() => new Set(selectedCache), [selectedCache]);
+  const visibleIds = useMemo(() => new Set(filterItems.map((el) => el.leagueId)), [filterItems]);
+  const selectedFinal = selectedCache.filter((id) => visibleIds.has(id));
   const isAllChecked = selectedFinal.length === filterItems.length;
 
   return (
@@ -75,7 +76,7 @@ function LeaguesPopup({ items, selected, onChange, onClose }: { items: OnSaleLea
                 </div>
                 <div className={styles.list}>
                   {group.list.map((el) => {
-                    const isSelected = selectedCache.includes(el.leagueId);
+                    const isSelected = selectedSet.has(el.leagueId);
                     return (
                       <a
                         key={el.leagueId}
@@ -100,7 +101,7 @@ function LeaguesPopup({ items, selected, onChange, onClose }: { items: OnSaleLea
                   <span className={styles.label}>Chọn tất cả</span>
                 </a>
                 <span className={styles.split} />
-                <a className={styles.inverse} onClick={() => setSelectedCache((prev) => filterItems.filter((el) => !prev.includes(el.leagueId)).map((el) => el.leagueId))}>
+                <a className={styles.inverse} onClick={() => setSelectedCache(filterItems.filter((el) => !selectedSet.has(el.leagueId)).map((el) => el.leagueId))}>
                   Chọn ngược lại
                 </a>
               </div>
@@ -143,8 +144,9 @@ export function LeagueFilter() {
   const sportId = useSports((s) => s.query.sportId);
   const beginTime = useSports((s) => s.query.beginTime);
   const endTime = useSports((s) => s.query.endTime);
+  // 已选联赛只存在 store 里（为空表示全部），弹窗打开时据此初始化
+  const leagueIds = useSports((s) => s.query.leagueIds);
   const [list, setList] = useState<OnSaleLeague[]>([]);
-  const [selected, setSelected] = useState<number[]>([]);
 
   useEffect(() => {
     // 等登录态读完，避免登录用户水合时先按未登录请求一次
@@ -155,7 +157,6 @@ export function LeagueFilter() {
         if (cancelled) return;
         const data = !res.code && res.data ? res.data : [];
         setList(data);
-        setSelected(data.map((el) => el.leagueId));
         setLeaguesTotal(data.length);
       })
       .catch(() => !cancelled && setList([]));
@@ -168,11 +169,8 @@ export function LeagueFilter() {
   return (
     <LeaguesPopup
       items={list}
-      selected={selected}
-      onChange={(v) => {
-        setSelected(v);
-        setLeagueIds(v);
-      }}
+      selected={leagueIds}
+      onChange={setLeagueIds}
       onClose={() => setOpen(false)}
     />
   );

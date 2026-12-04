@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, use, useState, type ReactNode } from "react";
 import { createStore, useStore, type StoreApi } from "zustand";
 import { DEFAULT_QUERY } from "./constants";
 import { pickSportId } from "./shared";
@@ -41,6 +41,7 @@ export interface SportsActions {
   setLeagueIds: (leagueIds: number[]) => void;
   setOrderBy: (orderBy: 0 | 1) => void;
   setMatchData: (update: (prev: MatchData) => MatchData) => void;
+  /** 更新统计；当前运动在该分类下已经没有赛事时，顺便切到排序最靠前的有赛事的运动 */
   setStatistics: (s: Statistics) => void;
   toggleShowAll: () => void;
   refetchNow: () => void;
@@ -53,7 +54,7 @@ export type SportsStore = SportsState & SportsActions;
 /** 换分类、换运动时一并清空的筛选 */
 const RESET_FILTERS = { beginTime: null, endTime: null, leagueIds: [] } satisfies Partial<MatchQuery>;
 
-function createSportsStore(init: Partial<SportsState>) {
+export function createSportsStore(init: Partial<SportsState>) {
   return createStore<SportsStore>()((set) => {
     const patchQuery = (patch: Partial<MatchQuery>) => set((s) => ({ query: { ...s.query, ...patch } }));
 
@@ -79,7 +80,12 @@ function createSportsStore(init: Partial<SportsState>) {
       setLeagueIds: (leagueIds) => patchQuery({ leagueIds }),
       setOrderBy: (orderBy) => patchQuery({ orderBy }),
       setMatchData: (update) => set((s) => ({ matchData: update(s.matchData) })),
-      setStatistics: (statistics) => set({ statistics }),
+      setStatistics: (statistics) =>
+        set((s) => {
+          const { sportId, type } = s.query;
+          const next = sportId ? pickSportId(statistics, type, sportId) : sportId;
+          return next === sportId ? { statistics } : { statistics, query: { ...s.query, ...RESET_FILTERS, sportId: next, sportIds: [] } };
+        }),
       toggleShowAll: () => set((s) => ({ showAll: !s.showAll })),
       refetchNow: () => set((s) => ({ refetchSeq: s.refetchSeq + 1 })),
       setLeaguesTotal: (leaguesTotal) => set({ leaguesTotal }),
@@ -92,11 +98,11 @@ const SportsContext = createContext<StoreApi<SportsStore> | null>(null);
 
 export function SportsStoreProvider({ init, children }: { init: Partial<SportsState>; children: ReactNode }) {
   const [store] = useState(() => createSportsStore(init));
-  return <SportsContext.Provider value={store}>{children}</SportsContext.Provider>;
+  return <SportsContext value={store}>{children}</SportsContext>;
 }
 
 export function useSports<T>(selector: (s: SportsStore) => T): T {
-  const store = useContext(SportsContext);
+  const store = use(SportsContext);
   if (!store) throw new Error("useSports 必须在 SportsStoreProvider 内使用");
   return useStore(store, selector);
 }

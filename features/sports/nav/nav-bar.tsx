@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Activity, useEffect, useMemo, useRef, useState } from "react";
 import backLeft from "@/assets/h5/sports/img/back-left.png";
 import sportTypeSwitch from "@/assets/h5/sports/img/SportsList/sportTypeSwitch.png";
 import {
@@ -15,11 +15,10 @@ import {
   sportImgLarge,
   VIRTUAL_SPORTS_ORDER,
   type StatTab,
-} from "./constants";
-import { pickSportId } from "./shared";
-import { useSports } from "./store";
-import type { SportCount } from "./types";
-import { sportName } from "./utils";
+} from "../core/constants";
+import { useSports } from "../core/store";
+import type { SportCount } from "../core/types";
+import { sportName } from "../core/utils";
 
 type NavTab = StatTab & { total: number; ssl: SportCount[] };
 type SportEntry = { sid: number; c: number; mt?: number; img?: string; imgSmall?: string; children: SportEntry[] };
@@ -39,17 +38,105 @@ function useSportName() {
   return (sid?: number | null) => sportName(sports, sid);
 }
 
+/** 横向的运动列表，选中的居中显示并带上赛事数和运动名 */
+function SportStrip({ list, countOf }: { list: SportEntry[]; countOf: (el: SportEntry) => number | undefined }) {
+  const sportId = useSports((s) => s.query.sportId);
+  const selectSport = useSports((s) => s.selectSport);
+  const getSportName = useSportName();
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const activeIndex = list.findIndex((el) => el.sid === sportId);
+  useEffect(() => {
+    scrollChildToCenter(listRef.current, activeIndex);
+  }, [activeIndex]);
+
+  return (
+    <div className="tab-content" ref={listRef} role="tablist">
+      {list.map((el) => {
+        const isActive = sportId === el.sid;
+        return (
+          <div key={el.sid} className={`sport-item${isActive ? " active" : ""}`} onClick={() => selectSport(el.sid)}>
+            <img className="sport-img" src={el.img} alt="" />
+            {isActive && (
+              <span className="sport-title">
+                ({countOf(el)}){getSportName(el.sid)}
+              </span>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** 横向列表上显示的赛事数：没有赛事时显示 mt（与 h5 一致）；弹窗里只显示赛事数 */
+const countWithFallback = (el: SportEntry) => el.c || el.mt;
+const countOnly = (el: SportEntry) => el.c;
+
+/**
+ * “所有运动”弹窗：上面是同样的横向列表，下面是全部运动（没有赛事的置灰）；
+ * 虚拟体育、电竞点进去是第二级。关闭时不卸载（见 TabContent），再打开仍停在上次的那一级
+ */
+function AllSportsPopup({ strip, allList, onClose }: { strip: SportEntry[]; allList: AllSportEntry[]; onClose: () => void }) {
+  const sportId = useSports((s) => s.query.sportId);
+  const selectSport = useSports((s) => s.selectSport);
+  const selectSportGroup = useSports((s) => s.selectSportGroup);
+  const getSportName = useSportName();
+  const [secondSeries, setSecondSeries] = useState<AllSportEntry[] | null>(null);
+  const renderAll = secondSeries ?? allList;
+
+  const pick = (el: AllSportEntry) => {
+    if (!el.isActive) return;
+    if (el.sid === SportId.VirtualGroup || el.sid === SportId.EsportsGroup) {
+      setSecondSeries(el.children);
+      selectSportGroup(el.children.filter((c) => c.isActive).map((c) => c.sid));
+    } else {
+      selectSport(el.sid);
+    }
+    onClose();
+  };
+
+  return (
+    <>
+      <div className="adm-dropdown-popup-mask-fullpage" onClick={onClose} />
+      <div className="tab-content-wrap-popup">
+        <div className="tab-content-container">
+          <SportStrip list={strip} countOf={countOnly} />
+          <div className="dropdown-wrap-switch" onClick={onClose}>
+            <img className="tab-switch tab-switch-rotate" src={sportTypeSwitch.src} alt="" />
+          </div>
+        </div>
+
+        <div className="tab-content-all-sports">
+          <div className="all-sports-title">
+            {secondSeries && <img className="all-sports-title-backArrow" src={backLeft.src} alt="" onClick={() => setSecondSeries(null)} />}
+            <span>Mọi môn thể thao</span>
+          </div>
+          <div className="all-sports-list">
+            {renderAll.map((el) => (
+              <div
+                key={el.sid}
+                className={`all-sports-item${sportId === el.sid ? " active" : ""}${el.isActive ? "" : " disabled"}${el.children.length ? " isHasSenondSeries" : ""}`}
+                onClick={() => pick(el)}
+              >
+                <div className="all-sports-item-inner">
+                  <img className="all-sports-img" src={el.imgSmall} alt="" />
+                  <span className="all-sports-item-title">{getSportName(el.sid)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
 /** 某个大分类下的运动横向列表 + “所有运动”弹窗，对应 h5 NavBar 的 RenderContent */
 function TabContent({ item }: { item: NavTab }) {
   const sportId = useSports((s) => s.query.sportId);
   const type = useSports((s) => s.query.type);
-  const selectSport = useSports((s) => s.selectSport);
-  const selectSportGroup = useSports((s) => s.selectSportGroup);
-  const getSportName = useSportName();
   const [showFilter, setShowFilter] = useState(false);
-  const [step, setStep] = useState<1 | 2>(1);
-  const [secondSeries, setSecondSeries] = useState<AllSportEntry[]>([]);
-  const listRef = useRef<HTMLDivElement>(null);
 
   // 横向列表：常规体育按固定顺序，虚拟体育、电竞各自合并成一项
   const sslList = useMemo(() => {
@@ -78,11 +165,6 @@ function TabContent({ item }: { item: NavTab }) {
     return ALL_SPORTS.map((sid): AllSportEntry => ({ sid, img: sportImgLarge(sid), imgSmall: sportImg(sid), isActive: activeSids.has(sid), children: [] }));
   }, [item.ssl]);
 
-  const activeIndex = sslList.findIndex((el) => el.sid === sportId);
-  useEffect(() => {
-    scrollChildToCenter(listRef.current, activeIndex);
-  }, [activeIndex]);
-
   if (sslList.length === 0 && type === PlayType.Favorite) {
     return (
       <div className="tab-content-wrap">
@@ -96,82 +178,21 @@ function TabContent({ item }: { item: NavTab }) {
     );
   }
 
-  const renderSportItems = (withCountFallback: boolean) =>
-    sslList.map((el) => {
-      const isActive = sportId === el.sid;
-      return (
-        <div key={el.sid} className={`sport-item${isActive ? " active" : ""}`} onClick={() => selectSport(el.sid)}>
-          <img className="sport-img" src={el.img} alt="" />
-          {isActive && (
-            <span className="sport-title">
-              ({withCountFallback ? el.c || el.mt : el.c}){getSportName(el.sid)}
-            </span>
-          )}
-        </div>
-      );
-    });
-
-  const renderAll = step === 1 ? allList : secondSeries;
-
   return (
     <div className="tab-content-wrap">
       {sslList.length > 0 && (
         <>
-          <div className="tab-content" ref={listRef} role="tablist">
-            {renderSportItems(true)}
-          </div>
+          <SportStrip list={sslList} countOf={countWithFallback} />
           <div className="dropdown-wrap-switch" onClick={() => setShowFilter(!showFilter)}>
             <img className="tab-switch" style={{ visibility: showFilter ? "hidden" : "visible" }} src={sportTypeSwitch.src} alt="" />
           </div>
         </>
       )}
 
-      {showFilter && (
-        <>
-          <div className="adm-dropdown-popup-mask-fullpage" onClick={() => setShowFilter(false)} />
-          <div className="tab-content-wrap-popup">
-            <div className="tab-content-container">
-              <div className="tab-content" role="tablist">
-                {renderSportItems(false)}
-              </div>
-              <div className="dropdown-wrap-switch" onClick={() => setShowFilter(false)}>
-                <img className="tab-switch tab-switch-rotate" src={sportTypeSwitch.src} alt="" />
-              </div>
-            </div>
-
-            <div className="tab-content-all-sports">
-              <div className="all-sports-title">
-                {step === 2 && <img className="all-sports-title-backArrow" src={backLeft.src} alt="" onClick={() => setStep(1)} />}
-                <span>Mọi môn thể thao</span>
-              </div>
-              <div className="all-sports-list">
-                {renderAll.map((el) => (
-                  <div
-                    key={el.sid}
-                    className={`all-sports-item${sportId === el.sid ? " active" : ""}${el.isActive ? "" : " disabled"}${el.children.length ? " isHasSenondSeries" : ""}`}
-                    onClick={() => {
-                      if (!el.isActive) return;
-                      if (el.sid === SportId.VirtualGroup || el.sid === SportId.EsportsGroup) {
-                        setSecondSeries(el.children);
-                        setStep(2);
-                        selectSportGroup(el.children.filter((c) => c.isActive).map((c) => c.sid));
-                      } else {
-                        selectSport(el.sid);
-                      }
-                      setShowFilter(false);
-                    }}
-                  >
-                    <div className="all-sports-item-inner">
-                      <img className="all-sports-img" src={el.imgSmall} alt="" />
-                      <span className="all-sports-item-title">{getSportName(el.sid)}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </>
-      )}
+      {/* 关闭时隐藏而不卸载，保留弹窗里停在哪一级（与 h5 一致） */}
+      <Activity mode={showFilter ? "visible" : "hidden"}>
+        <AllSportsPopup strip={sslList} allList={allList} onClose={() => setShowFilter(false)} />
+      </Activity>
     </div>
   );
 }
@@ -180,9 +201,7 @@ function TabContent({ item }: { item: NavTab }) {
 export function NavBar() {
   const statistics = useSports((s) => s.statistics);
   const type = useSports((s) => s.query.type);
-  const sportId = useSports((s) => s.query.sportId);
   const selectType = useSports((s) => s.selectType);
-  const selectSport = useSports((s) => s.selectSport);
   const tabListRef = useRef<HTMLDivElement>(null);
 
   const tabs = useMemo<NavTab[]>(
@@ -193,13 +212,6 @@ export function NavBar() {
       }),
     [statistics],
   );
-
-  // 统计刷新后，当前运动在该分类下没有赛事了：切到排序最靠前的有赛事的运动（切换分类时 store 已经选好）
-  useEffect(() => {
-    if (!sportId) return;
-    const next = pickSportId(statistics, type, sportId);
-    if (next !== sportId) selectSport(next);
-  }, [statistics, sportId, type, selectSport]);
 
   const activeIndex = tabs.findIndex((el) => el.type === type);
   useEffect(() => {

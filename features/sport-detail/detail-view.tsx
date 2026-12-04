@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { usePolling } from "@/features/sports/polling";
-import type { SportsLanguage } from "@/features/sports/types";
+import { usePolling } from "@/features/sports/core/polling";
+import type { SportsLanguage } from "@/features/sports/core/types";
 import { fbApiUrl, getMatchDetail } from "./api";
 import { cacheOdds, OUTRIGHT_MATCH } from "./constants";
 import { DetailContext, type DetailContextValue, type MenuKey } from "./context";

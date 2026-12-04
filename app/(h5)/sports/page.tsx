@@ -6,7 +6,7 @@ import "swiper/css";
 import "swiper/css/scrollbar";
 import { getShellData } from "@/features/shell/server";
 import { WithHeader } from "@/features/shell/with-header";
-import { getSportsInitial, getSportsLanguage } from "@/features/sports/server";
+import { getSportsInitial, getSportsLanguage } from "@/features/sports/core/server";
 import { SportsFallback, SportsView } from "@/features/sports/sports-view";
 
 export const metadata: Metadata = { title: "Thể Thao - 2Q" };

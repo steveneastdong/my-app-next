@@ -8,8 +8,8 @@ import backImg from "@/assets/h5/sports/notes/back.svg";
 import moreImg from "@/assets/h5/sports/notes/more.svg";
 import settingImg from "@/assets/h5/sports/notes/setting.svg";
 import { useHydrated } from "@/lib/h5/hooks";
-import { sportImg } from "@/features/sports/constants";
-import { ParlaySlider, PartialSlider, ReserveSlider } from "./amount-slider";
+import { sportImg } from "@/features/sports/core/constants";
+import { ParlaySlider, parlayInitial, PartialSlider, partialInitial, ReserveSlider, reserveInitial } from "./amount-slider";
 import { CancelButton, CopyText, SubmitButton } from "./common";
 import { InfoItem, TeamInfoItem } from "./order-info";
 import { useNotesStore } from "./store";
@@ -39,15 +39,40 @@ function useReservePanel() {
   return [open, (next: boolean) => setOpenAt(next ? panelSeq : null)] as const;
 }
 
+/** 单关预约的初值（投注额、期望返还），与 ReserveSlider 挂载时显示的一致 */
+function appointInitial(price: CashOutPrice, item: OrderList) {
+  const { bet, ret } = reserveInitial(price, item);
+  return { pre: Number(bet.text), val: Number(ret.text), outOfRange: false };
+}
+
 /** 下单时间（与时区有关，水合后再显示） */
 function BetTime({ time, className }: { time: number; className: string }) {
   const hydrated = useHydrated();
   return <div className={className}>Thời gian đặt cược: {hydrated ? formatDate(time, true) : ""}</div>;
 }
 
-/** 提前结算按钮 + 设置按钮；处理中时显示“ĐANG XỬ LÝ”并禁用 */
-function CashOutBar({ pending, open, booked, text, disabled, onSettle, onToggle }: {
-  pending: boolean;
+/** 提前结算处理中：按钮显示“ĐANG XỬ LÝ”并禁用，设置按钮变灰 */
+function PendingCashOutBar({ open }: { open: boolean }) {
+  return (
+    <div className={styles.bottomContentSettle}>
+      <SubmitButton
+        className={styles.disSubmit}
+        text={
+          <div className={styles.disLabel}>
+            <img className={styles.waiting} src={tipWaiting.src} alt="" />
+            ĐANG XỬ LÝ
+          </div>
+        }
+      />
+      <div className={styles.bottomContentSetting}>
+        <img src={(open ? backImg : settingImg).src} alt="" style={{ opacity: 0.6 }} />
+      </div>
+    </div>
+  );
+}
+
+/** 提前结算按钮 + 设置按钮（展开 / 收起预约面板） */
+function CashOutBar({ open, booked, text, disabled, onSettle, onToggle }: {
   open: boolean;
   booked: boolean;
   text: string;
@@ -55,32 +80,34 @@ function CashOutBar({ pending, open, booked, text, disabled, onSettle, onToggle 
   onSettle: () => void;
   onToggle: () => void;
 }) {
-  const icon = open ? backImg : settingImg;
-  if (pending) {
-    return (
-      <div className={styles.bottomContentSettle}>
-        <SubmitButton
-          className={styles.disSubmit}
-          text={
-            <div className={styles.disLabel}>
-              <img className={styles.waiting} src={tipWaiting.src} alt="" />
-              ĐANG XỬ LÝ
-            </div>
-          }
-        />
-        <div className={styles.bottomContentSetting}>
-          <img src={icon.src} alt="" style={{ opacity: 0.6 }} />
-        </div>
-      </div>
-    );
-  }
   return (
     <div className={styles.bottomContentSettle}>
       <SubmitButton className={styles.submitBtn} disabled={disabled} onClick={onSettle} text={text} />
       <div className={styles.bottomContentSetting} onClick={onToggle}>
-        <img src={icon.src} alt="" />
+        <img src={(open ? backImg : settingImg).src} alt="" />
         {booked && <i>(Đã hẹn)</i>}
       </div>
+    </div>
+  );
+}
+
+/** “Chi tiết thanh toán trước”：已部分提前结算过的注单，点开看明细 */
+function PreSettleDetailLink({ item, maxTimes, onShow }: { item: OrderList; maxTimes: number; onShow: CardActions["showDetail"] }) {
+  if (item.cashOutAmount <= 0) return null;
+  return (
+    <div
+      className={styles.preSettle}
+      onClick={() =>
+        onShow({
+          cashOutAmount: item.cashOutAmount,
+          cashOutPayoutAmount: item.cashOutPayoutAmount,
+          betAmount: item.betAmount,
+          leftTimes: maxTimes > 0 ? maxTimes - item.cashOutCount : 0,
+        })
+      }
+    >
+      <p>Chi tiết thanh toán trước</p>
+      <img className={styles.more} src={moreImg.src} alt="" />
     </div>
   );
 }
@@ -90,8 +117,8 @@ export function SingleCard({ item, price, maxTimes, pending, actions }: CardProp
   const [open, setOpen] = useReservePanel();
   const [tab, setTab] = useState<"pre" | "appointment">("pre");
   const smis = price.smis ?? 0;
-  const [preValue, setPreValue] = useState(smis);
-  const [appoint, setAppoint] = useState({ pre: smis, val: smis * (price.amt ?? 0), outOfRange: false });
+  const [preValue, setPreValue] = useState(() => partialInitial(price, item));
+  const [appoint, setAppoint] = useState(() => appointInitial(price, item));
 
   const info = item.orderInfo[0];
   const leftTimes = maxTimes - item.cashOutCount;
@@ -102,6 +129,11 @@ export function SingleCard({ item, price, maxTimes, pending, actions }: CardProp
   const toggle = () => {
     if (leftTimes <= 0) return void toast.error("Đã hết số lần thanh toán trước", { id: "maxTimes" });
     if (!canReserve && !open) return void toast.error(`Chỉ áp dụng cho các đơn cược trên ${smis}`, { id: "reserve" });
+    if (!open) {
+      // 打开面板时滑块重新挂载，金额回到初值
+      setPreValue(partialInitial(price, item));
+      setAppoint(appointInitial(price, item));
+    }
     setOpen(!open);
   };
 
@@ -146,33 +178,14 @@ export function SingleCard({ item, price, maxTimes, pending, actions }: CardProp
           <CopyText title="Mã đơn cược" content={item.orderNo} />
           <BetTime time={info.createTime} className={styles.timeTxt} />
         </div>
-        {item.cashOutAmount > 0 && (
-          <div
-            className={styles.preSettle}
-            onClick={() =>
-              actions.showDetail({
-                cashOutAmount: item.cashOutAmount,
-                cashOutPayoutAmount: item.cashOutPayoutAmount,
-                betAmount: item.betAmount,
-                leftTimes: maxTimes > 0 ? leftTimes : 0,
-              })
-            }
-          >
-            <p>Chi tiết thanh toán trước</p>
-            <img className={styles.more} src={moreImg.src} alt="" />
-          </div>
-        )}
+        <PreSettleDetailLink item={item} maxTimes={maxTimes} onShow={actions.showDetail} />
         {!!price.amt && (
           <div className={styles.bottomContent}>
-            <CashOutBar
-              pending={pending}
-              open={open}
-              booked={booked}
-              disabled={open}
-              text={`THANH TOÁN TRƯỚC: ${settleText}`}
-              onSettle={settle}
-              onToggle={toggle}
-            />
+            {pending ? (
+              <PendingCashOutBar open={open} />
+            ) : (
+              <CashOutBar open={open} booked={booked} disabled={open} text={`THANH TOÁN TRƯỚC: ${settleText}`} onSettle={settle} onToggle={toggle} />
+            )}
             {open && (
               <div className={styles.reserveDetail}>
                 <div className={styles.tabs}>
@@ -222,8 +235,7 @@ export function SingleCard({ item, price, maxTimes, pending, actions }: CardProp
 export function ParlayCard({ item, price, maxTimes, pending, actions }: CardProps) {
   const [open, setOpen] = useReservePanel();
   const pmis = price.pmis ?? 0;
-  const [appointVal, setAppointVal] = useState(item.betAmount * (price.amt ?? 0));
-  const [btnDisabled, setBtnDisabled] = useState(false);
+  const [appointVal, setAppointVal] = useState(() => Number(parlayInitial(price, item).text));
 
   const booked = (price.rcs ?? 0) > 0;
   const canReserve = pmis <= Number(calculateStake(item.betAmount, item));
@@ -232,8 +244,11 @@ export function ParlayCard({ item, price, maxTimes, pending, actions }: CardProp
 
   const toggle = () => {
     if (!canReserve && !open) return void toast.error(`Chỉ áp dụng cho các đơn cược trên ${pmis}`);
+    if (!open) setAppointVal(Number(parlayInitial(price, item).text));
     setOpen(!open);
   };
+  // 期望返还低于当前提前结算额时不能预约
+  const btnDisabled = Number(advanceSettlement(item, price)) > appointVal;
 
   const submitAppoint = () => actions.reserve({ order: item, price, appointPre: item.betAmount, appointVal });
 
@@ -267,32 +282,20 @@ export function ParlayCard({ item, price, maxTimes, pending, actions }: CardProp
           <CopyText title="Mã đơn cược" content={item.orderNo} />
           <BetTime time={item.orderInfo[0]?.createTime} className={styles.orderItem} />
         </div>
-        {item.cashOutAmount > 0 && (
-          <div
-            className={styles.preSettle}
-            onClick={() =>
-              actions.showDetail({
-                cashOutAmount: item.cashOutAmount,
-                cashOutPayoutAmount: item.cashOutPayoutAmount,
-                betAmount: item.betAmount,
-                leftTimes: maxTimes > 0 ? maxTimes - item.cashOutCount : 0,
-              })
-            }
-          >
-            <p>Chi tiết thanh toán trước</p>
-            <img className={styles.more} src={moreImg.src} alt="" />
-          </div>
-        )}
+        <PreSettleDetailLink item={item} maxTimes={maxTimes} onShow={actions.showDetail} />
         {!!price.amt && (
           <div className={`${styles.bottomContent} ${styles.parlayBottom}`}>
-            <CashOutBar
-              pending={pending}
-              open={open}
-              booked={booked}
-              text={`THANH TOÁN TRƯỚC: ${advanceSettlement(item, price)}`}
-              onSettle={() => actions.preSettle({ order: item, price, book: booked })}
-              onToggle={toggle}
-            />
+            {pending ? (
+              <PendingCashOutBar open={open} />
+            ) : (
+              <CashOutBar
+                open={open}
+                booked={booked}
+                text={`THANH TOÁN TRƯỚC: ${advanceSettlement(item, price)}`}
+                onSettle={() => actions.preSettle({ order: item, price, book: booked })}
+                onToggle={toggle}
+              />
+            )}
             {open && (
               <div className={`${styles.reserveDetail} ${styles.parlayReserve}`}>
                 <div className={styles.reserveTitle}>
@@ -303,10 +306,7 @@ export function ParlayCard({ item, price, maxTimes, pending, actions }: CardProp
                 <ParlaySlider
                   price={price}
                   order={item}
-                  onChange={(value) => {
-                    setAppointVal(value);
-                    setBtnDisabled(Number(advanceSettlement(item, price)) > value);
-                  }}
+                  onChange={setAppointVal}
                 />
                 <div className={styles.btnCon}>
                   <SubmitButton disabled={btnDisabled} className={styles.btn} text={booked ? "SỬA ĐỔI" : "HẸN THANH TOÁN"} onClick={submitAppoint} />

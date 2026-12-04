@@ -2,11 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { getMatchList } from "./api";
-import { groupByFirstChar, ScrollChar, SearchInput, useLetterIndex } from "./letter-index";
-import { queryKey } from "./shared";
-import { useSports } from "./store";
-import type { MatchItem } from "./types";
+import { getMatchList } from "../core/api";
+import { groupByFirstChar, ScrollChar, SearchInput, useLetterIndex } from "../nav/letter-index";
+import { queryKey } from "../core/shared";
+import { useSports } from "../core/store";
+import type { MatchItem } from "../core/types";
 import styles from "./champion.module.scss";
 
 /** 冠军盘：按首字母分组的赛事列表 + 搜索 + 字母索引，对应 h5 SportsList/components/Champion */

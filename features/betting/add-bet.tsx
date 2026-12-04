@@ -3,8 +3,8 @@
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import betLimitImg from "@/assets/h5/sports/img/betLimit-alert.jpg";
-import { PlayType, showByMatchStatus } from "@/features/sports/constants";
-import type { ScoreGroup } from "@/features/sports/types";
+import { PlayType, showByMatchStatus } from "@/features/sports/core/constants";
+import type { ScoreGroup } from "@/features/sports/core/types";
 import { useBetStore } from "./store";
 
 /** 投注单最多 10 项 */

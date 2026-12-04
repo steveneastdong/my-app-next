@@ -2,6 +2,8 @@
 
 .announcements {
   @include flex-row-center;
+  color: inherit;
+  text-decoration: none;
   justify-content: flex-start;
   cursor: pointer;
 

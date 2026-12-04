@@ -1,15 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import defaultSport from "@/assets/h5/common/img/defaultSport.png";
 import iconCs from "@/assets/h5/common/svg/icon-cs.svg";
 import betRecordBg from "@/assets/h5/sports/notes/betRecordBg.jpg";
 import goBackImg from "@/assets/h5/sports/notes/goBack.svg";
 import { showServiceHelp } from "@/features/shell/service-help";
-import { sportImg } from "@/features/sports/constants";
+import { sportImg } from "@/features/sports/core/constants";
 import { getGameBetList } from "./api";
-import { CopyText, LoadMore } from "./common";
+import { usePagedList } from "@/lib/h5/use-paged-list";
+import { CopyText, ListFooter } from "./common";
 import { Spin, WinLost } from "./filter-kit";
 import { BACK_FLAG, GAME_SPORT_STATE } from "./game-history";
 import type { GameBetSum, GameRecord } from "./types";
@@ -63,44 +64,31 @@ export function GameSportView({ sports }: { sports: Record<string, string> }) {
   const router = useRouter();
   const [state] = useState(readState);
   const sumData = state?.item;
-  const [list, setList] = useState<GameRecord[]>([]);
-  const [page, setPage] = useState(1);
-  const [totalPage, setTotalPage] = useState(10);
-  const [isLoading, setIsLoading] = useState(false);
-
-  const fetchPage = useCallback(
-    async (p: number) => {
-      if (!state) return;
+  const sentinel = useRef<HTMLDivElement>(null);
+  const { list, loading, error, noMore, retry } = usePagedList<GameRecord>({
+    // 没有数据（如直接打开地址）时不请求，下面跳回游戏注单
+    key: state ? "game-sport" : "",
+    sentinel,
+    fetchPage: async (page, signal) => {
+      if (!state) return { list: [], noMore: true };
       const { item, timeArr } = state;
-      if (p === 1) setIsLoading(true);
-      try {
-        const { code, data } = await getGameBetList({
+      const { code, data } = await getGameBetList(
+        {
           data: { startTime: timeArr[0] ?? startOfToday(), endTime: timeArr[1] ?? endOfToday(), casinoName: item.platform, gameType: item.gameType },
-          current: p,
+          current: page,
           size: 20,
-        });
-        if (code || !data) return;
-        setTotalPage(data.pages);
-        setPage(data.current);
-        setList((last) => (p === 1 ? data.list : [...last, ...data.list]));
-      } catch {
-        // 请求失败保持原列表
-      } finally {
-        setIsLoading(false);
-      }
+        },
+        signal,
+      );
+      if (code || !data) throw new Error("gameBetList");
+      return { list: data.list, noMore: data.current >= data.pages };
     },
-    [state],
-  );
+  });
 
   useEffect(() => {
-    // h5 靠路由 state 进入，没有数据（如直接打开地址）时回到游戏注单
-    if (!state) {
-      router.replace("/notes/game");
-      return;
-    }
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- 进入页面拉第一页
-    void fetchPage(1);
-  }, [state, fetchPage, router]);
+    // h5 靠路由 state 进入，没有数据时回到游戏注单
+    if (!state) router.replace("/notes/game");
+  }, [state, router]);
 
   const goBack = () => {
     sessionStorage.setItem(BACK_FLAG, "1");
@@ -138,12 +126,12 @@ export function GameSportView({ sports }: { sports: Record<string, string> }) {
             </span>
           </div>
         </div>
-        {isLoading && (
+        {loading && list.length === 0 && (
           <div className={styles.loading}>
             <Spin />
           </div>
         )}
-        {list.length > 0 && (
+        {(list.length > 0 || error) && (
           <ul className={styles.listCon}>
             {list.map((game, index) => {
               const online = isOnlineGame(game);
@@ -182,7 +170,7 @@ export function GameSportView({ sports }: { sports: Record<string, string> }) {
               );
             })}
             <span className={styles.loadMore}>
-              <LoadMore hasMore={page < totalPage} loadMore={() => fetchPage(page + 1)} />
+              <ListFooter ref={sentinel} noMore={noMore} error={error} onRetry={retry} />
             </span>
           </ul>
         )}

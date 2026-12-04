@@ -1,42 +1,32 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useRef } from "react";
+import { usePagedList } from "@/lib/h5/use-paged-list";
 import { getBulletinPage, type Bulletin } from "./api";
 import { WithBackHeader } from "./back-header";
-import { LoadMore } from "./common";
+import { ListFooter } from "./common";
 import { formatDate } from "./utils";
 import styles from "./detail-list.module.scss";
 
 /** 全部赛事公告 /detailList，对应 h5 notes/component/eventNotify/detailList */
 export function DetailList() {
   const router = useRouter();
-  const [list, setList] = useState<Bulletin[]>([]);
-  const [page, setPage] = useState(0);
-  const [totalPage, setTotalPage] = useState(10);
-
-  const fetchPage = useCallback(async (p: number) => {
-    try {
-      const res = await getBulletinPage(p, 20);
-      if (res.code || !res.data) return;
-      const { list: rows, totalPage: total } = res.data;
-      setList((last) => (p === 1 ? rows : [...last, ...rows]));
-      setTotalPage(total);
-      setPage(p);
-    } catch {
-      // 请求失败保持原列表
-    }
-  }, []);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- 进入页面拉第一页
-    void fetchPage(1);
-  }, [fetchPage]);
+  const sentinel = useRef<HTMLDivElement>(null);
+  const { list, error, noMore, retry } = usePagedList<Bulletin>({
+    key: "bulletin",
+    sentinel,
+    fetchPage: async (page, signal) => {
+      const res = await getBulletinPage(page, 20, signal);
+      if (res.code || !res.data) throw res;
+      return { list: res.data.list, noMore: page >= res.data.totalPage };
+    },
+  });
 
   return (
     <WithBackHeader title="THÔNG BÁO" goBack={() => router.replace("/notes/sport")} className={styles.detailList}>
       <div className={styles.listCon}>
-        {list.length > 0 && (
+        {(list.length > 0 || error) && (
           <ul>
             {list.map((even) => (
               <li key={even.id}>
@@ -50,7 +40,7 @@ export function DetailList() {
               </li>
             ))}
             <span className={styles.loadMore}>
-              <LoadMore hasMore={page < totalPage} loadMore={() => fetchPage(page + 1)} />
+              <ListFooter ref={sentinel} noMore={noMore} error={error} onRetry={retry} />
             </span>
           </ul>
         )}

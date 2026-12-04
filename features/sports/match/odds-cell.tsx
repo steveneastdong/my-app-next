@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import downIcon from "@/assets/h5/sports/img/SportsList/down.png";
 import lockIcon from "@/assets/h5/sports/img/SportsList/od-lock.png";
 import upIcon from "@/assets/h5/sports/img/SportsList/up.png";
 import { useAddBet, useIsSelected } from "@/features/betting/add-bet";
-import { useMatchTimer } from "./hooks";
-import type { Market, MarketGroup, MatchItem, MatchOption } from "./types";
+import { useMatchTimer } from "./match-timer";
+import type { Market, MarketGroup, MatchItem, MatchOption } from "../core/types";
 
 /** 赔率涨跌箭头显示多久 */
 const TREND_DURATION = 3000;
@@ -29,74 +29,44 @@ export function useOddsTrend(od?: number) {
   return state.trend;
 }
 
-/** 赔率格子用到的样式类名：列表用全局类名，热门赛事用 CSS Modules */
-export type OddsClasses = {
-  cell: string;
-  selected: string;
-  /** 名称和赔率外面再包一层（列表有，热门没有） */
-  content?: string;
-  name: string;
-  number: string;
-  up?: string;
-  down?: string;
-  lock: string;
-  arrow: string;
-};
-
-/** 锁盘的格子 */
-export function LockCell({ classes }: { classes: OddsClasses }) {
-  return (
-    <div className={classes.cell}>
-      <img className={classes.lock} src={lockIcon.src} alt="" />
-    </div>
-  );
-}
-
-/** 一个可投注的赔率格子：点击加入投注单，已加入的高亮，赔率变化时显示涨跌箭头 */
-export function OddsButton({
-  match,
-  group,
-  market,
-  op,
-  type,
-  classes,
-}: {
+/** 一个可投注的赔率选项 */
+export type OddsTarget = {
   match: MatchItem;
   group: MarketGroup;
   market: Market;
   op: MatchOption;
   /** 加入投注单时记录的玩法分类 */
   type: number;
-  classes: OddsClasses;
-}) {
+};
+
+/**
+ * 赔率格子的行为（列表和热门赛事共用，外观各自写）：是否已在投注单里、赔率涨跌，
+ * 以及点击加入投注单的处理函数
+ */
+export function useOddsButton({ match, group, market, op, type }: OddsTarget) {
   const addBet = useAddBet();
   const selected = useIsSelected(match.id, market.id, op.ty);
   const trend = useOddsTrend(op.od);
-  const trendClass = trend > 0 ? classes.up : trend < 0 ? classes.down : undefined;
+  const onClick = (e: MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addBet({ match, mg: group, mk: market, op, type });
+  };
+  return { selected, trend, onClick };
+}
 
-  const body = (
+/** 赔率数字（锁盘时显示锁）+ 涨跌箭头 */
+export function OddsValue({ op, trend, lockClass, arrowClass }: { op: MatchOption; trend: number; lockClass: string; arrowClass: string }) {
+  return (
     <>
-      <span className={classes.name}>{op.nm}</span>
-      <span className={[classes.number, trendClass].filter(Boolean).join(" ")}>
-        {op.od === -999 ? <img className={classes.lock} src={lockIcon.src} alt="" /> : op.bod?.toFixed(2)}
-        {trend !== 0 && <img className={classes.arrow} src={(trend > 0 ? upIcon : downIcon).src} alt="" />}
-      </span>
+      {op.od === -999 ? <img className={lockClass} src={lockIcon.src} alt="" /> : op.bod?.toFixed(2)}
+      {trend !== 0 && <img className={arrowClass} src={(trend > 0 ? upIcon : downIcon).src} alt="" />}
     </>
   );
-
-  return (
-    <div
-      className={selected ? `${classes.cell} ${classes.selected}` : classes.cell}
-      onClick={(e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        addBet({ match, mg: group, mk: market, op, type });
-      }}
-    >
-      {classes.content ? <div className={classes.content}>{body}</div> : body}
-    </div>
-  );
 }
+
+/** 锁盘图标 */
+export const lockSrc = lockIcon.src;
 
 /** 比赛阶段 + 计时 / 开赛时间（列表和热门赛事共用，样式类名由调用方给） */
 export function MatchTimer({ item, classes }: { item: MatchItem; classes: { root: string; right: string; long: string } }) {

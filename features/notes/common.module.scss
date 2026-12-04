@@ -1,5 +1,9 @@
 /* 注单模块通用组件，对应 h5 SubmitButton / CancelButton / CenterAlert / noData / CopyComponent */
 
+.linkButton {
+  text-decoration: none;
+}
+
 .submitButton {
   display: flex;
   align-items: center;
@@ -138,6 +142,11 @@
   padding: 16px 0;
   font-size: 24px;
   color: #999;
+
+  .retry {
+    margin-left: 12px;
+    color: #4098d8;
+  }
 
   .dots {
     display: inline-flex;

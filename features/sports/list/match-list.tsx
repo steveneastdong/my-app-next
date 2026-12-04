@@ -5,13 +5,13 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import backTopSvg from "@/assets/h5/common/svg/backTop.svg";
 import emptySvg from "@/assets/h5/common/svg/empty.svg";
 import { useSession } from "@/lib/h5/session";
-import { getMatchList, oddsType } from "./api";
+import { getMatchList, oddsType } from "../core/api";
 import { ItemContent, ItemHeader } from "./match-item";
-import { PlayType } from "./constants";
-import { usePolling } from "./polling";
-import { queryKey } from "./shared";
-import { useSports } from "./store";
-import type { MatchItem, MatchListPage } from "./types";
+import { PlayType } from "../core/constants";
+import { usePolling } from "../core/polling";
+import { queryKey } from "../core/shared";
+import { useSports } from "../core/store";
+import type { MatchItem, MatchListPage } from "../core/types";
 
 /** sig：这一行数据的序列化结果，用来判断刷新后这一行有没有变化 */
 type Row = MatchItem & { itemKey: string; isFirst: boolean; isLast: boolean; isSingle: boolean; sig: string };
@@ -154,7 +154,19 @@ function useMatchPages() {
  * 数据没变的行直接跳过重新渲染，只有赔率、比分等变了的行才更新
  */
 const MatchRow = memo(
-  function MatchRow({ item, expanded, type, onToggle }: { item: Row; expanded: boolean; type: number; onToggle: (key: string) => void }) {
+  function MatchRow({
+    item,
+    expanded,
+    type,
+    sportId,
+    onToggle,
+  }: {
+    item: Row;
+    expanded: boolean;
+    type: number;
+    sportId: number | null;
+    onToggle: (key: string) => void;
+  }) {
     const router = useRouter();
     const toDetail = () => router.push(`/sport-detail/${item.id}?type=${type}`);
     return (
@@ -172,7 +184,7 @@ const MatchRow = memo(
             {expanded && (
               <div className="content-wrap" onClick={toDetail}>
                 <div className="content">
-                  <ItemContent item={item} onDetail={toDetail} />
+                  <ItemContent item={item} type={type} sportId={sportId} onDetail={toDetail} />
                 </div>
               </div>
             )}
@@ -181,7 +193,7 @@ const MatchRow = memo(
       </div>
     );
   },
-  (a, b) => a.item.sig === b.item.sig && a.expanded === b.expanded && a.type === b.type && a.onToggle === b.onToggle,
+  (a, b) => a.item.sig === b.item.sig && a.expanded === b.expanded && a.type === b.type && a.sportId === b.sportId && a.onToggle === b.onToggle,
 );
 
 /** 列表加载中的骨架（首屏数据到达前也用它） */
@@ -199,6 +211,7 @@ export function MatchSkeleton() {
 export function MatchList() {
   const orderBy = useSports((s) => s.query.orderBy);
   const type = useSports((s) => s.query.type);
+  const sportId = useSports((s) => s.query.sportId);
   const showAll = useSports((s) => s.showAll);
   const { lists, loading, hasNextPage, loadMore } = useMatchPages();
 
@@ -252,7 +265,7 @@ export function MatchList() {
   return (
     <div className="lists-container-wrap">
       {rows.map((item) => (
-        <MatchRow key={item.id} item={item} expanded={isExpanded(item.itemKey)} type={type} onToggle={toggle} />
+        <MatchRow key={item.id} item={item} expanded={isExpanded(item.itemKey)} type={type} sportId={sportId} onToggle={toggle} />
       ))}
       <div ref={sentinelRef} />
       <div className={`lists-container-nomore${hasNextPage ? "" : " is-show"}`}>Không còn thông tin nào khác</div>

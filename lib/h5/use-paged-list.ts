@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import type { Page } from "../core/shared";
+
+/** 一页数据：noMore 表示没有下一页 */
+export type Page<T> = { list: T[]; noMore: boolean };
 
 /** page：已加载到第几页；error：最近一次请求失败（已加载的内容保留，可重试） */
 type State<T> = Page<T> & { key: string; page: number; loading: boolean; error: boolean };
@@ -12,6 +14,7 @@ const emptyState = <T>(key: string): State<T> => ({ key, list: [], noMore: false
  * 按条件分页加载 + 滚到底部（sentinel 进入视口）时加载下一页。
  * key 代表查询条件，变化时从第一页重新加载；seed 是服务端取好的某个条件下的第一页，条件相同时直接使用。
  * 请求失败时停在当前页并返回 error，调用 retry 重新请求失败的那一页。
+ * 游戏列表、注单（已结算 / 游戏明细 / 公告）共用
  */
 export function usePagedList<T>({
   key,
@@ -20,7 +23,7 @@ export function usePagedList<T>({
   sentinel,
 }: {
   key: string;
-  seed: { key: string; page: Page<T> } | null;
+  seed?: { key: string; page: Page<T> } | null;
   fetchPage: (page: number, signal: AbortSignal) => Promise<Page<T>>;
   sentinel: RefObject<HTMLElement | null>;
 }) {
@@ -97,6 +100,8 @@ export function usePagedList<T>({
     error: current.error,
     /** 加载完成且一条都没有 */
     empty: !current.loading && !current.error && current.list.length === 0,
+    /** 已加载到最后一页 */
+    noMore: current.noMore,
     retry,
   };
 }

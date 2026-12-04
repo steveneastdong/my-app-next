@@ -31,7 +31,10 @@ export function useLetterIndex(scrollRef: RefObject<HTMLElement | null>, chars: 
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
-    const onScroll = () => {
+    // 读取分组标题位置会触发布局计算，一帧内的多次滚动事件只处理一次
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       if (locked.current) return;
       let hit = "";
       el.querySelectorAll<HTMLElement>("[data-first-char]").forEach((s) => {
@@ -39,8 +42,14 @@ export function useLetterIndex(scrollRef: RefObject<HTMLElement | null>, chars: 
       });
       if (hit) setCurrent(hit);
     };
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(update);
+    };
     el.addEventListener("scroll", onScroll, { passive: true });
-    return () => el.removeEventListener("scroll", onScroll);
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, [scrollRef, charsKey, offset]);
 
   const highlight = (c: string, lockMs = 0) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
 import speakerImg from "@/assets/h5/sports/notes/speaker.svg";
@@ -9,7 +9,6 @@ import styles from "./event-notify.module.scss";
 
 /** 赛事公告滚动条，点击进入公告列表 /detailList，对应 h5 notes/component/eventNotify */
 export function EventNotify() {
-  const router = useRouter();
   const [list, setList] = useState<Bulletin[]>([]);
   const [failed, setFailed] = useState(false);
 
@@ -28,7 +27,7 @@ export function EventNotify() {
   }, []);
 
   return (
-    <div className={styles.announcements} onClick={() => router.push("/detailList")}>
+    <Link href="/detailList" className={styles.announcements}>
       <span className={styles.annTitle}>
         <img src={speakerImg.src} alt="" />
         <p className={styles.tip}>Thông báo：</p>
@@ -46,6 +45,6 @@ export function EventNotify() {
           </Marquee>
         )}
       </div>
-    </div>
+    </Link>
   );
 }
