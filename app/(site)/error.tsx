@@ -5,7 +5,7 @@ import { ErrorView, errorButton, errorButtonSecondary } from "@/features/shell/e
 
 /**
  * 页面渲染出错时的兜底界面（h5 没有对应页面，出错时是白屏）。
- * 放在 (h5) 布局里面，底部导航、弹窗等外壳仍然可用；retry 会重新取数并渲染出错的页面。
+ * 放在 (site) 布局里面，底部导航、弹窗等外壳仍然可用；retry 会重新取数并渲染出错的页面。
  */
 export default function PageError({ error, retry }: { error: unknown; retry: () => void }) {
   useEffect(() => {

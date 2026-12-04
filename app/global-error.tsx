@@ -16,7 +16,7 @@ const button = {
 
 /**
  * 根布局出错时的兜底界面。它会替换整个文档，拿不到全局样式和字体，所以用内联样式。
- * 一般的页面错误由 app/(h5)/error.tsx 处理，走到这里说明外壳本身出了问题。
+ * 一般的页面错误由 app/(site)/error.tsx 处理，走到这里说明外壳本身出了问题。
  */
 export default function GlobalError({ error, retry }: { error: unknown; retry: () => void }) {
   useEffect(() => {

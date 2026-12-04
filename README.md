@@ -39,7 +39,7 @@ pnpm dev:prod     # 线上后端，http://localhost:3002（注意：是真实数
 
 ```
 app/                路由。只做组装：取服务端数据、放 Suspense、引用 features 里的组件
-  (h5)/             所有页面，共用底部导航、弹窗等外壳；error.tsx 是页面出错时的兜底
+  (site)/           所有页面，共用底部导航、弹窗等外壳；error.tsx 是页面出错时的兜底
   api/health/       部署连通性检查
 features/           业务模块
   shell/            外壳：顶部栏、底部导航、弹窗、客服、钱包
