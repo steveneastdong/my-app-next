@@ -8,16 +8,16 @@ tags: quality, styles, scss, tailwind
 
 **Impact: MEDIUM**
 
-h5 的设计稿宽 750，页面上的长度都是设计稿上的 px 乘一个随屏幕宽度变化的系数。这个系数是 CSS 变量：SCSS 里叫 `--h5-px`（`styles/h5/base.scss`），Tailwind 里叫 `--spacing`（`app/globals.css`），两个是同一个公式。构建时不再做任何换算。
+h5 的设计稿宽 750，页面上的长度都是设计稿上的 px 乘一个随屏幕宽度变化的系数。这个系数是 CSS 变量，只在 `app/globals.css` 的 `@theme` 里定义一次：Tailwind 里叫 `--spacing`，SCSS 里用的 `--h5-px` 是它的别名。构建时不再做任何换算。
 
-**SCSS（从 h5 迁移来的样式）。** 设计稿上的 28px 写成 `calc(28 * var(--h5-px))`。直接写的 `28px` 就是真实的 28 像素，只用在不该随屏幕缩放的地方（细边框、照搬组件库的样式）。`fontStyle(27, 700, 33)` 这个 mixin 的字号和行高传设计稿上的数字，里面已经换算。`$color-primary` 等变量和 mixin 已全局注入，可以直接用。
+**SCSS（从 h5 迁移来的样式）。** 设计稿上的 28px 写成 `calc(28 * var(--h5-px))`。直接写的 `28px` 就是真实的 28 像素，只用在不该随屏幕缩放的地方（细边框、照搬组件库的样式）。`fontStyle(27, 700, 33)` 这个 mixin 的字号和行高传设计稿上的数字，里面已经换算。`fontStyle` 等 mixin 已全局注入，可以直接用。颜色、投影写 `var(--color-primary)`、`var(--shadow-card)`，见 [quality-design-tokens](quality-design-tokens.md)。
 
 **Tailwind（新写的组件）。** 主题在 `app/globals.css`，`--spacing` 就是设计稿上的 1px：
 
 - `p-24`、`w-33`、`gap-10`、`leading-30`：间距、尺寸、行高
 - `fs-28`：字号（项目自定义，Tailwind 自带的 `text-*` 字号不按设计稿换算，不要用）
 - `radius-8`：圆角（项目自定义，`rounded-*` 同理不要用）
-- 颜色与 SCSS 变量同名：`text-primary`、`bg-bg-chung`、`text-red-2q`
+- 颜色、投影用设计变量的名字：`text-primary`、`bg-bg-chung`、`text-red-2q`、`shadow-card`
 - 要真实像素时写任意值：`h-[1px]`
 
 `features/games` 已整个迁到 Tailwind。其余模块继续用 SCSS，不要在同一个组件里混用两种写法。整个模块迁到 Tailwind 时，先在旧样式下逐元素记下位置和计算样式，改完在同一个页面、同一个状态下对比，再截图。

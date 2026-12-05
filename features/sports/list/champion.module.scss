@@ -14,13 +14,13 @@
 		overflow: hidden;
 		background: linear-gradient(180deg, #fff 0%, #f3fbff 100%);
 		border-radius: calc(15 * var(--h5-px));
-		box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066ff40;
+		box-shadow: var(--shadow-card);
 
 		.filterInput {
 			padding-top: calc(19 * var(--h5-px));
 			padding-right: calc(20 * var(--h5-px));
 			padding-left: calc(18 * var(--h5-px));
-			box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066ff40;
+			box-shadow: var(--shadow-card);
 		}
 
 		.filterList {
@@ -38,7 +38,7 @@
 				margin-bottom: calc(14 * var(--h5-px));
 				background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
 				border-radius: calc(15 * var(--h5-px));
-				box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066ff40;
+				box-shadow: var(--shadow-card);
 
 				.firstCharGroup {
 					position: relative;
@@ -49,7 +49,7 @@
 					font-style: normal;
 					font-weight: 600;
 					line-height: calc(35 * var(--h5-px));
-					color: #5a5a5a;
+					color: var(--color-text-thuong);
 
 					&::after {
 						position: absolute;
@@ -58,7 +58,7 @@
 						width: calc(5 * var(--h5-px));
 						height: calc(35 * var(--h5-px));
 						content: '';
-						background-color: #4098d8;
+						background-color: var(--color-blue-2q);
 						border-radius: calc(1.5 * var(--h5-px));
 						transform: translateY(-50%);
 					}
@@ -70,7 +70,7 @@
 					font-size: calc(24 * var(--h5-px));
 					font-weight: 800;
 					line-height: calc(29 * var(--h5-px));
-					color: #6c7aab;
+					color: var(--color-xnah-title);
 
 					.leagueItem {
 						display: flex;
@@ -80,7 +80,7 @@
 						font-size: calc(24 * var(--h5-px));
 						font-weight: 500;
 						line-height: calc(45 * var(--h5-px));
-						color: #5a5a5a;
+						color: var(--color-text-thuong);
 
 						&:first-child {
 							margin-top: calc(34 * var(--h5-px));

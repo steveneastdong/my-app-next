@@ -7,7 +7,7 @@
   padding: calc(16 * var(--h5-px)) calc(18 * var(--h5-px)) calc(16 * var(--h5-px)) calc(16 * var(--h5-px));
   margin: calc(14 * var(--h5-px)) calc(8 * var(--h5-px)) calc(14 * var(--h5-px)) 0;
   background-color: white;
-  border: calc(1 * var(--h5-px)) solid #4098d8;
+  border: calc(1 * var(--h5-px)) solid var(--color-blue-2q);
   border-radius: calc(60 * var(--h5-px));
 
   &.success {
@@ -15,7 +15,7 @@
   }
 
   &.fail {
-    border: calc(1 * var(--h5-px)) solid #d40000;
+    border: calc(1 * var(--h5-px)) solid var(--color-red-2q);
   }
 
   .icon {
@@ -26,7 +26,7 @@
 
   p {
     @include fontStyle(24, 600, 30);
-    color: #6c7aab;
+    color: var(--color-xnah-title);
     white-space: break-spaces;
   }
 

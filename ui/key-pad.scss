@@ -6,7 +6,7 @@
 	margin-top: calc(15 * var(--h5-px));
 	background: linear-gradient(180deg, #fff 0%, #fff 100%);
 	border-radius: calc(10 * var(--h5-px));
-	box-shadow: 0 0 calc(5 * var(--h5-px)) 0 #0066ff40 inset;
+	box-shadow: 0 0 calc(5 * var(--h5-px)) 0 var(--color-glow) inset;
 
 	.num-key {
 		display: flex;
@@ -31,10 +31,10 @@
 				font-size: calc(26 * var(--h5-px));
 				font-weight: 800;
 				line-height: calc(31.69 * var(--h5-px));
-				color: #6c7aab;
+				color: var(--color-xnah-title);
 				cursor: pointer;
-				background-color: #f0faff;
-				border: calc(0.5 * var(--h5-px)) solid #4098d8;
+				background-color: var(--color-bg-chung);
+				border: calc(0.5 * var(--h5-px)) solid var(--color-blue-2q);
 				border-radius: calc(6 * var(--h5-px));
 
 				&:not(:first-child) {
@@ -66,15 +66,15 @@
 				height: calc(43 * var(--h5-px));
 				font-size: calc(26 * var(--h5-px));
 				font-weight: 800;
-				color: #6c7aab;
+				color: var(--color-xnah-title);
 				cursor: pointer;
-				background: #f0faff;
-				border: calc(0.5 * var(--h5-px)) solid #4098d8;
+				background: var(--color-bg-chung);
+				border: calc(0.5 * var(--h5-px)) solid var(--color-blue-2q);
 				border-radius: calc(6 * var(--h5-px));
 
 				&.max {
 					height: calc(101 * var(--h5-px));
-					color: #4098d8;
+					color: var(--color-blue-2q);
 				}
 
 				.keyboard-icon {

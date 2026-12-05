@@ -47,8 +47,8 @@ export function Pinned({ initialList }: { initialList: GameItem[] | null }) {
         {list.map((el, i) => {
           const images = i === 0 ? FIRST : OTHERS;
           return (
-            <div key={el.gameCode ?? i} className="relative mx-54 mt-21 flex h-156 items-stretch before:absolute before:top-11 before:-right-5 before:-bottom-6 before:left-5 before:radius-18 before:bg-[linear-gradient(to_top,#2697ff_6.82%,#8ddef9_92.96%)] before:shadow-[--spacing(1)_--spacing(1)_--spacing(1)_rgba(255,255,255,0.5),0_--spacing(5)_--spacing(10)_0_rgba(0,102,255,0.25)] before:content-['']">
-              <div className="relative z-1 flex flex-1 overflow-hidden radius-17 border-[length:--spacing(2)] border-[rgba(255,255,255,0.75)] bg-[rgba(255,255,255,0.15)] p-14 shadow-[0_--spacing(5)_--spacing(10)_0_rgba(0,102,255,0.25)] backdrop-blur-[--spacing(5)]">
+            <div key={el.gameCode ?? i} className="relative mx-54 mt-21 flex h-156 items-stretch before:absolute before:top-11 before:-right-5 before:-bottom-6 before:left-5 before:radius-18 before:bg-[linear-gradient(to_top,#2697ff_6.82%,#8ddef9_92.96%)] before:shadow-[--spacing(1)_--spacing(1)_--spacing(1)_rgba(255,255,255,0.5),0_--spacing(5)_--spacing(10)_0_var(--color-glow)] before:content-['']">
+              <div className="relative z-1 flex flex-1 overflow-hidden radius-17 border-[length:--spacing(2)] border-[rgba(255,255,255,0.75)] bg-[rgba(255,255,255,0.15)] p-14 shadow-[0_--spacing(5)_--spacing(10)_0_var(--color-glow)] backdrop-blur-[--spacing(5)]">
                 <img className="size-126 radius-25 bg-cover bg-center bg-no-repeat" src={fileUrl(el.imgUrl)} alt="" />
                 <div className="ml-10 w-10 flex-1">
                   <div className="h-40 truncate bg-contain bg-[position:0_0] bg-no-repeat pt-6 pb-5 pl-10 fs-28 leading-40 font-black text-white" style={images.name}>{el.vnName}</div>

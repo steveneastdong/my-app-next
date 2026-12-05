@@ -51,7 +51,7 @@ export function Spin({ size, primary }: { size?: number; primary?: boolean }) {
 /** 筛选图标，对应 h5 enums/svg Filter */
 export function FilterIcon({ className, onClick }: { className?: string; onClick?: () => void }) {
   return (
-    <svg className={className} onClick={onClick} viewBox="0 0 26 26" fill="#6C7AAB" xmlns="http://www.w3.org/2000/svg">
+    <svg className={className} onClick={onClick} viewBox="0 0 26 26" fill="var(--color-xnah-title)" xmlns="http://www.w3.org/2000/svg">
       <path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -64,7 +64,7 @@ export function FilterIcon({ className, onClick }: { className?: string; onClick
 /** 输赢金额：赢绿（带 +）、输红、0 蓝，对应 h5 components/WinLostComponent */
 export function WinLost({ className, winLost }: { className?: string; winLost?: number }) {
   const v = winLost ?? NaN;
-  const color = v > 0 ? "#00B31D" : v < 0 ? "#D40000" : "#4098D8";
+  const color = v > 0 ? "var(--color-green-2q)" : v < 0 ? "var(--color-red-2q)" : "var(--color-blue-2q)";
   return (
     <span className={className} style={{ color }}>
       {v > 0 ? "+" : ""}

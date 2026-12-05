@@ -3,20 +3,20 @@
     @include flex-column-center;
     min-height: 100vh;
     padding: 0 calc(60 * var(--h5-px));
-    background: $bg-chung;
+    background: var(--color-bg-chung);
     text-align: center;
 }
 
 .title {
     @include fontStyle(36, 700, 48);
     margin: 0;
-    color: $xanh-xam-title;
+    color: var(--color-xanh-xam-title);
 }
 
 .desc {
     @include fontStyle(26, 400, 38);
     margin: calc(16 * var(--h5-px)) 0 0;
-    color: $text-thuong;
+    color: var(--color-text-thuong);
 }
 
 .actions {
@@ -35,13 +35,13 @@
     padding: 0 calc(32 * var(--h5-px));
     border: 0;
     border-radius: calc(40 * var(--h5-px));
-    background: $color-primary;
+    background: var(--color-primary);
     color: #fff;
     text-align: center;
 }
 
 .secondary {
     background: #fff;
-    color: $color-primary;
-    box-shadow: inset 0 0 0 calc(2 * var(--h5-px)) $color-primary;
+    color: var(--color-primary);
+    box-shadow: inset 0 0 0 calc(2 * var(--h5-px)) var(--color-primary);
 }

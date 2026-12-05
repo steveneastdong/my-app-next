@@ -22,6 +22,6 @@ tags: reference, files
 | 钱包余额 | `domain/wallet.ts` |
 | 弹窗、加载、错误页、数字键盘、轮播 Banner | `ui/` |
 | 模块依赖规则 | `eslint.config.mjs` 的 `boundaryRules` |
-| 设计稿 px 的换算系数 | `styles/h5/base.scss` 的 `--h5-px`，`app/globals.css` 的 `--spacing` |
+| 设计变量（颜色、投影、设计稿 px 的换算系数） | `app/globals.css` 的 `@theme`；`--h5-px` 是 `--spacing` 的别名 |
 | h5 原项目（行为参照） | `../game-sport-h5` |
 | Next 文档（写 Next 代码前必读） | `node_modules/next/dist/docs/` |

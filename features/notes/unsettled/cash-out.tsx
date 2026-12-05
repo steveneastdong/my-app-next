@@ -40,7 +40,7 @@ function orderLine(order: OrderList, withOdds = true) {
 
 type Kind = "pending" | "success" | "fail";
 const ICON: Record<Kind, { src: string }> = { pending: tipPending, success: tipSuccess, fail: tipFail };
-const COLOR: Record<Kind, string> = { pending: "#4098D8", success: "#09BB1B", fail: "#D40000" };
+const COLOR: Record<Kind, string> = { pending: "var(--color-blue-2q)", success: "#09BB1B", fail: "var(--color-red-2q)" };
 
 /** 圆角白底提示（左边状态图标、右边标题 + 注单），对应 h5 styles.toastTips */
 function showTip(kind: Kind, title: string, lines: string[], opts: { id?: string; duration?: number; border?: boolean } = {}) {

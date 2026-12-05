@@ -22,7 +22,7 @@
     font-weight: 600;
     color: #fff;
     text-align: center;
-    background: #d40000;
+    background: var(--color-red-2q);
     border-radius: calc(5 * var(--h5-px));
     box-shadow: 0 calc(2 * var(--h5-px)) calc(2 * var(--h5-px)) rgb(0 0 0 / 30%);
     opacity: 0;

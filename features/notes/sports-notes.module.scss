@@ -53,7 +53,7 @@
       height: 100%;
       font-size: calc(24 * var(--h5-px));
       font-weight: 700;
-      color: #6c7aab;
+      color: var(--color-xnah-title);
       cursor: pointer;
 
       .badge {
@@ -67,7 +67,7 @@
         line-height: 2;
         color: white;
         text-align: center;
-        background-color: #d40000;
+        background-color: var(--color-red-2q);
         border-radius: calc(44 * var(--h5-px));
       }
     }

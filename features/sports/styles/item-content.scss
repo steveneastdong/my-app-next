@@ -167,7 +167,7 @@
 				font-size: calc(22 * var(--h5-px));
 				font-weight: 600;
 				line-height: calc(30 * var(--h5-px));
-				color: #35c0ff;
+				color: var(--color-primary);
 				text-align: center;
 				text-overflow: ellipsis;
 				white-space: nowrap;
@@ -245,7 +245,7 @@
 						color: #000;
 
 						&.odds-number-up {
-							color: #d40000;
+							color: var(--color-red-2q);
 						}
 
 						&.odds-number-down {
@@ -282,7 +282,7 @@
 						}
 
 						&.isSelected {
-							background: linear-gradient(0deg, #35c0ff, #35c0ff);
+							background: linear-gradient(0deg, var(--color-primary), var(--color-primary));
 							box-shadow: 0 calc(5 * var(--h5-px)) calc(16 * var(--h5-px)) calc(-7 * var(--h5-px)) #00b2ff70;
 
 							.odds-title {
@@ -336,7 +336,7 @@
 				width: calc(72 * var(--h5-px));
 				font-size: calc(22 * var(--h5-px));
 				font-weight: 600;
-				color: #35c0ff;
+				color: var(--color-primary);
 
 				.play-total-container {
 					display: flex;

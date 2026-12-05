@@ -6,7 +6,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.55);
+    background: var(--color-mask);
 }
 
 .body {
@@ -40,7 +40,7 @@
     }
 
     .mainColorStyle {
-        color: $blue-2Q;
+        color: var(--color-blue-2q);
         font-family: Montserrat;
         font-size: calc(24 * var(--h5-px));
         font-style: normal;
@@ -63,7 +63,7 @@
     .title {
         font-size: calc(32 * var(--h5-px));
         font-weight: 800;
-        color: $blue-2Q;
+        color: var(--color-blue-2q);
     }
 
     .text {
@@ -71,7 +71,7 @@
         font-size: calc(24 * var(--h5-px));
         font-weight: 500;
         line-height: calc(35 * var(--h5-px));
-        color: #5a5a5a;
+        color: var(--color-text-thuong);
         text-align: center;
         white-space: pre-line;
     }
@@ -159,7 +159,7 @@
             }
 
             .errText {
-                color: #d40000;
+                color: var(--color-red-2q);
                 text-align: center;
                 font-family: Montserrat;
                 font-size: calc(24 * var(--h5-px));
@@ -171,7 +171,7 @@
     }
 
     .emailTip {
-        color: #5a5a5a;
+        color: var(--color-text-thuong);
         text-align: center;
         font-family: Montserrat;
         font-size: calc(24 * var(--h5-px));
@@ -179,6 +179,6 @@
     }
 }
 .modalContent {
-    color: #5a5a5a;
+    color: var(--color-text-thuong);
     @include fontStyle(24, 400, 40);
 }

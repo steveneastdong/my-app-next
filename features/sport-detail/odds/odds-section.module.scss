@@ -2,7 +2,7 @@
     margin-top: calc(8 * var(--h5-px));
     background: linear-gradient(180deg, #FFF 0%, rgb(255 255 255 / 0%) 100%);
     border-radius: calc(28 * var(--h5-px));
-    box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 rgb(0 102 255 / 25%);
+    box-shadow: var(--shadow-card);
 
     &:first-of-type {
         margin-top: 0;
@@ -21,7 +21,7 @@
         width: calc(3 * var(--h5-px));
         height: calc(27 * var(--h5-px));
         margin-top: calc(7 * var(--h5-px));
-        background: #4098d8;
+        background: var(--color-blue-2q);
         border-radius: calc(2 * var(--h5-px));
     }
 
@@ -33,7 +33,7 @@
         font-weight: 600;
         line-height: calc(30 * var(--h5-px));
         color: #fff;
-        background-color: #4098d8;
+        background-color: var(--color-blue-2q);
         border-radius: calc(13 * var(--h5-px));
     }
 
@@ -44,10 +44,10 @@
         font-size: calc(26 * var(--h5-px));
         font-weight: 700;
         line-height: calc(39 * var(--h5-px));
-        color: #6c7aab;
+        color: var(--color-xnah-title);
 
         &.titleChampion {
-            color: #5A5A5A;
+            color: var(--color-text-thuong);
         }
     }
 
@@ -100,7 +100,7 @@
         overflow: hidden;
         font-size: calc(24 * var(--h5-px));
         font-weight: 800;
-        color: rgb(108 122 171 / 100%);
+        color: var(--color-xnah-title);
         text-overflow: ellipsis;
         white-space: nowrap;
     }
@@ -140,10 +140,10 @@
     .label {
         font-size: calc(24 * var(--h5-px));
         font-weight: 500;
-        color: rgb(108 122 171 / 100%);
+        color: var(--color-xnah-title);
 
         &.labelChampion {
-            color: #5A5A5A;
+            color: var(--color-text-thuong);
         }
     }
 
@@ -160,7 +160,7 @@
         }
 
         &.oddsUp {
-            color: rgb(212 0 0 / 100%);
+            color: var(--color-red-2q);
         }
 
         .oddsChange {
@@ -184,7 +184,7 @@
     }
 
     &.current {
-        background-color: rgb(53 192 255 / 100%);
+        background-color: var(--color-primary);
 
         .label,
         .value {

@@ -91,7 +91,7 @@ features/           业务模块
 domain/             多个业务模块共用的业务代码：体育（类型、赔率、投注单状态）、钱包；不依赖 features
 ui/                 不含业务的通用界面组件：弹窗、加载、错误页、数字键盘、轮播 Banner；只依赖 lib
 lib/                各模块共用的基础代码，不依赖 features、domain 和 ui
-styles/h5/          从 h5 迁移来的全局样式和 SCSS 变量
+styles/h5/          从 h5 迁移来的全局样式和 SCSS mixin
 assets/h5/          从 h5 迁移来的图片
 agents/             Agent 文档：规则、命令、业务知识、技能包
 ```
@@ -111,7 +111,7 @@ agents/             Agent 文档：规则、命令、业务知识、技能包
 - **语言**：TypeScript（strict），React 19
 - **状态**：zustand
 - **浏览器端取数**：@tanstack/react-query，只用于一次性取数，见 [data-client-query](agents/rules/data-client-query.md)
-- **样式**：从 h5 迁移来的是 SCSS Modules（设计稿 750 宽，长度写 `calc(N * var(--h5-px))`，直接写的 px 是真实像素）；新写的组件可以用 Tailwind，数字按设计稿 px 写，见 [quality-styles](agents/rules/quality-styles.md)
+- **样式**：从 h5 迁移来的是 SCSS Modules（设计稿 750 宽，长度写 `calc(N * var(--h5-px))`，直接写的 px 是真实像素）；新写的组件可以用 Tailwind，数字按设计稿 px 写，见 [quality-styles](agents/rules/quality-styles.md)；颜色、投影用 `app/globals.css` 里的设计变量，见 [quality-design-tokens](agents/rules/quality-design-tokens.md)
 - **测试**：vitest（node 环境，只测纯函数和请求层）
 - **包管理**：pnpm
 

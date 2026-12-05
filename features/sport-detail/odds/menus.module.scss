@@ -14,7 +14,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        color: #6C7AAB;
+        color: var(--color-xnah-title);
         @include fontStyle(24, 700, 30);
         line-height: normal;
     }

@@ -25,6 +25,7 @@
 - [quality-code-comments](rules/quality-code-comments.md) - 注释用中文，只写“为什么”
 - [quality-no-reformatting](rules/quality-no-reformatting.md) - 不要重新格式化文件
 - [quality-styles](rules/quality-styles.md) - 样式里的数字都按设计稿的 px 写（SCSS 和 Tailwind）
+- [quality-design-tokens](rules/quality-design-tokens.md) - 颜色和投影用设计变量，不写字面量
 
 ### 数据（data，影响：HIGH）
 

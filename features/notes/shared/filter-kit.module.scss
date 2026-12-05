@@ -9,7 +9,7 @@
 .pickerMask {
   position: absolute;
   inset: 0;
-  background: rgb(0 0 0 / 55%);
+  background: var(--color-mask);
   animation: fadeIn 0.3s;
 }
 
@@ -39,7 +39,7 @@
   margin-bottom: calc(8 * var(--h5-px));
   background: rgb(255 255 255 / 100%);
   border-radius: calc(15 * var(--h5-px));
-  box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 rgb(0 102 255 / 25%);
+  box-shadow: var(--shadow-card);
 
   .headerButton {
     display: inline-block;
@@ -48,7 +48,7 @@
     font-size: calc(24 * var(--h5-px));
     font-weight: 500;
     line-height: calc(29 * var(--h5-px));
-    color: rgb(90 90 90 / 100%);
+    color: var(--color-text-thuong);
     cursor: pointer;
   }
 
@@ -60,7 +60,7 @@
     font-size: calc(24 * var(--h5-px));
     font-weight: 700;
     line-height: calc(29 * var(--h5-px));
-    color: rgb(108 122 171 / 100%);
+    color: var(--color-xnah-title);
     text-align: center;
     letter-spacing: 0;
   }

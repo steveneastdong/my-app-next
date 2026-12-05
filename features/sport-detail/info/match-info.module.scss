@@ -72,7 +72,7 @@
 
         .red {
             color: #fff;
-            background-color: rgb(212 0 0 / 100%);
+            background-color: var(--color-red-2q);
         }
     }
 }
@@ -108,7 +108,7 @@
         line-height: calc(29 * var(--h5-px));
         color: #fff;
         text-align: center;
-        background: #d40000;
+        background: var(--color-red-2q);
         border-radius: calc(8 * var(--h5-px));
 
         .time {
@@ -144,7 +144,7 @@
             height: calc(6 * var(--h5-px));
             margin: 0 calc(12 * var(--h5-px));
             background-color: #fff;
-            box-shadow: 0 calc(4 * var(--h5-px)) calc(4 * var(--h5-px)) 0 rgb(0 102 255 / 25%);
+            box-shadow: 0 calc(4 * var(--h5-px)) calc(4 * var(--h5-px)) 0 var(--color-glow);
         }
     }
 
@@ -235,7 +235,7 @@
     .text {
         font-size: calc(11 * var(--h5-px));
         font-weight: 700;
-        color: rgb(108 122 171 / 100%);
+        color: var(--color-xnah-title);
     }
 
     .avatar {
@@ -244,7 +244,7 @@
         background-repeat: no-repeat;
         background-position: 50% 50%;
         background-size: cover;
-        border: calc(1 * var(--h5-px)) solid rgb(212 0 0 / 100%);
+        border: calc(1 * var(--h5-px)) solid var(--color-red-2q);
         border-radius: 50%;
     }
 

@@ -33,7 +33,7 @@ function Summary({ totalInfo, onFilter }: { totalInfo?: OrderStat; onFilter: () 
             <p>
               <i className={styles.win}>THẮNG</i>/<i className={styles.lose}>THUA</i>
             </p>
-            <p style={{ color: pa !== undefined && pa > 0 ? "#00B31D" : pa === 0 ? undefined : "#D40000" }}>{formatFloat(pa ?? 0)}</p>
+            <p style={{ color: pa !== undefined && pa > 0 ? "var(--color-green-2q)" : pa === 0 ? undefined : "var(--color-red-2q)" }}>{formatFloat(pa ?? 0)}</p>
           </span>
         </span>
         <FilterIcon className={styles.calendar} onClick={onFilter} />

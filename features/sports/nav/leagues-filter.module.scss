@@ -8,7 +8,7 @@
 .mask {
 	position: absolute;
 	inset: 0;
-	background: rgb(0 0 0 / 55%);
+	background: var(--color-mask);
 	transition: opacity 0.3s;
 }
 
@@ -27,7 +27,7 @@
 	background: #effaff;
 	border-top-left-radius: calc(29 * var(--h5-px));
 	border-bottom-left-radius: calc(29 * var(--h5-px));
-	box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 rgb(0 102 255 / 25%);
+	box-shadow: var(--shadow-card);
 	transition: transform 0.3s;
 }
 
@@ -80,7 +80,7 @@
 	margin: 0 calc(18 * var(--h5-px)) calc(14 * var(--h5-px));
 	background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
 	border-radius: calc(15 * var(--h5-px));
-	box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 rgb(0 102 255 / 25%);
+	box-shadow: var(--shadow-card);
 
 	.caption {
 		display: flex;
@@ -88,14 +88,14 @@
 		margin-bottom: calc(8 * var(--h5-px));
 		font-size: calc(24 * var(--h5-px));
 		font-weight: 800;
-		color: #6c7aab;
+		color: var(--color-xnah-title);
 
 		&::before {
 			width: calc(5 * var(--h5-px));
 			height: calc(35 * var(--h5-px));
 			margin-right: calc(10 * var(--h5-px));
 			content: '';
-			background: #4098d8;
+			background: var(--color-blue-2q);
 			border-radius: calc(2 * var(--h5-px));
 		}
 	}
@@ -119,7 +119,7 @@
 			overflow: hidden;
 			font-size: calc(24 * var(--h5-px));
 			font-weight: 500;
-			color: #5a5a5a;
+			color: var(--color-text-thuong);
 			text-overflow: ellipsis;
 			white-space: nowrap;
 		}
@@ -136,7 +136,7 @@
 				width: calc(22 * var(--h5-px));
 				height: calc(22 * var(--h5-px));
 				content: '';
-				background: #4098d8;
+				background: var(--color-blue-2q);
 				border-radius: 50%;
 				transform: translate(-50%,-50%);
 			}
@@ -171,7 +171,7 @@
 				font-size: calc(24 * var(--h5-px));
 				font-weight: 500;
 				line-height: calc(29 * var(--h5-px));
-				color: #5a5a5a;
+				color: var(--color-text-thuong);
 			}
 
 			.split {
@@ -207,7 +207,7 @@
 					width: calc(22 * var(--h5-px));
 					height: calc(22 * var(--h5-px));
 					content: '';
-					background: #4098d8;
+					background: var(--color-blue-2q);
 					border-radius: 50%;
 				}
 			}
@@ -218,10 +218,10 @@
 			font-size: calc(24 * var(--h5-px));
 			font-weight: 500;
 			line-height: calc(29 * var(--h5-px));
-			color: #5a5a5a;
+			color: var(--color-text-thuong);
 			// opacity: 0.5;
 			&.active {
-				color: $blue-2Q;
+				color: var(--color-blue-2q);
 			}
 		}
 	}

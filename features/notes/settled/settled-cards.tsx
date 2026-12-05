@@ -140,7 +140,7 @@ export function SettleSinglePanel({ item }: { item: OrderList }) {
             <img className={styles.icon} src={sportIcon(sportId)} alt="" />
             <div className={styles.matchName}>{matchTitle(matchName)}</div>
           </div>
-          <div className={styles.status} style={{ color: rejected ? "#D40000" : undefined }}>
+          <div className={styles.status} style={{ color: rejected ? "var(--color-red-2q)" : undefined }}>
             {BET_STATUS_TXT[item.betStatus]}
             {rejected && (
               <img
@@ -233,7 +233,7 @@ export function SettleCollusionPanel({ item }: { item: OrderList }) {
       <div className={styles.orderTop}>
         <div className={styles.colMatchTitle}>
           <div className={styles.titleTxt}>Cược xiên: {item.betType}</div>
-          <div className={styles.colStatus} style={{ color: rejected ? "#D40000" : undefined }}>
+          <div className={styles.colStatus} style={{ color: rejected ? "var(--color-red-2q)" : undefined }}>
             {BET_STATUS_TXT[item.betStatus]}
             {rejected && (
               <img

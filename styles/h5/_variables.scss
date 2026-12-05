@@ -1,16 +1,4 @@
-$color-secondary: #ff6f00;
-$color-primary: #35c0ff;
-
-
-
-$light-blue: #35c0ff;
-$xnah-title: #6c7aab;
-$text-thuong: #5a5a5a;
-$bg-chung: #f0faff;
-$green-2Q: #00b31d;
-$red-2Q: #d40000;
-$blue-2Q: #4098d8;
-$xanh-xam-title: #484c6f;
+// 颜色、阴影等设计变量在 app/globals.css 的 @theme 里，SCSS 里写 var(--color-primary)。这里只放 mixin、函数和一个渐变
 
 @mixin flex-row-center {
     display: flex;

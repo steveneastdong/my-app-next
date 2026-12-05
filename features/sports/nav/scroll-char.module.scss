@@ -20,14 +20,14 @@
 		font-size: calc(26 * var(--h5-px));
 		font-weight: 800;
 		line-height: calc(34 * var(--h5-px));
-		color: #35c0ff;
+		color: var(--color-primary);
 		text-align: center;
 		cursor: pointer;
 
 		&.charItemActive {
 			position: relative;
 			color: #fff;
-			background-color: #35c0ff;
+			background-color: var(--color-primary);
 			border-radius: 50%;
 
 			&::after {
@@ -40,7 +40,7 @@
 				font-weight: 800;
 				line-height: calc(72 * var(--h5-px));
 				content: attr(data-index);
-				background-color: #35c0ff;
+				background-color: var(--color-primary);
 				border-radius: calc(72 * var(--h5-px));
 				transform: translate(-50%, -50%);
 			}

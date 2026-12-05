@@ -34,7 +34,7 @@
         border-radius: calc(29 * var(--h5-px));
         overflow-y: auto;
         background-color: #fff;
-        box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 rgba(0, 102, 255, 0.25);
+        box-shadow: var(--shadow-card);
         padding: calc(18 * var(--h5-px)) calc(15 * var(--h5-px));
 
         &::-webkit-scrollbar {
@@ -57,7 +57,7 @@
         margin-bottom: calc(15 * var(--h5-px));
         background-color: #fff;
         border-radius: 0 calc(11 * var(--h5-px)) calc(11 * var(--h5-px)) calc(11 * var(--h5-px));
-        box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 rgba(0, 102, 255, 0.25);
+        box-shadow: var(--shadow-card);
         overflow: hidden;
 
         &:last-of-type {
@@ -69,7 +69,7 @@
         width: calc(484 * var(--h5-px));
         height: calc(42 * var(--h5-px));
         border-radius: 0 0 calc(42 * var(--h5-px)) 0;
-        background-color: rgba(53, 192, 255, 1);
+        background-color: var(--color-primary);
         padding: 0 calc(24 * var(--h5-px));
         overflow: hidden;
 
@@ -108,14 +108,14 @@
         font-size: calc(24 * var(--h5-px));
         font-weight: 600;
         line-height: calc(29 * var(--h5-px));
-        color: rgba(212, 0, 0, 1);
+        color: var(--color-red-2q);
     }
 }
 
 .live {
     .period {
         margin-top: calc(18 * var(--h5-px));
-        color: rgba(212, 0, 0, 1);
+        color: var(--color-red-2q);
         font-size: calc(24 * var(--h5-px));
         font-weight: 600;
         line-height: calc(35 * var(--h5-px));
@@ -180,7 +180,7 @@
         width: calc(165 * var(--h5-px));
         font-size: calc(32 * var(--h5-px));
         font-weight: 800;
-        color: rgba(53, 192, 255, 1);
+        color: var(--color-primary);
         text-align: center;
     }
 
@@ -188,7 +188,7 @@
         width: calc(170 * var(--h5-px));
         font-size: calc(40 * var(--h5-px));
         font-weight: 800;
-        color: rgba(53, 192, 255, 1);
+        color: var(--color-primary);
         text-align: center;
     }
 
@@ -211,7 +211,7 @@
         .name {
             font-size: calc(24 * var(--h5-px));
             font-weight: 800;
-            color: rgba(108, 122, 171, 1);
+            color: var(--color-xnah-title);
             overflow: hidden;
             white-space: nowrap;
             text-overflow: ellipsis;

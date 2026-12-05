@@ -22,13 +22,13 @@
         margin-bottom: calc(18 * var(--h5-px));
 
         .title {
-          color: #35c0ff;
+          color: var(--color-primary);
           @include fontStyle(27, 700, 33);
         }
       }
 
       .contentStyle {
-        color: #5a5a5a;
+        color: var(--color-text-thuong);
         @include fontStyle(24, 500, 30);
       }
     }

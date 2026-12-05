@@ -33,7 +33,7 @@
     width: calc(3 * var(--h5-px));
     height: calc(27 * var(--h5-px));
     border-radius: calc(2 * var(--h5-px));
-    background: rgba(64, 152, 216, 1);
+    background: var(--color-blue-2q);
 }
 
 .scroll {
@@ -55,7 +55,7 @@
 
         &.current {
             padding-bottom: 0;
-            border-bottom: calc(3 * var(--h5-px)) solid #4098d8;
+            border-bottom: calc(3 * var(--h5-px)) solid var(--color-blue-2q);
         }
     }
 

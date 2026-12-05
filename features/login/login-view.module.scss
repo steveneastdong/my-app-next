@@ -32,7 +32,7 @@
             background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 35%) 100%);
             border-top-left-radius: calc(30 * var(--h5-px));
             border-bottom-left-radius: calc(30 * var(--h5-px));
-            box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066ff40;
+            box-shadow: var(--shadow-card);
 
             .sportLogo {
                 width: calc(81 * var(--h5-px));
@@ -51,7 +51,7 @@
                 font-size: calc(34 * var(--h5-px));
                 font-weight: 800;
                 line-height: calc(41.45 * var(--h5-px));
-                color: #35c0ff;
+                color: var(--color-primary);
             }
 
             .list {
@@ -140,7 +140,7 @@
                     font-size: calc(24 * var(--h5-px));
                     font-weight: 500;
                     line-height: calc(32 * var(--h5-px));
-                    color: #5a5a5a;
+                    color: var(--color-text-thuong);
                 }
 
                 .forgetPassword {
@@ -148,7 +148,7 @@
                     font-size: calc(24 * var(--h5-px));
                     font-weight: 500;
                     line-height: calc(32 * var(--h5-px));
-                    color: #5a5a5a;
+                    color: var(--color-text-thuong);
                     text-decoration: underline;
                 }
             }
@@ -265,7 +265,7 @@
             font-size: calc(24 * var(--h5-px));
             font-weight: 500;
             line-height: calc(29.26 * var(--h5-px));
-            color: #5a5a5a;
+            color: var(--color-text-thuong);
             text-decoration: underline;
 
             &:active {
@@ -304,7 +304,7 @@
 .serviceTxt {
     font-weight: 600;
     font-style: normal;
-    color: #4098d8;
+    color: var(--color-blue-2q);
 }
 .errorContent {
     @extend .errorTitle;

@@ -21,7 +21,7 @@ type ImageLoading = "eager" | "lazy";
  * 扫光的起点写成 transform：动画改的是 transform，用 Tailwind 的 -translate-x-full（translate 属性）会和动画叠加
  */
 const TILE =
-  "relative aspect-[1.09] overflow-hidden radius-15 bg-[#0000001f] shadow-[0_0_--spacing(15)_0_rgba(0,102,255,0.25)] after:absolute after:inset-0 after:animate-shimmer after:bg-[linear-gradient(90deg,transparent,#eee,transparent)] after:content-[''] after:[transform:translateX(-100%)]";
+  "relative aspect-[1.09] overflow-hidden radius-15 bg-[#0000001f] shadow-[0_0_--spacing(15)_0_var(--color-glow)] after:absolute after:inset-0 after:animate-shimmer after:bg-[linear-gradient(90deg,transparent,#eee,transparent)] after:content-[''] after:[transform:translateX(-100%)]";
 
 /** 维护按钮图片交给 ::before 当背景，地址通过 CSS 变量传进去 */
 const MAINTENANCE_IMAGE = { "--maintenance-image": `url(${maintenanceButton.src})` } as CSSProperties;

@@ -44,7 +44,7 @@
 	.popup-bet-mask {
 		position: absolute;
 		inset: 0;
-		background: rgb(0 0 0 / 55%);
+		background: var(--color-mask);
 		animation: bet-fade-in 0.3s;
 		touch-action: none;
 	}
@@ -82,14 +82,14 @@
 	display: flex;
 	flex: 1;
 	flex-direction: column;
-	background: #f0faff;
+	background: var(--color-bg-chung);
 
 	.popup-title {
 		display: flex;
 		flex-direction: column;
 		padding: 0 calc(20 * var(--h5-px));
-		background: linear-gradient(180deg, #fff 0%, #f0faff 100%);
-		box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066ff40;
+		background: linear-gradient(180deg, #fff 0%, var(--color-bg-chung) 100%);
+		box-shadow: var(--shadow-card);
 
 		.popup-title-container {
 			display: flex;
@@ -105,7 +105,7 @@
 				.popup-left-container-line {
 					width: calc(5 * var(--h5-px));
 					height: calc(53 * var(--h5-px));
-					background-color: #4098d8;
+					background-color: var(--color-blue-2q);
 					border-radius: calc(3 * var(--h5-px));
 				}
 
@@ -117,7 +117,7 @@
 					font-weight: 800;
 					color: white;
 					text-align: center;
-					background-color: #d40000;
+					background-color: var(--color-red-2q);
 					border: calc(1 * var(--h5-px)) solid red;
 					border-radius: calc(38 * var(--h5-px));
 				}
@@ -126,7 +126,7 @@
 					margin-left: calc(10 * var(--h5-px));
 					font-size: calc(34 * var(--h5-px));
 					font-weight: 800;
-					color: #4098d8;
+					color: var(--color-blue-2q);
 				}
 
 				.popup-left-confirm {
@@ -134,7 +134,7 @@
 					font-size: calc(34 * var(--h5-px));
 					font-weight: 800;
 					line-height: calc(41.45 * var(--h5-px));
-					color: #4098d8;
+					color: var(--color-blue-2q);
 				}
 
 				.popup-left-order-success {
@@ -142,7 +142,7 @@
 					font-size: calc(34 * var(--h5-px));
 					font-weight: 800;
 					line-height: calc(41.45 * var(--h5-px));
-					color: #00b31d;
+					color: var(--color-green-2q);
 				}
 
 				.popup-left-order-fail {
@@ -150,7 +150,7 @@
 					font-size: calc(34 * var(--h5-px));
 					font-weight: 800;
 					line-height: calc(41.45 * var(--h5-px));
-					color: #d40000;
+					color: var(--color-red-2q);
 				}
 
 				.popup-left-loading {
@@ -181,7 +181,7 @@
 					margin-left: calc(12 * var(--h5-px));
 					font-size: calc(32 * var(--h5-px));
 					font-weight: 600;
-					color: #d40000;
+					color: var(--color-red-2q);
 				}
 			}
 		}
@@ -191,7 +191,7 @@
 			border-bottom-left-radius: calc(15 * var(--h5-px));
 
 			.popup-title-container {
-				border-bottom: calc(1 * var(--h5-px)) solid #b4dfff;
+				border-bottom: calc(1 * var(--h5-px)) solid var(--color-line);
 
 				.popup-left-container {
 					.popup-left-container-line {
@@ -217,12 +217,12 @@
 				font-size: calc(30 * var(--h5-px));
 				font-weight: 800;
 				line-height: calc(36.57 * var(--h5-px));
-				color: #5a5a5a;
+				color: var(--color-text-thuong);
 				text-align: center;
 				cursor: pointer;
 
 				&.bet-tabs-tab-active {
-					color: #4098d8;
+					color: var(--color-blue-2q);
 
 					&::after {
 						position: absolute;
@@ -231,7 +231,7 @@
 						left: 0;
 						height: calc(5 * var(--h5-px));
 						content: '';
-						background: #4098d8;
+						background: var(--color-blue-2q);
 						border-radius: 2px;
 					}
 				}
@@ -260,7 +260,7 @@
 				font-size: calc(24 * var(--h5-px));
 				font-weight: 700;
 				line-height: calc(29.26 * var(--h5-px));
-				color: #6c7aab;
+				color: var(--color-xnah-title);
 
 				.bet-amount-item-mty-left {
 					min-width: calc(100 * var(--h5-px));
@@ -297,13 +297,13 @@
 			text-align: left;
 
 			.name {
-				color: #d40000;
+				color: var(--color-red-2q);
 			}
 
 			.capital {
 				font-size: calc(24 * var(--h5-px));
 				line-height: calc(22 * var(--h5-px));
-				color: #d40000;
+				color: var(--color-red-2q);
 			}
 
 			&.win-amout {
@@ -344,15 +344,15 @@
 				font-size: calc(24 * var(--h5-px));
 				font-weight: 500;
 				line-height: calc(29 * var(--h5-px));
-				color: rgb(212 0 0 / 100%);
+				color: var(--color-red-2q);
 				text-align: center;
 			}
 
 			.match-odd-item.straight-bet-item-info {
 				position: relative;
-				background: linear-gradient(180deg, #fff 0%, #f0faff 100%);
+				background: linear-gradient(180deg, #fff 0%, var(--color-bg-chung) 100%);
 				border-radius: calc(15 * var(--h5-px));
-				box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066ff40;
+				box-shadow: var(--shadow-card);
 
 				.straight-bet-item-info-wrap {
 					padding: calc(20 * var(--h5-px));
@@ -369,14 +369,14 @@
 							.match-option-name {
 								font-size: calc(34 * var(--h5-px));
 								font-weight: 800;
-								color: #6c7aab;
+								color: var(--color-xnah-title);
 							}
 
 							.match-name {
 								margin-top: calc(10 * var(--h5-px));
 								font-size: calc(24 * var(--h5-px));
 								font-weight: 700;
-								color: #6c7aab;
+								color: var(--color-xnah-title);
 							}
 
 							.match-line,
@@ -384,7 +384,7 @@
 								margin-top: calc(5 * var(--h5-px));
 								font-size: calc(24 * var(--h5-px));
 								font-weight: 500;
-								color: #5a5a5a;
+								color: var(--color-text-thuong);
 							}
 						}
 
@@ -407,7 +407,7 @@
 										.match-odd-value {
 											padding-right: calc(4 * var(--h5-px));
 											font-weight: 800;
-											color: #4098d8;
+											color: var(--color-blue-2q);
 
 											.text-odd-block {
 												font-size: calc(34 * var(--h5-px));
@@ -417,7 +417,7 @@
 
 									&.match-odd-wrap-change {
 										.match-odd .match-odd-value {
-											color: #d40000;
+											color: var(--color-red-2q);
 										}
 									}
 								}
@@ -426,7 +426,7 @@
 									font-size: calc(24 * var(--h5-px));
 									font-weight: 500;
 									line-height: calc(29.26 * var(--h5-px));
-									color: #d40000;
+									color: var(--color-red-2q);
 									text-align: right;
 								}
 							}
@@ -449,7 +449,7 @@
 					font-size: calc(26 * var(--h5-px));
 					font-weight: 500;
 					color: #fff;
-					background-color: #5a5a5a;
+					background-color: var(--color-text-thuong);
 					border-bottom-right-radius: calc(15 * var(--h5-px));
 					border-bottom-left-radius: calc(14 * var(--h5-px));
 					opacity: 0.7;
@@ -461,15 +461,15 @@
 					}
 
 					&.isHasRepeat {
-						background-color: #5a5a5a;
+						background-color: var(--color-text-thuong);
 					}
 
 					&.isBetClosed {
-						background-color: rgb(212 0 0 / 100%);
+						background-color: var(--color-red-2q);
 					}
 
 					&.noParlay {
-						background-color: #5a5a5a;
+						background-color: var(--color-text-thuong);
 					}
 
 					&.isOdChange {
@@ -485,9 +485,9 @@
 	}
 
 	.straight-bet-bottom-wrap {
-		background: linear-gradient(180deg, #fff 0%, #f0faff 100%);
+		background: linear-gradient(180deg, #fff 0%, var(--color-bg-chung) 100%);
 		border-radius: calc(15 * var(--h5-px));
-		box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066ff40;
+		box-shadow: var(--shadow-card);
 
 		.straight-bet-content {
 			max-height: 30vh;
@@ -574,7 +574,7 @@
 		padding-left: calc(30 * var(--h5-px));
 		font-weight: 800;
 		background-color: white;
-		border: calc(1 * var(--h5-px)) solid rgb(0 102 255 / 25%);
+		border: calc(1 * var(--h5-px)) solid var(--color-glow);
 		border-radius: calc(20 * var(--h5-px));
 
 		// 原 antd-mobile Input 的 .adm-input-element
@@ -587,7 +587,7 @@
 			font-family: inherit;
 			font-size: calc(26 * var(--h5-px));
 			line-height: 1.5;
-			color: #d40000;
+			color: var(--color-red-2q);
 			background: transparent;
 			border: 0;
 			outline: none;
@@ -606,7 +606,7 @@
 		padding: 0;
 
 		&.betKey .bet-money .bet-money-input {
-			color: #5a5a5a;
+			color: var(--color-text-thuong);
 		}
 
 		.fund-all-title-wrap {
@@ -635,7 +635,7 @@
 			font-size: calc(26 * var(--h5-px));
 			font-weight: 800;
 			line-height: calc(25 * var(--h5-px));
-			color: rgb(108 122 171 / 100%);
+			color: var(--color-xnah-title);
 			text-align: left;
 
 			&.fund-all-title-hidden {
@@ -675,7 +675,7 @@
 			line-height: calc(32 * var(--h5-px));
 			color: white;
 			text-align: center;
-			background-color: #d40000;
+			background-color: var(--color-red-2q);
 			border-radius: calc(32 * var(--h5-px));
 		}
 
@@ -739,15 +739,15 @@
 		.dialog-text-content {
 			font-size: calc(24 * var(--h5-px));
 			font-weight: 600;
-			color: #6c7aab;
+			color: var(--color-xnah-title);
 		}
 	}
 
 	&.dialog-order-loading {
-		border: calc(1 * var(--h5-px)) solid #4098d8;
+		border: calc(1 * var(--h5-px)) solid var(--color-blue-2q);
 
 		.dialog-text-title {
-			color: #4098d8;
+			color: var(--color-blue-2q);
 		}
 	}
 
@@ -760,10 +760,10 @@
 	}
 
 	&.dialog-order-fail {
-		border: calc(1 * var(--h5-px)) solid #d40000;
+		border: calc(1 * var(--h5-px)) solid var(--color-red-2q);
 
 		.dialog-text-title {
-			color: #d40000;
+			color: var(--color-red-2q);
 		}
 	}
 }

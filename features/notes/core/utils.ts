@@ -91,19 +91,19 @@ export const SETTLE_RESULT: Record<number, string> = { 0: "Hòa", 1: "Thắng", 
 
 /** 结果颜色，对应 h5 ResultColorMap */
 export const RESULT_COLOR: Record<number, string> = {
-  [-2]: "#D40000",
-  [-1]: "#D40000",
-  0: "#4098D8",
-  1: "#00B31D",
-  2: "#D40000",
-  3: "#00B31D",
-  4: "#D40000",
-  5: "#D40000",
-  6: "#D40000",
+  [-2]: "var(--color-red-2q)",
+  [-1]: "var(--color-red-2q)",
+  0: "var(--color-blue-2q)",
+  1: "var(--color-green-2q)",
+  2: "var(--color-red-2q)",
+  3: "var(--color-green-2q)",
+  4: "var(--color-red-2q)",
+  5: "var(--color-red-2q)",
+  6: "var(--color-red-2q)",
 };
 
 /** 输赢金额颜色：true 赢（绿）false 输（红），对应 h5 winLostColor */
-export const winLostColor = (win: boolean) => (win ? "#00B31D" : "#D40000");
+export const winLostColor = (win: boolean) => (win ? "var(--color-green-2q)" : "var(--color-red-2q)");
 
 /** 体育注单结果图（0 和、1 赢、2 输、3 赢半、4 输半、99 取消），对应 h5 resultImg */
 export const RESULT_IMG: Record<number, { src: string }> = { 0: tieImg, 1: winImg, 2: loseImg, 3: halfWinImg, 4: halfLoseImg, 99: cancelImg };

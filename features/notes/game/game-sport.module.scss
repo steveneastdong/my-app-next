@@ -30,14 +30,14 @@
         height: 100%;
         margin-top: calc(20 * var(--h5-px));
         border-radius: calc(28 * var(--h5-px));
-        background-color: $bg-chung;
+        background-color: var(--color-bg-chung);
         padding: calc(20 * var(--h5-px)) calc(28 * var(--h5-px));
         overflow: hidden;
         display: flex;
         flex-direction: column;
 
         .gameHeader {
-            background-color: #F0FAFF;
+            background-color: var(--color-bg-chung);
             border-radius: calc(28 * var(--h5-px));
             margin-bottom: calc(12 * var(--h5-px));
             position: relative;
@@ -57,7 +57,7 @@
                     font-size: calc(24 * var(--h5-px));
                     font-weight: 700;
                     line-height: calc(30 * var(--h5-px));
-                    color: #6C7AAB;
+                    color: var(--color-xnah-title);
 
                     span:first-child {
                         @include flex-column-center;
@@ -67,7 +67,7 @@
 
                     span+span {
                         margin: 0 calc(45 * var(--h5-px)) 0 auto;
-                        color: #4098D8;
+                        color: var(--color-blue-2q);
                     }
 
                     p {
@@ -82,7 +82,7 @@
                 .rightArea {
                     padding-left: calc(16 * var(--h5-px));
                     height: calc(75 * var(--h5-px));
-                    border-left: calc(1 * var(--h5-px)) solid #B4DFFF;
+                    border-left: calc(1 * var(--h5-px)) solid var(--color-line);
                     @include flex-row-center;
                     width: auto;
 
@@ -106,12 +106,12 @@
                 height: calc(145 * var(--h5-px));
                 border-radius: calc(15 * var(--h5-px));
                 background: white;
-                box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066FF40;
+                box-shadow: var(--shadow-card);
                 @include flex-column-center;
                 row-gap: calc(14 * var(--h5-px));
                 z-index: 10;
                 @include fontStyle(24, 700, 30);
-                color: $xnah-title;
+                color: var(--color-xnah-title);
             }
         }
     }
@@ -127,7 +127,7 @@
             //height: 461px;
             border-radius: calc(15 * var(--h5-px));
             background: $background-linear;
-            box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066FF40;
+            box-shadow: var(--shadow-card);
             padding: calc(16 * var(--h5-px));
 
             .header {
@@ -138,7 +138,7 @@
                 .gameTitle {
                     position: relative;
                     @include fontStyle(30, 800, 36);
-                    color: $xnah-title;
+                    color: var(--color-xnah-title);
                     display: flex;
                     align-items: center;
 
@@ -158,7 +158,7 @@
                         position: absolute;
                         white-space: nowrap;
                         @include fontStyle(26, 600, 32);
-                        color: $blue-2Q;
+                        color: var(--color-blue-2q);
                     }
 
                     &::before {
@@ -169,31 +169,31 @@
                         top: calc(4 * var(--h5-px));
                         left: calc(-10 * var(--h5-px));
                         border-radius: calc(1.5 * var(--h5-px));
-                        background-color: $blue-2Q;
+                        background-color: var(--color-blue-2q);
 
                     }
                 }
 
                 .winLost {
                     @include fontStyle(34, 800, 32);
-                    color: $green-2Q;
+                    color: var(--color-green-2q);
                     margin-right: calc(88 * var(--h5-px));
                 }
             }
 
             .contentStyle {
                 @include fontStyle(24, 500, 30);
-                color: #5a5a5a;
+                color: var(--color-text-thuong);
 
                 .contentItem {
                     display: flex;
                     justify-content: space-between;
                     @include fontStyle;
                     padding: calc(17 * var(--h5-px)) calc(10 * var(--h5-px));
-                    border-bottom: calc(1 * var(--h5-px)) solid #B4DFFF;
+                    border-bottom: calc(1 * var(--h5-px)) solid var(--color-line);
 
                     .valueLabel {
-                        color: $text-thuong;
+                        color: var(--color-text-thuong);
                         white-space: nowrap;
 
                         &:first-child {
@@ -206,7 +206,7 @@
 
                         .success {
                             font-style: normal;
-                            color: $green-2Q;
+                            color: var(--color-green-2q);
                         }
                     }
                 }

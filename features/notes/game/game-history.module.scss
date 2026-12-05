@@ -6,7 +6,7 @@
     margin: 0 0 calc(200 * var(--h5-px));
     overflow-x: hidden;
     overflow-y: auto;
-    background-color: #F0FAFF;
+    background-color: var(--color-bg-chung);
     border-radius: calc(28 * var(--h5-px));
     position: relative;
 
@@ -15,7 +15,7 @@
         position: absolute;
         top: 0;
         left: 0;
-        background-color: #F0FAFF;
+        background-color: var(--color-bg-chung);
         border-top-left-radius: calc(28 * var(--h5-px));
         border-top-right-radius: calc(28 * var(--h5-px));
 
@@ -33,7 +33,7 @@
                 align-items: flex-start;
                 row-gap: calc(14 * var(--h5-px));
                 @include fontStyle(24, 700, 30);
-                color: #6C7AAB;
+                color: var(--color-xnah-title);
                 p {
                     display: flex;
 
@@ -46,7 +46,7 @@
             .rightArea {
                 padding-left: calc(16 * var(--h5-px));
                 height: calc(75 * var(--h5-px));
-                border-left: calc(1 * var(--h5-px)) solid #B4DFFF;
+                border-left: calc(1 * var(--h5-px)) solid var(--color-line);
                 @include flex-column-center;
 
                 .icon {
@@ -71,7 +71,7 @@
             border-radius: calc(15 * var(--h5-px));
             margin-bottom: calc(12 * var(--h5-px));
             background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
-            box-shadow: 0 calc(3 * var(--h5-px)) calc(8 * var(--h5-px)) 0 #0066FF40;
+            box-shadow: 0 calc(3 * var(--h5-px)) calc(8 * var(--h5-px)) 0 var(--color-glow);
 
             .itemImage {
                 width: calc(86 * var(--h5-px));
@@ -86,7 +86,7 @@
                 width: calc(170 * var(--h5-px));
                 overflow: visible;
                 @include fontStyle($weight: 700);
-                color: #4098D8;
+                color: var(--color-blue-2q);
                 row-gap: calc(4 * var(--h5-px));
 
                 .titleTop {
@@ -100,7 +100,7 @@
 
                 .titleBottom {
                     font-weight: 500;
-                    color: #5A5A5A;
+                    color: var(--color-text-thuong);
                     white-space: nowrap;
                 }
             }
@@ -114,13 +114,13 @@
 
             .quantity {
                 @include fontStyle;
-                color: $text-thuong;
+                color: var(--color-text-thuong);
                 white-space: nowrap;
             }
 
             .total {
                 @include fontStyle(27, 700, 33);
-                color: $red-2Q;
+                color: var(--color-red-2q);
             }
         }
 
@@ -140,7 +140,7 @@
 
         p {
             margin: calc(15 * var(--h5-px)) 0 calc(24 * var(--h5-px));
-            color: #6C7AAB;
+            color: var(--color-xnah-title);
             line-height: calc(30 * var(--h5-px));
         }
 
@@ -156,7 +156,7 @@
             display: flex;
             flex-direction: column;
             background: $background-linear;
-            box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066FF40;
+            box-shadow: var(--shadow-card);
             border-radius: calc(15 * var(--h5-px));
             padding: calc(25 * var(--h5-px)) calc(16 * var(--h5-px)) calc(34 * var(--h5-px)) calc(16 * var(--h5-px));
             transition: all 5s;
@@ -166,13 +166,13 @@
                 font-weight: 600;
                 line-height: calc(29 * var(--h5-px));
                 text-align: center;
-                color: $xnah-title;
+                color: var(--color-xnah-title);
             }
 
             .content {
                 .tips {
                     @include fontStyle(26, 600, 32);
-                    color: $blue-2Q;
+                    color: var(--color-blue-2q);
                     margin-bottom: calc(7 * var(--h5-px));
                     margin-top: calc(23 * var(--h5-px));
 
@@ -193,11 +193,11 @@
                         height: calc(77 * var(--h5-px));
                         border-radius: calc(36 * var(--h5-px));
                         background: $background-linear;
-                        box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066FF40;
+                        box-shadow: var(--shadow-card);
 
                         p {
                             @include fontStyle(24, 600, 30);
-                            color: $xnah-title;
+                            color: var(--color-xnah-title);
                         }
 
                         .down {
@@ -219,7 +219,7 @@
                         width: 100%;
                         padding: calc(77 * var(--h5-px)) calc(18 * var(--h5-px)) 0;
                         background: $background-linear;
-                        box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066FF40;
+                        box-shadow: var(--shadow-card);
 
                         .dateList {
                             margin: calc(20 * var(--h5-px)) 0;
@@ -238,12 +238,12 @@
                                 padding: 0 calc(16 * var(--h5-px));
                                 white-space: nowrap;
                                 background: $background-linear;
-                                box-shadow: 0 0 calc(5 * var(--h5-px)) 0 #0066FF40 inset;
-                                color: $text-thuong;
+                                box-shadow: 0 0 calc(5 * var(--h5-px)) 0 var(--color-glow) inset;
+                                color: var(--color-text-thuong);
                             }
 
                             .active {
-                                background: #35C0FF;
+                                background: var(--color-primary);
                                 color: white;
                             }
 
@@ -257,13 +257,13 @@
 
                                 border-radius: calc(36 * var(--h5-px));
                                 background: linear-gradient(180deg, #FFF 0%, rgba(255, 255, 255, 0.00) 100%);
-                                box-shadow: 0 0 calc(5 * var(--h5-px)) 0 rgba(0, 102, 255, 0.25) inset;
+                                box-shadow: 0 0 calc(5 * var(--h5-px)) 0 var(--color-glow) inset;
 
                                 .selecTimeItem {
                                     flex: 2;
                                     display: flex;
                                     justify-content: center;
-                                    color: #5A5A5A;
+                                    color: var(--color-text-thuong);
                                     @include fontStyle(24, 600);
                                 }
                             }
@@ -279,7 +279,7 @@
                             .nameItem {
                                 @include fontStyle;
                                 font-weight: 600;
-                                color: $text-thuong;
+                                color: var(--color-text-thuong);
                                 text-transform: capitalize;
                             }
                         }

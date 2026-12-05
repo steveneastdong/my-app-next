@@ -59,7 +59,7 @@
         }
 
         .marketsNum {
-            color: #35C0FF;
+            color: var(--color-primary);
             @include fontStyle(24, 500, 29);
             font-style: normal;
             line-height: normal;
@@ -162,7 +162,7 @@
             box-shadow: calc(3 * var(--h5-px)) calc(3 * var(--h5-px)) calc(2 * var(--h5-px)) calc(-1 * var(--h5-px)) rgba(0, 68, 147, 0.17);
 
             .oddsName {
-                color: #6C7AAB;
+                color: var(--color-xnah-title);
                 font-style: normal;
                 line-height: normal;
                 @include fontStyle(24, 500, 29);
@@ -175,7 +175,7 @@
                 align-items: center;
 
                 &.odds-number-up {
-                    color: #d40000;
+                    color: var(--color-red-2q);
                 }
 
                 &.odds-number-down {

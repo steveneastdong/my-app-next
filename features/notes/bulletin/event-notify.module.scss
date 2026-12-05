@@ -27,7 +27,7 @@
       font-size: calc(24 * var(--h5-px));
       font-weight: 600;
       line-height: calc(30 * var(--h5-px));
-      color: #4098d8;
+      color: var(--color-blue-2q);
     }
   }
 
@@ -39,7 +39,7 @@
 
     .marqueeText {
       @include fontStyle(24, 500, 30);
-      color: #5a5a5a;
+      color: var(--color-text-thuong);
     }
   }
 }

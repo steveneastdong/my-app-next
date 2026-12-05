@@ -3,7 +3,7 @@
 .notesPage {
   height: var(--app-height);
   overflow: hidden;
-  background: #f0faff;
+  background: var(--color-bg-chung);
 
   .betImg {
     position: fixed;
@@ -79,7 +79,7 @@
     }
 
     .active {
-      color: #35c0ff;
+      color: var(--color-primary);
     }
   }
 
@@ -101,6 +101,6 @@
   @include flex-column-center;
   justify-content: flex-start;
   height: 100%;
-  background: #f0faff;
+  background: var(--color-bg-chung);
   border-radius: calc(28 * var(--h5-px));
 }

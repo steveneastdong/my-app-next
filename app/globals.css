@@ -1,25 +1,33 @@
 /*
  * Tailwind 做基础样式重置，并给新写的组件用。从 h5 迁移来的样式仍在 styles/h5 和各模块的 .module.scss 里。
  * 数字按 750 宽设计稿上的 px 写：p-24、w-33、leading-30、fs-28、radius-8 就是设计稿上的 24、33、30、28、8 像素。
+ *
+ * 下面的 @theme 是全站设计变量唯一的定义处：Tailwind 类名（text-primary、shadow-card）和 SCSS（var(--color-primary)、
+ * var(--shadow-card)）都从这里取。清单和用法见 agents/rules/quality-design-tokens.md。
  */
 @import "tailwindcss";
 
 /* static：主题变量始终输出。组件旁边的普通 CSS（如 Swiper 的覆盖样式）直接用 var(--spacing)，不能因为某个变量暂时没有工具类用到就被省掉 */
 @theme static {
-  /* 设计稿上的 1px，与 styles/h5/base.scss 的 --h5-px 是同一个公式，改一处要同时改另一处 */
+  /* 设计稿上的 1px：屏幕宽度超过 540 后不再放大（与 h5 flexible.js 一致）。SCSS 里用的 --h5-px 是它的别名，见本文件末尾 */
   --spacing: calc(min(100vw, 540px) / 750);
 
-  /* 与 styles/h5/_variables.scss 的同名变量一一对应 */
-  --color-primary: #35c0ff;
-  --color-secondary: #ff6f00;
-  --color-light-blue: #35c0ff;
-  --color-xnah-title: #6c7aab;
-  --color-text-thuong: #5a5a5a;
-  --color-bg-chung: #f0faff;
-  --color-green-2q: #00b31d;
-  --color-red-2q: #d40000;
-  --color-blue-2q: #4098d8;
-  --color-xanh-xam-title: #484c6f;
+  /* 颜色。前 9 个沿用 h5 的变量名（$color-primary、$xnah-title……），从 h5 搬样式时能对上 */
+  --color-primary: #35c0ff; /* 主色：按钮、选中态、强调文字 */
+  --color-secondary: #ff6f00; /* 辅助色：橙色强调 */
+  --color-xnah-title: #6c7aab; /* 次要文字：标签、说明 */
+  --color-text-thuong: #5a5a5a; /* 正文 */
+  --color-bg-chung: #f0faff; /* 页面底色 */
+  --color-green-2q: #00b31d; /* 赢、成功 */
+  --color-red-2q: #d40000; /* 输、失败、错误 */
+  --color-blue-2q: #4098d8; /* 标题、链接、进行中 */
+  --color-xanh-xam-title: #484c6f; /* 深色标题 */
+  --color-line: #b4dfff; /* 分隔线、浅色边框 */
+  --color-mask: #0000008c; /* 弹层后面的遮罩 */
+  --color-glow: #0066ff40; /* 卡片下面的蓝色投影 */
+
+  /* 卡片投影 */
+  --shadow-card: 0 calc(var(--spacing) * 3) calc(var(--spacing) * 20) 0 var(--color-glow);
 
   /* 图片加载前的骨架扫光 */
   --animate-shimmer: shimmer 1.5s ease-in-out infinite;
@@ -38,4 +46,9 @@
 
 @utility radius-* {
   border-radius: calc(var(--spacing) * --value(number));
+}
+
+/* SCSS 里设计稿 px 的写法是 calc(N * var(--h5-px))，系数只有上面 --spacing 这一个定义 */
+:root {
+  --h5-px: var(--spacing);
 }

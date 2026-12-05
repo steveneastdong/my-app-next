@@ -48,7 +48,7 @@
 					width: 100%;
 					padding-bottom: calc(18.52 * var(--h5-px));
 					cursor: pointer;
-					border-bottom: calc(3 * var(--h5-px)) solid #4098d8;
+					border-bottom: calc(3 * var(--h5-px)) solid var(--color-blue-2q);
 					border-radius: 0 0 calc(20 * var(--h5-px)) calc(20 * var(--h5-px));
 				}
 
@@ -100,7 +100,7 @@
 				// padding-bottom: 20px;
 				.content-wrap-container {
 					&.expanded {
-						border-bottom: calc(10 * var(--h5-px)) solid #4098d8;
+						border-bottom: calc(10 * var(--h5-px)) solid var(--color-blue-2q);
 					}
 
 					border-radius: 0 0 calc(20 * var(--h5-px)) calc(20 * var(--h5-px));
@@ -136,7 +136,7 @@
 					border-radius: calc(20 * var(--h5-px));
 
 					&.expanded {
-						border-bottom: calc(10 * var(--h5-px)) solid #4098d8;
+						border-bottom: calc(10 * var(--h5-px)) solid var(--color-blue-2q);
 					}
 				}
 			}
@@ -148,7 +148,7 @@
 		font-size: calc(22 * var(--h5-px));
 		font-weight: 400;
 		line-height: calc(27 * var(--h5-px));
-		color: rgb(108 122 171 / 100%);
+		color: var(--color-xnah-title);
 		text-align: center;
 		letter-spacing: 0;
 		visibility: hidden;
@@ -175,7 +175,7 @@
 
 	.empty-txt {
 		width: calc(449 * var(--h5-px));
-		color: #6C7AAB;
+		color: var(--color-xnah-title);
 		@include fontStyle(24, 500, );
 		text-align: center;
 		font-style: normal;

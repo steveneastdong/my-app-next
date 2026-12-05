@@ -1,7 +1,7 @@
 .wrapper {
     min-height: 100%;
     min-height: var(--app-height);
-    background: rgba(240, 250, 255, 1);
+    background: var(--color-bg-chung);
     overflow: hidden;
 }
 
@@ -27,7 +27,7 @@
 .notBetContent {
     height: 100%;
     position: relative;
-    background: rgba(240, 250, 255, 1);
+    background: var(--color-bg-chung);
     display: flex;
     flex: 1;
 }
@@ -83,7 +83,7 @@
     }
 
     p {
-        color: #6C7AAB;
+        color: var(--color-xnah-title);
         font-size: calc(24 * var(--h5-px));
         font-weight: 500;
         line-height: calc(29 * var(--h5-px));
@@ -106,7 +106,7 @@
 
     .desc {
         margin-top: calc(20 * var(--h5-px));
-        color: #6C7AAB;
+        color: var(--color-xnah-title);
         font-size: calc(24 * var(--h5-px));
         font-weight: 500;
         line-height: calc(29 * var(--h5-px));

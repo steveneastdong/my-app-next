@@ -10,14 +10,14 @@
 
     .caption {
         margin-left: calc(22 * var(--h5-px));
-        color: #35c0ff;
+        color: var(--color-primary);
         font-size: calc(26 * var(--h5-px));
         font-weight: 800;
     }
 
     .endTime {
         flex: 1;
-        color: #5A5A5A;
+        color: var(--color-text-thuong);
         text-align: right;
         font-size: calc(22 * var(--h5-px));
         font-weight: 600;

@@ -74,11 +74,11 @@
         font-size: calc(24 * var(--h5-px));
         font-weight: 500;
         line-height: calc(30 * var(--h5-px));
-        color: #5a5a5a;
+        color: var(--color-text-thuong);
 
         span + span {
           font-weight: 700;
-          color: #4098d8;
+          color: var(--color-blue-2q);
         }
       }
     }
@@ -112,11 +112,11 @@
       font-size: calc(24 * var(--h5-px));
       font-weight: 500;
       line-height: calc(30 * var(--h5-px));
-      color: #5a5a5a;
+      color: var(--color-text-thuong);
 
       p + p {
         font-weight: 700;
-        color: #4098d8;
+        color: var(--color-blue-2q);
       }
     }
   }
@@ -132,12 +132,12 @@
 
   .title {
     @include fontStyle(34, 800, 42);
-    color: #4098d8;
+    color: var(--color-blue-2q);
   }
 
   .content {
     @include fontStyle(24, 500, 40);
-    color: #5a5a5a;
+    color: var(--color-text-thuong);
     text-align: center;
   }
 

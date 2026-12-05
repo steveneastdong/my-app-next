@@ -8,7 +8,7 @@
   margin: 0 calc(28 * var(--h5-px));
   background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
   border-radius: calc(15 * var(--h5-px));
-  box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066ff40;
+  box-shadow: var(--shadow-card);
 
   .orderTop {
     display: flex;
@@ -32,7 +32,7 @@
           width: calc(6 * var(--h5-px));
           height: calc(30 * var(--h5-px));
           content: '';
-          background-color: #4098d8;
+          background-color: var(--color-blue-2q);
           border-radius: calc(3 * var(--h5-px));
         }
 
@@ -46,7 +46,7 @@
           width: calc(420 * var(--h5-px));
           font-size: calc(26 * var(--h5-px));
           font-weight: 800;
-          color: #6c7aab;
+          color: var(--color-xnah-title);
           word-break: break-word;
         }
       }
@@ -57,7 +57,7 @@
         align-items: center;
         margin-left: calc(10 * var(--h5-px));
         @include fontStyle(26, 800, 32);
-        color: #6c7aab;
+        color: var(--color-xnah-title);
 
         &::before {
           position: absolute;
@@ -66,7 +66,7 @@
           width: calc(4 * var(--h5-px));
           height: calc(30 * var(--h5-px));
           content: '';
-          background-color: #4098d8;
+          background-color: var(--color-blue-2q);
           border-radius: calc(3 * var(--h5-px));
         }
       }
@@ -74,7 +74,7 @@
       .status {
         font-size: calc(24 * var(--h5-px));
         font-weight: 500;
-        color: #00b31d;
+        color: var(--color-green-2q);
         white-space: nowrap;
       }
     }
@@ -94,7 +94,7 @@
     &.parlayBalance {
       padding: calc(26 * var(--h5-px)) 0;
       margin: 0 calc(18 * var(--h5-px));
-      border-top: calc(1 * var(--h5-px)) solid #b4dfff;
+      border-top: calc(1 * var(--h5-px)) solid var(--color-line);
     }
 
     .contentItem {
@@ -112,7 +112,7 @@
         font-size: calc(26 * var(--h5-px));
         font-weight: 800;
         line-height: calc(32 * var(--h5-px));
-        color: #4098d8;
+        color: var(--color-blue-2q);
       }
 
       &:last-child {
@@ -132,7 +132,7 @@
       .timeTxt,
       .orderItem {
         @include fontStyle(24, 500, 30);
-        color: #5a5a5a;
+        color: var(--color-text-thuong);
       }
     }
 
@@ -146,7 +146,7 @@
         font-size: calc(26 * var(--h5-px));
         font-weight: 800;
         line-height: calc(32 * var(--h5-px));
-        color: #4098d8;
+        color: var(--color-blue-2q);
         text-decoration: underline;
       }
 
@@ -159,7 +159,7 @@
 
     .bottomContent {
       margin-top: calc(22 * var(--h5-px));
-      border-top: calc(1 * var(--h5-px)) solid #b4dfff;
+      border-top: calc(1 * var(--h5-px)) solid var(--color-line);
 
       &.parlayBottom {
         padding-top: calc(10 * var(--h5-px));
@@ -221,7 +221,7 @@
             top: calc(-6 * var(--h5-px));
             @include fontStyle(16, 500, 20);
             font-style: normal;
-            color: #5a5a5a;
+            color: var(--color-text-thuong);
             white-space: nowrap;
             transform: scale(0.7);
           }
@@ -241,7 +241,7 @@
           width: calc(300 * var(--h5-px));
           height: calc(48 * var(--h5-px));
           @include fontStyle(24, 500, 30);
-          color: $blue-2Q;
+          color: var(--color-blue-2q);
           text-align: center;
 
           .line {
@@ -250,7 +250,7 @@
             display: flex;
             width: 100%;
             height: calc(9 * var(--h5-px));
-            background-color: $blue-2Q;
+            background-color: var(--color-blue-2q);
             border-radius: calc(4.5 * var(--h5-px));
           }
         }
@@ -265,12 +265,12 @@
   /* 部分提前结算 / 预约提前结算 两个标签，对应 h5 antd-mobile Tabs 的样式覆盖 */
   .tabs {
     font-weight: 700;
-    color: #b4dfff;
+    color: var(--color-line);
 
     .tabHeader {
       display: flex;
       justify-content: space-between;
-      border-bottom: solid calc(5 * var(--h5-px)) #b4dfff;
+      border-bottom: solid calc(5 * var(--h5-px)) var(--color-line);
     }
 
     .tab {
@@ -280,7 +280,7 @@
       cursor: pointer;
 
       &.tabActive {
-        color: #4098d8;
+        color: var(--color-blue-2q);
 
         &::after {
           position: absolute;
@@ -289,7 +289,7 @@
           left: 0;
           height: calc(9 * var(--h5-px));
           content: '';
-          background-color: #4098d8;
+          background-color: var(--color-blue-2q);
           border-radius: calc(3.5 * var(--h5-px));
         }
       }
@@ -311,7 +311,7 @@
     margin: calc(10 * var(--h5-px)) 0;
     @include fontStyle(24, 500, 30);
     font-style: italic;
-    color: #d40000;
+    color: var(--color-red-2q);
   }
 
   .btnCon {

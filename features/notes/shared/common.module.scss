@@ -40,7 +40,7 @@
   height: calc(76 * var(--h5-px));
   font-size: calc(28 * var(--h5-px));
   font-weight: 800;
-  color: #4098d8;
+  color: var(--color-blue-2q);
   cursor: pointer;
   background: linear-gradient(180deg, #fefeff 0%, #c1dcff 108.4%);
   border-radius: calc(8 * var(--h5-px));
@@ -58,7 +58,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(0 0 0 / 55%);
+  background: var(--color-mask);
 }
 
 .alertPanel {
@@ -110,7 +110,7 @@
   line-height: calc(30 * var(--h5-px));
 
   .title {
-    color: $text-thuong;
+    color: var(--color-text-thuong);
     white-space: nowrap;
   }
 
@@ -120,7 +120,7 @@
     font-style: normal;
     font-weight: 800;
     line-height: calc(32 * var(--h5-px));
-    color: #4098d8;
+    color: var(--color-blue-2q);
   }
 
   .ellipsis {
@@ -145,7 +145,7 @@
 
   .retry {
     margin-left: calc(12 * var(--h5-px));
-    color: #4098d8;
+    color: var(--color-blue-2q);
   }
 
   .dots {

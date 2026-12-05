@@ -7,7 +7,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.55);
+    background: var(--color-mask);
 }
 
 .modal {
@@ -190,7 +190,7 @@
     font-size: calc(24 * var(--h5-px));
     font-weight: 500;
     line-height: calc(29 * var(--h5-px));
-    color: #5A5A5A;
+    color: var(--color-text-thuong);
 
     :global(p:last-of-type) {
         margin-bottom: 0;
