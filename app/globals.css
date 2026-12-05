@@ -3,7 +3,7 @@
  * 数字按 750 宽设计稿上的 px 写：p-24、w-33、leading-30、fs-28、radius-8 就是设计稿上的 24、33、30、28、8 像素。
  *
  * 下面的 @theme 是全站设计变量唯一的定义处：Tailwind 类名（text-primary、shadow-card）和 SCSS（var(--color-primary)、
- * var(--shadow-card)）都从这里取。清单和用法见 agents/rules/quality-design-tokens.md。
+ * var(--shadow-card)）都从这里取。清单和用法见 agents/rules/quality-design-tokens.md、quality-z-index.md。
  */
 @import "tailwindcss";
 
@@ -28,6 +28,28 @@
 
   /* 卡片投影 */
   --shadow-card: 0 calc(var(--spacing) * 3) calc(var(--spacing) * 20) 0 var(--color-glow);
+
+  /*
+   * 层级：盖在页面上的东西（固定的栏、悬浮按钮、弹层）从下到上排在这里，数值沿用 h5。
+   * 100 以下留给组件内部互相叠放，直接写数字。新加弹层先在这里找位置，见 agents/rules/quality-z-index.md
+   */
+  --z-detail-mask: 100; /* 赛事详情“切换比赛”下拉后面的遮罩 */
+  --z-tabbar: 666; /* 底部导航 */
+  --z-detail-info: 900; /* 赛事详情的比分区：压住下面滚动的内容，在顶栏之下 */
+  --z-detail-header: 910; /* 赛事详情的顶栏 */
+  --z-header: 998; /* 固定在顶部的顶栏 */
+  --z-bet-cart: 999; /* 悬浮的投注单按钮 */
+  --z-back-top: 1000; /* 回到顶部按钮 */
+  --z-popup: 1000; /* 页面里的弹层：联赛筛选、注单的弹窗和加载遮罩 */
+  --z-nav-dropdown: 1010; /* 体育导航展开的“全部体育”面板 */
+  --z-picker: 1100; /* 日期滚轮 */
+  --z-overlay: 2000; /* 全屏浮层：切换比赛、厂商选择、视频悬浮窗 */
+  --z-game-icons: 2003; /* 游戏里的悬浮快捷按钮 */
+  --z-service: 2500; /* 客服弹层 */
+  --z-announcement: 2600; /* 公告弹窗 */
+  --z-risk-otp: 2800; /* 风控验证弹窗 */
+  --z-modal: 3000; /* 通用对话框 */
+  --z-top: 9999; /* 最上层：投注弹层、整页加载。react-hot-toast 的提示自带 9999 */
 
   /* 图片加载前的骨架扫光 */
   --animate-shimmer: shimmer 1.5s ease-in-out infinite;

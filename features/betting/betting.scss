@@ -39,7 +39,7 @@
 .popup-bet {
 	position: fixed;
 	inset: 0;
-	z-index: 9999;
+	z-index: var(--z-top);
 
 	.popup-bet-mask {
 		position: absolute;
@@ -651,7 +651,7 @@
 	position: fixed;
 	right: calc(1 * var(--h5-px));
 	bottom: calc(200 * var(--h5-px));
-	z-index: 999;
+	z-index: var(--z-bet-cart);
 
 	.bet-cart-wrap {
 		position: relative;

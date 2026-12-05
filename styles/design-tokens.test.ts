@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-/** 设计变量的约定，见 agents/rules/quality-design-tokens.md */
+/** 设计变量的约定，见 agents/rules/quality-design-tokens.md 和 quality-z-index.md */
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const THEME_FILE = "app/globals.css";
 const SCANNED_DIRS = ["app", "features", "ui", "domain", "lib", "styles"];
@@ -71,5 +71,58 @@ describe("设计变量", () => {
   it("设计稿 px 的换算系数只在主题里定义一次", () => {
     const defines = sources.filter((file) => /--(?:spacing|h5-px)\s*:/.test(read(file)));
     expect(defines).toEqual([THEME_FILE]);
+  });
+});
+
+const zTokens = [...read(THEME_FILE).matchAll(/--z-([\w-]+):\s*(\d+)\s*;/g)].map((m) => ({ name: m[1], value: Number(m[2]) }));
+
+/**
+ * 从 h5 照搬过来的大数值，都在各自父元素的叠放范围里，不和全局层比较。
+ * 改成小数字要逐个确认父元素确实圈住了它；这里只减不增。
+ */
+const LEGACY_LOCAL_Z = [
+  "features/betting/betting.scss: 1200",
+  "features/games/list/list-header.tsx: 2001",
+  "features/games/list/list-header.tsx: 2002",
+  "features/login/announcement.module.scss: 1005",
+  "features/login/announcement.module.scss: 1006",
+  "features/login/me-input.module.scss: 100",
+  "features/login/me-input.module.scss: 101",
+  "features/notes/notes.module.scss: 100",
+  "features/shell/with-header.module.scss: 999",
+  "features/sport-detail/info/match-info.module.scss: 2001",
+];
+
+describe("层级", () => {
+  it("主题里的层级从下到上排列", () => {
+    expect(zTokens.length).toBeGreaterThan(0);
+    expect(zTokens.map((t) => t.value)).toEqual(zTokens.map((t) => t.value).toSorted((a, b) => a - b));
+  });
+
+  it("规范文档的表格和主题里的定义一致", () => {
+    const doc = read("agents/rules/quality-z-index.md").split("\n");
+    const rows = zTokens.map((t) => `| \`--z-${t.name}\` | ${t.value} |`);
+    expect(rows.filter((row) => !doc.some((line) => line.startsWith(row)))).toEqual([]);
+  });
+
+  it("100 及以上的层级用 var(--z-*)，不写数字", () => {
+    const literal = /z-index:\s*-?(\d+)|zIndex:\s*-?(\d+)|(?<![\w-])-?z-(\d+)(?![\w-])/g;
+    const found = sources
+      .filter((file) => file !== THEME_FILE)
+      .flatMap((file) =>
+        [...withoutComments(file, read(file)).matchAll(literal)]
+          .map((m) => Number(m[1] ?? m[2] ?? m[3]))
+          .filter((value) => value >= 100)
+          .map((value) => `${file}: ${value}`),
+      );
+    expect(found.toSorted()).toEqual(LEGACY_LOCAL_Z);
+  });
+
+  it("引用的层级变量都在主题里定义过", () => {
+    const defined = new Set(zTokens.map((t) => t.name));
+    const unknown = sources.flatMap((file) =>
+      [...read(file).matchAll(/var\(--z-([\w-]+)\)|z-\(--z-([\w-]+)\)/g)].map((m) => m[1] ?? m[2]).filter((name) => !defined.has(name)).map((name) => `${file}: --z-${name}`),
+    );
+    expect(unknown).toEqual([]);
   });
 });

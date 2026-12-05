@@ -4,7 +4,7 @@
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 100;
+    z-index: var(--z-detail-mask);
     background-color: rgba($color: #00101F, $alpha: .65);
 }
 
@@ -14,7 +14,7 @@
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 2000;
+    z-index: var(--z-overlay);
     overflow: hidden;
 }
 
