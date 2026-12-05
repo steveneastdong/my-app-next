@@ -20,7 +20,7 @@ tags: reference, files
 | FB 体育数据源 | `lib/fb-api.ts` |
 | 体育公共类型、常量、赔率、投注单状态 | `domain/sports/` |
 | 钱包余额 | `domain/wallet.ts` |
-| 弹窗、加载、错误页、数字键盘 | `ui/` |
+| 弹窗、加载、错误页、数字键盘、轮播 Banner | `ui/` |
 | 模块依赖规则 | `eslint.config.mjs` 的 `boundaryRules` |
 | px 换算 | `scripts/postcss-h5-px.cjs` |
 | h5 原项目（行为参照） | `../game-sport-h5` |

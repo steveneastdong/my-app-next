@@ -89,7 +89,7 @@ features/           业务模块
   login/            登录
   games/            游戏大厅、列表、进入游戏
 domain/             多个业务模块共用的业务代码：体育（类型、赔率、投注单状态）、钱包；不依赖 features
-ui/                 不含业务的通用界面组件：弹窗、加载、错误页、数字键盘；只依赖 lib
+ui/                 不含业务的通用界面组件：弹窗、加载、错误页、数字键盘、轮播 Banner；只依赖 lib
 lib/                各模块共用的基础代码，不依赖 features、domain 和 ui
 styles/h5/          从 h5 迁移来的全局样式和 SCSS 变量
 assets/h5/          从 h5 迁移来的图片

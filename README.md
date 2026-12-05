@@ -52,7 +52,7 @@ features/           业务模块
 domain/             多个业务模块共用的业务代码，不依赖 features
   sports/           体育：类型、常量、赔率、投注单状态、加入投注单、赛事列表请求、比赛秒表
   wallet.ts         钱包余额
-ui/                 不含业务的通用界面组件：弹窗、加载、错误页、数字键盘；只依赖 lib
+ui/                 不含业务的通用界面组件：弹窗、加载、错误页、数字键盘、轮播 Banner；只依赖 lib
 lib/                各模块共用的基础代码，不依赖 features、domain 和 ui
   request.ts        浏览器端请求（登录过期、维护等统一处理）
   api-error.ts      请求失败时抛出的唯一错误类型 ApiError

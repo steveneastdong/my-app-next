@@ -1,18 +1,23 @@
 "use client";
 
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 import { Autoplay, EffectCoverflow, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { BannerSlide } from "./banner-swiper";
 
-/** 大厅 Banner 的 Swiper 轮播，由 banner.tsx 在水合后按需加载（样式在 banner.tsx 里随首屏引入） */
-export default function BannerSwiper({
+/** Banner 的 Swiper 轮播，由 banner-swiper.tsx 在水合后按需加载（Swiper 的样式在那边随首屏引入） */
+export default function BannerSwiperCarousel({
 	className,
+	style,
 	coverflow,
+	autoplayDelay,
 	slides,
 }: {
 	className: string;
+	style: CSSProperties;
 	coverflow: ComponentProps<typeof Swiper>["coverflowEffect"];
-	slides: { key: string; node: ReactNode }[];
+	autoplayDelay: number;
+	slides: BannerSlide[];
 }) {
 	return (
 		<Swiper
@@ -23,8 +28,9 @@ export default function BannerSwiper({
 			coverflowEffect={coverflow}
 			modules={[Autoplay, EffectCoverflow, Pagination]}
 			className={className}
+			style={style}
 			pagination={{ clickable: true }}
-			autoplay={{ delay: 10000, disableOnInteraction: false }}
+			autoplay={{ delay: autoplayDelay, disableOnInteraction: false }}
 		>
 			{slides.map((el) => (
 				<SwiperSlide key={el.key}>{el.node}</SwiperSlide>

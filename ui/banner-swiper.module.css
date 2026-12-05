@@ -1,14 +1,16 @@
 /*
  * 只放 Swiper 自带类名的覆盖样式。这些不能写成 Tailwind 工具类：工具类在 @layer 里，优先级低于 Swiper 自己不分层的样式。
  * 数字是设计稿 px，乘 var(--spacing) 换算（与 Tailwind 的 w-674 等同一个公式）。
+ * 图片宽度和圆点区的高度每处不同，由 banner-swiper.tsx 用 --banner-slide-width、--banner-pagination-space 传进来。
+ * 根节点带上 Swiper 的 .swiper 一起选：只写 .root 时与 Swiper 的 .swiper { padding: 0 } 同级，谁生效要看两份样式的加载顺序。
  */
-.swiperInner {
+.root:global(.swiper) {
   position: relative;
   width: 100%;
-  padding-bottom: calc(var(--spacing) * 63);
+  padding-bottom: var(--banner-pagination-space);
 
   :global(.swiper-slide) {
-    width: calc(var(--spacing) * 674);
+    width: var(--banner-slide-width);
   }
 
   :global(.swiper-pagination) {

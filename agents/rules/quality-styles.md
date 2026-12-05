@@ -26,7 +26,7 @@ h5 的设计稿宽 750。不管写 SCSS 还是 Tailwind，数字都直接写设�
 
 - 任意值里的 px 是真实像素，要按设计稿换算的写 `--spacing(N)`：`shadow-[0_--spacing(5)_--spacing(35)_0_rgba(0,92,230,0.2)]`、`backdrop-blur-[--spacing(5)]`、`border-[length:--spacing(2)]`。`border-2` 是真实的 2 像素。
 - 类名必须在源码里完整出现，拼出来的（`` `before:${SHADOW}` ``）不会生成样式。按状态切换时用两组互不重叠的完整类名，不要靠后写的类覆盖先写的。
-- 工具类的优先级低于没有分层的样式（Swiper 自带的样式、h5 的全局样式）。要覆盖第三方类名时，在组件旁边放一个普通的 `.module.css`，数字写 `calc(var(--spacing) * N)`，见 `features/games/lobby/banner.module.css`。
+- 工具类的优先级低于没有分层的样式（Swiper 自带的样式、h5 的全局样式）。要覆盖第三方类名时，在组件旁边放一个普通的 `.module.css`，数字写 `calc(var(--spacing) * N)`，见 `ui/banner-swiper.module.css`。
 - `scale-*`、`translate-*` 改的是独立的 `scale`、`translate` 属性。过渡或动画作用在 `transform` 上时写 `[transform:scale(0.2)]`，否则不会动。
 - `ease-out` 这些是 Tailwind 自己的曲线，和 CSS 关键字不是同一条。要和 h5 的过渡完全一样就写整条：`[transition:left_0.3s_ease-out,bottom_0.3s_ease-out]`。
 - 背景图在 TSX 里 import 后用 `style={{ backgroundImage }}` 传；伪元素上的背景图用 CSS 变量传，见 `features/games/lobby/sections.tsx`。
