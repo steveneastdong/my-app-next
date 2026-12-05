@@ -111,7 +111,7 @@ export function QuickIcons() {
   return (
     <div
       ref={box}
-      className="fixed left-0 z-(--z-game-icons) inline-flex touch-none items-end select-none [transition:left_0.3s_ease-out,bottom_0.3s_ease-out]"
+      className="fixed left-0 z-(--z-float) inline-flex touch-none items-end select-none [transition:left_0.3s_ease-out,bottom_0.3s_ease-out]"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

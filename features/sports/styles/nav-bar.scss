@@ -5,7 +5,8 @@
 		position: absolute;
 		top: 0;
 		left: 0;
-		z-index: var(--z-nav-dropdown);
+		// 局部层：外面的吸顶栏（.fixed-header）已经圈住它，只需要高过栏里的页签和筛选条
+		z-index: 10;
 		width: 100%;
 
 		.tab-content-container {

@@ -42,7 +42,7 @@ function MenuOverlay({ categoryId, category, onClose }: { categoryId: GameCatego
   useLockBodyScroll();
 
   return (
-    <div className="fixed inset-0 z-(--z-overlay) bg-[rgba(240,250,255,0.82)] backdrop-blur-[--spacing(4.5)]">
+    <div className="fixed inset-0 z-(--z-popup) bg-[rgba(240,250,255,0.82)] backdrop-blur-[--spacing(4.5)]">
       <div className="mx-auto flex h-full w-660 flex-col items-stretch">
         <div className="mx-25 mt-66 mb-28 flex justify-end">
           <a className="size-60 bg-contain bg-center bg-no-repeat" style={CLOSE_IMAGE} onClick={onClose} aria-label="Đóng" />

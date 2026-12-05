@@ -1,6 +1,7 @@
 .matchInfo {
     position: relative;
-    z-index: var(--z-detail-info);
+    // 比分区和顶栏共用一张背景图，要压住下面滚动的内容，又不能盖住顶栏
+    z-index: calc(var(--z-bar) - 1);
     padding-top: calc(120 * var(--h5-px));
     padding-bottom: calc(23 * var(--h5-px));
     background: url("https://thang.2qwin.top/file/static/sports/images/sports/img/SportDetail/bg.png") no-repeat 50% calc(-42 * var(--h5-px));
@@ -486,7 +487,7 @@
     position: fixed;
     right: calc(20 * var(--h5-px));
     bottom: calc(20 * var(--h5-px));
-    z-index: var(--z-overlay);
+    z-index: var(--z-popup);
     width: calc(464 * var(--h5-px));
     height: auto;
 

@@ -31,8 +31,8 @@
 		bottom: calc(120 * var(--h5-px));
 		width: calc(80 * var(--h5-px));
 		height: calc(80 * var(--h5-px));
-		// h5 原样没有层级，滚动时会被赔率滑块区域盖住；提到最前，低于联赛筛选等弹层（1010）
-		z-index: var(--z-back-top);
+		// h5 原样没有层级，滚动时会被赔率滑块区域盖住；提到悬浮按钮这一层，低于联赛筛选等弹层
+		z-index: var(--z-float);
 
 		&:active {
 			opacity: 0.8;

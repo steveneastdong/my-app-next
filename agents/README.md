@@ -26,7 +26,7 @@
 - [quality-no-reformatting](rules/quality-no-reformatting.md) - 不要重新格式化文件
 - [quality-styles](rules/quality-styles.md) - 样式里的数字都按设计稿的 px 写（SCSS 和 Tailwind）
 - [quality-design-tokens](rules/quality-design-tokens.md) - 颜色、渐变和投影用设计变量，不写字面量
-- [quality-z-index](rules/quality-z-index.md) - 全局层级用 --z-* 变量，组件内部写小数字
+- [quality-z-index](rules/quality-z-index.md) - 全局层级用五个 --z-* 变量，组件内部写小数字
 
 ### 数据（data，影响：HIGH）
 

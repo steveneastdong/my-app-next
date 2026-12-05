@@ -651,7 +651,7 @@
 	position: fixed;
 	right: calc(1 * var(--h5-px));
 	bottom: calc(200 * var(--h5-px));
-	z-index: var(--z-bet-cart);
+	z-index: var(--z-float);
 
 	.bet-cart-wrap {
 		position: relative;

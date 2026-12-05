@@ -4,7 +4,8 @@
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: var(--z-detail-mask);
+    // 遮罩只压暗下面的内容，比分区和顶栏保持原样
+    z-index: calc(var(--z-bar) - 2);
     background-color: rgba($color: #00101F, $alpha: .65);
 }
 
@@ -14,7 +15,7 @@
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: var(--z-overlay);
+    z-index: var(--z-popup);
     overflow: hidden;
 }
 
