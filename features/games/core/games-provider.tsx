@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, use, type ReactNode } from "react";
-import { FullPageLoading } from "@/features/shell/loading";
+import { FullPageLoading } from "@/ui/loading";
 import { useFallbackData } from "@/lib/hooks";
 import { getGameMenu } from "./api";
 import { buildGames } from "./build-games";

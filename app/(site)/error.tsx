@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { ErrorView, errorButton, errorButtonSecondary } from "@/features/shell/error-view";
+import { ErrorView, errorButton, errorButtonSecondary } from "@/ui/error-view";
 
 /**
  * 页面渲染出错时的兜底界面（h5 没有对应页面，出错时是白屏）。

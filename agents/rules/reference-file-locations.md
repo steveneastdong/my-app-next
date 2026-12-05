@@ -18,7 +18,7 @@ tags: reference, files
 | 本地存储键名 | `lib/storage.ts` |
 | FB 体育数据源 | `lib/fb-api.ts` |
 | 体育公共类型、常量、工具 | `lib/sports/` |
-| 弹窗 | `features/shell/modal.tsx` |
+| 弹窗、加载、错误页 | `ui/` |
 | 模块依赖规则 | `eslint.config.mjs` 的 `FEATURE_DEPS` |
 | px 换算 | `scripts/postcss-h5-px.cjs` |
 | h5 原项目（行为参照） | `../game-sport-h5` |

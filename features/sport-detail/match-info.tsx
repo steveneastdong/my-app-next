@@ -6,7 +6,7 @@ import iconAlert from "@/assets/h5/sports/img/icon-alert.png";
 import iconInformation from "@/assets/h5/sports/img/icon-information.png";
 import iconAnimationSvg from "@/assets/h5/sports/svg/icon-animation.svg";
 import iconVideoSvg from "@/assets/h5/sports/svg/icon-video.svg";
-import { alertModal } from "@/features/shell/modal";
+import { alertModal } from "@/ui/modal";
 import { COMPANY_LOGO } from "@/lib/sports/constants";
 import { useSession } from "@/lib/session";
 import { matchVideoStatistics } from "./api";

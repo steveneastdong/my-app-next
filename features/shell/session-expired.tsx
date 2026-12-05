@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { setSessionExpiredHandler } from "@/lib/request";
 import { clearSession } from "@/lib/session";
-import { alertModal } from "./modal";
+import { alertModal } from "@/ui/modal";
 
 let open = false;
 

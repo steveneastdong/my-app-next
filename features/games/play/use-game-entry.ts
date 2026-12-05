@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
-import { alertModal } from "@/features/shell/modal";
+import { alertModal } from "@/ui/modal";
 import { hasUser } from "@/lib/session";
 import { getGameEntry } from "../core/api";
 import { useGameEntryLoading } from "../core/entry-loading";

@@ -8,7 +8,7 @@ import { hasSubList, isSelfSports } from "@/features/games/core/shared";
 import type { GameCategory, Games } from "@/features/games/core/types";
 import { GameList } from "@/features/games/list/game-list";
 import { ListQueryProvider } from "@/features/games/list/list-query";
-import { FullPageLoading } from "@/features/shell/loading";
+import { FullPageLoading } from "@/ui/loading";
 
 export const metadata: Metadata = { title: "Sảnh Game - 2Q" };
 

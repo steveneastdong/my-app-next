@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import closeImg from "@/assets/h5/common/img/close.png";
 import warningRedImg from "@/assets/h5/common/img/warningRed.png";
 import warningSvg from "@/assets/h5/common/svg/warning.svg";
-import { alertModal } from "@/features/shell/modal";
+import { alertModal } from "@/ui/modal";
 import type { ApiResult } from "@/lib/types";
 import { getUserName } from "@/lib/session";
 import { checkRiskOtpApi, sendRiskOtpApi } from "./api";
