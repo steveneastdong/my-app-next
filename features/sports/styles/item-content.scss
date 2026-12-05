@@ -523,6 +523,9 @@
 // 赔率区改为原生横向滚动（替代 Swiper 的拖动），保留 Swiper 的类名与外观
 .odds-slider-wrapper {
 	overflow-x: auto;
+	// 只写 overflow-x 时浏览器会把纵向也算成 auto，而滑块下面留给滚动条的外边距（h5 原样的 35px）
+	// 让内容比容器高出一截，赔率区就能上下拖动。h5 的 Swiper 不是滚动容器，没有这个问题
+	overflow-y: hidden;
 	scroll-snap-type: x mandatory;
 	scrollbar-width: none;
 	overscroll-behavior-x: contain;
