@@ -1,7 +1,7 @@
 .barSidebar {
 	position: absolute;
 	top: 47.5%;
-	right: 30.8px;
+	right: calc(30.8 * var(--h5-px));
 	z-index: 9;
 	display: flex;
 	flex-flow: column wrap-reverse;
@@ -14,12 +14,12 @@
 
 	.charItem {
 		box-sizing: border-box;
-		width: 34px;
-		height: 34px;
-		margin-top: 25px;
-		font-size: 26px;
+		width: calc(34 * var(--h5-px));
+		height: calc(34 * var(--h5-px));
+		margin-top: calc(25 * var(--h5-px));
+		font-size: calc(26 * var(--h5-px));
 		font-weight: 800;
-		line-height: 34px;
+		line-height: calc(34 * var(--h5-px));
 		color: #35c0ff;
 		text-align: center;
 		cursor: pointer;
@@ -33,15 +33,15 @@
 			&::after {
 				position: absolute;
 				top: 50%;
-				right: -5px;
-				width: 72px;
-				height: 74px;
-				font-size: 50px;
+				right: calc(-5 * var(--h5-px));
+				width: calc(72 * var(--h5-px));
+				height: calc(74 * var(--h5-px));
+				font-size: calc(50 * var(--h5-px));
 				font-weight: 800;
-				line-height: 72px;
+				line-height: calc(72 * var(--h5-px));
 				content: attr(data-index);
 				background-color: #35c0ff;
-				border-radius: 72px;
+				border-radius: calc(72 * var(--h5-px));
 				transform: translate(-50%, -50%);
 			}
 		}

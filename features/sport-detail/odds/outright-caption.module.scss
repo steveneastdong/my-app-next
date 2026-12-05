@@ -1,17 +1,17 @@
 .outrightCaption {
-    margin: 0 28px;
-    height: 78px;
-    border-radius: 26px;
+    margin: 0 calc(28 * var(--h5-px));
+    height: calc(78 * var(--h5-px));
+    border-radius: calc(26 * var(--h5-px));
     background: #FFF;
-    box-shadow: 0px 2px 21px 1px rgba(108, 210, 231, 0.32);
+    box-shadow: 0 calc(2 * var(--h5-px)) calc(21 * var(--h5-px)) calc(1 * var(--h5-px)) rgba(108, 210, 231, 0.32);
 
     display: flex;
     align-items: center;
 
     .caption {
-        margin-left: 22px;
+        margin-left: calc(22 * var(--h5-px));
         color: #35c0ff;
-        font-size: 26px;
+        font-size: calc(26 * var(--h5-px));
         font-weight: 800;
     }
 
@@ -19,14 +19,14 @@
         flex: 1;
         color: #5A5A5A;
         text-align: right;
-        font-size: 22px;
+        font-size: calc(22 * var(--h5-px));
         font-weight: 600;
     }
 
     .arrow {
-        width: 16px;
-        height: 16px;
-        margin: 0 14px 3px 8px;
+        width: calc(16 * var(--h5-px));
+        height: calc(16 * var(--h5-px));
+        margin: 0 calc(14 * var(--h5-px)) calc(3 * var(--h5-px)) calc(8 * var(--h5-px));
 
         svg,
 

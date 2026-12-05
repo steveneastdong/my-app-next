@@ -12,16 +12,16 @@
 
 .modal {
     position: relative;
-    width: 680px;
-    margin-bottom: 90px;
+    width: calc(680 * var(--h5-px));
+    margin-bottom: calc(90 * var(--h5-px));
 }
 
 .close {
     position: absolute;
-    bottom: -90px;
+    bottom: calc(-90 * var(--h5-px));
     left: 50%;
-    width: 60px;
-    height: 60px;
+    width: calc(60 * var(--h5-px));
+    height: calc(60 * var(--h5-px));
     background: url('../../assets/h5/mine/announcement-close.png') no-repeat 50% 50%;
     background-size: contain;
     transform: translateX(-50%);
@@ -29,27 +29,27 @@
 
 .body {
     position: relative;
-    margin-top: 100px;
+    margin-top: calc(100 * var(--h5-px));
 
     &::before {
         position: absolute;
         inset: 0;
         content: '';
         background: #297AFD;
-        backdrop-filter: blur(4px);
-        border: 1px solid rgb(46 200 255 / 80%);
-        border-radius: 30px;
-        box-shadow: 0 4px 4px 0 rgb(0 0 0 / 25%);
+        backdrop-filter: blur(calc(4 * var(--h5-px)));
+        border: calc(1 * var(--h5-px)) solid rgb(46 200 255 / 80%);
+        border-radius: calc(30 * var(--h5-px));
+        box-shadow: 0 calc(4 * var(--h5-px)) calc(4 * var(--h5-px)) 0 rgb(0 0 0 / 25%);
         opacity: 0.8;
     }
 
     &::after {
         position: absolute;
-        top: -291px;
+        top: calc(-291 * var(--h5-px));
         left: 50%;
-        width: 450px;
-        height: 392px;
-        margin-left: -225px;
+        width: calc(450 * var(--h5-px));
+        height: calc(392 * var(--h5-px));
+        margin-left: calc(-225 * var(--h5-px));
         content: '';
         background: url('https://thang.2qwin.top/file/static/sports/images/mine/img/announcement-logo.png') no-repeat;
         background-size: contain;
@@ -59,23 +59,23 @@
 .wrapper {
     position: relative;
     z-index: 1005;
-    padding-top: 71px;
-    padding-bottom: 42px;
+    padding-top: calc(71 * var(--h5-px));
+    padding-bottom: calc(42 * var(--h5-px));
 
     >div {
-        max-height: 720px;
+        max-height: calc(720 * var(--h5-px));
         overflow-x: hidden;
         overflow-y: auto;
     }
 }
 
 .list {
-    margin: 0 14px;
+    margin: 0 calc(14 * var(--h5-px));
 
     .item {
-        margin-top: 30px;
+        margin-top: calc(30 * var(--h5-px));
         background: #FFF;
-        border-radius: 15px;
+        border-radius: calc(15 * var(--h5-px));
     }
 
     .caption {
@@ -86,36 +86,36 @@
             position: relative;
             z-index: 1006;
             flex: 1;
-            padding: 19px 37px;
-            font-size: 26px;
+            padding: calc(19 * var(--h5-px)) calc(37 * var(--h5-px));
+            font-size: calc(26 * var(--h5-px));
             font-weight: 700;
-            line-height: 32px;
+            line-height: calc(32 * var(--h5-px));
             color: #FFF;
             background: #54C0F9;
-            border-radius: 13px;
+            border-radius: calc(13 * var(--h5-px));
         }
 
         .arrow {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 54px;
-            padding-left: 14px;
-            margin-top: 5px;
-            margin-left: -14px;
+            width: calc(54 * var(--h5-px));
+            padding-left: calc(14 * var(--h5-px));
+            margin-top: calc(5 * var(--h5-px));
+            margin-left: calc(-14 * var(--h5-px));
 
             img,
             svg {
                 display: block;
-                width: 26px;
-                height: 14px;
+                width: calc(26 * var(--h5-px));
+                height: calc(14 * var(--h5-px));
             }
         }
     }
 
     .content {
         display: none;
-        padding-bottom: 30px;
+        padding-bottom: calc(30 * var(--h5-px));
     }
 
     .expanded {
@@ -139,15 +139,15 @@
 
 .swiper {
     position: relative;
-    padding-top: 20px;
+    padding-top: calc(20 * var(--h5-px));
 
     .swiperInner {
-        padding-bottom: 20px;
+        padding-bottom: calc(20 * var(--h5-px));
     }
 
     .picture {
-        width: 620px;
-        height: 413.3px;
+        width: calc(620 * var(--h5-px));
+        height: calc(413.3 * var(--h5-px));
         margin: 0 auto;
         background-repeat: no-repeat;
         background-size: cover;
@@ -161,12 +161,12 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 10px;
+        height: calc(10 * var(--h5-px));
 
         a {
-            width: 10px;
-            height: 10px;
-            margin: 0 5px;
+            width: calc(10 * var(--h5-px));
+            height: calc(10 * var(--h5-px));
+            margin: 0 calc(5 * var(--h5-px));
             overflow: hidden;
             background-color: #54C0F9;
             border-radius: 50%;
@@ -174,22 +174,22 @@
         }
 
         .current {
-            width: 40px;
-            height: 5px;
-            margin: 0 4px;
-            border-radius: 3px;
+            width: calc(40 * var(--h5-px));
+            height: calc(5 * var(--h5-px));
+            margin: 0 calc(4 * var(--h5-px));
+            border-radius: calc(3 * var(--h5-px));
         }
     }
 
 }
 
 .textContent {
-    width: 576px;
-    padding-top: 30px;
+    width: calc(576 * var(--h5-px));
+    padding-top: calc(30 * var(--h5-px));
     margin: 0 auto;
-    font-size: 24px;
+    font-size: calc(24 * var(--h5-px));
     font-weight: 500;
-    line-height: 29px;
+    line-height: calc(29 * var(--h5-px));
     color: #5A5A5A;
 
     :global(p:last-of-type) {
@@ -202,10 +202,10 @@
 }
 
 .preferred {
-    margin: 30px 5px 0;
+    margin: calc(30 * var(--h5-px)) calc(5 * var(--h5-px)) 0;
 
     .title{
-        padding: 0 80px;
+        padding: 0 calc(80 * var(--h5-px));
         text-align: center;
         color: white;
         @include fontStyle(26,700,32);
@@ -220,7 +220,7 @@
     }
 
     .textContent {
-        width: 610px;
+        width: calc(610 * var(--h5-px));
         color: #fff;
         // text-align: center;
     }

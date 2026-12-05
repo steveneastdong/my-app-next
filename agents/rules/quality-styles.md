@@ -1,16 +1,16 @@
 ---
-title: 样式里的数字都按设计稿的 px 写
+title: 样式里的长度按设计稿的 px 换算
 impact: MEDIUM
 tags: quality, styles, scss, tailwind
 ---
 
-## 样式里的数字都按设计稿的 px 写
+## 样式里的长度按设计稿的 px 换算
 
 **Impact: MEDIUM**
 
-h5 的设计稿宽 750。不管写 SCSS 还是 Tailwind，数字都直接写设计稿上的 px，换算到屏幕由工具完成。
+h5 的设计稿宽 750，页面上的长度都是设计稿上的 px 乘一个随屏幕宽度变化的系数。这个系数是 CSS 变量：SCSS 里叫 `--h5-px`（`styles/h5/base.scss`），Tailwind 里叫 `--spacing`（`app/globals.css`），两个是同一个公式。构建时不再做任何换算。
 
-**SCSS（从 h5 迁移来的样式）。** 由 `scripts/postcss-h5-px.cjs` 换算。不想被换算的值写大写 `PX`。`$color-primary` 等变量和 mixin 已全局注入，可以直接用。
+**SCSS（从 h5 迁移来的样式）。** 设计稿上的 28px 写成 `calc(28 * var(--h5-px))`。直接写的 `28px` 就是真实的 28 像素，只用在不该随屏幕缩放的地方（细边框、照搬组件库的样式）。`fontStyle(27, 700, 33)` 这个 mixin 的字号和行高传设计稿上的数字，里面已经换算。`$color-primary` 等变量和 mixin 已全局注入，可以直接用。
 
 **Tailwind（新写的组件）。** 主题在 `app/globals.css`，`--spacing` 就是设计稿上的 1px：
 
@@ -36,6 +36,7 @@ h5 的设计稿宽 750。不管写 SCSS 还是 Tailwind，数字都直接写设�
 
 ```scss
 .icon { width: 4.4vw; }
+.title { font-size: 28px; }  // 想写设计稿上的 28，却成了固定 28 像素
 ```
 
 ```tsx
@@ -45,8 +46,8 @@ h5 的设计稿宽 750。不管写 SCSS 还是 Tailwind，数字都直接写设�
 **正确：**
 
 ```scss
-.icon { width: 33PX; }       // 固定 33 像素，不换算
-.title { font-size: 28px; }  // 设计稿上的 28，会被换算
+.icon { width: 33px; }                           // 固定 33 像素
+.title { font-size: calc(28 * var(--h5-px)); }  // 设计稿上的 28
 ```
 
 ```tsx

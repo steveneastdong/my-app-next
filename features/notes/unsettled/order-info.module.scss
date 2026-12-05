@@ -6,47 +6,47 @@
 
   .subTitle {
     .home {
-      margin-right: 20px;
-      font-size: 24px;
+      margin-right: calc(20 * var(--h5-px));
+      font-size: calc(24 * var(--h5-px));
       font-weight: 500;
       color: #d40000;
     }
 
     .item {
-      margin-right: 20px;
-      font-size: 24px;
+      margin-right: calc(20 * var(--h5-px));
+      font-size: calc(24 * var(--h5-px));
       font-weight: 500;
       color: #5a5a5a;
 
       span {
-        margin-right: 5px;
+        margin-right: calc(5 * var(--h5-px));
       }
     }
 
     .odds {
-      font-size: 26px;
+      font-size: calc(26 * var(--h5-px));
       font-weight: 800;
-      line-height: 32px;
+      line-height: calc(32 * var(--h5-px));
       color: #4098d8;
     }
   }
 }
 
 .infoContent {
-  border-top: 1px solid #b4dfff;
+  border-top: calc(1 * var(--h5-px)) solid #b4dfff;
 
   .mainTitle {
     display: flex;
     align-items: flex-start;
-    margin: 13px 0 15px;
+    margin: calc(13 * var(--h5-px)) 0 calc(15 * var(--h5-px));
     @include fontStyle(26, 800, 32);
     color: #6c7aab;
     text-align: left;
 
     .icon {
-      width: 48px;
-      height: 48px;
-      margin-right: 10px;
+      width: calc(48 * var(--h5-px));
+      height: calc(48 * var(--h5-px));
+      margin-right: calc(10 * var(--h5-px));
     }
   }
 }

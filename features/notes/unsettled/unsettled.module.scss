@@ -7,49 +7,49 @@
   justify-content: flex-start;
   width: 100%;
   height: 100%;
-  padding-top: 20px;
+  padding-top: calc(20 * var(--h5-px));
 
   .scrollerWrapper {
     display: flex;
     flex-direction: column;
-    row-gap: 23px;
+    row-gap: calc(23 * var(--h5-px));
     margin-top: 0;
   }
 }
 
 .earlySettle {
-  border-radius: 16px;
+  border-radius: calc(16 * var(--h5-px));
 
   .earlyPanel {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    width: 715px;
-    min-height: 585px;
-    padding-bottom: 23px;
+    width: calc(715 * var(--h5-px));
+    min-height: calc(585 * var(--h5-px));
+    padding-bottom: calc(23 * var(--h5-px));
     overflow: hidden;
     background-color: white;
-    border: 2px solid #dafbff;
-    border-radius: 16px;
+    border: calc(2 * var(--h5-px)) solid #dafbff;
+    border-radius: calc(16 * var(--h5-px));
 
     .head {
-      min-height: 182px;
-      padding: 23px 0;
+      min-height: calc(182 * var(--h5-px));
+      padding: calc(23 * var(--h5-px)) 0;
       color: white;
       text-align: center;
       background-color: #0b9ff2;
 
       .title {
-        font-size: 34px;
+        font-size: calc(34 * var(--h5-px));
         font-weight: 800;
-        line-height: 42px;
+        line-height: calc(42 * var(--h5-px));
       }
 
       .subTitle {
-        margin-top: 11px;
-        font-size: 24px;
+        margin-top: calc(11 * var(--h5-px));
+        font-size: calc(24 * var(--h5-px));
         font-weight: 500;
-        line-height: 30px;
+        line-height: calc(30 * var(--h5-px));
 
         i {
           font-style: normal;
@@ -62,7 +62,7 @@
       display: flex;
       flex: 1;
       flex-direction: column;
-      row-gap: 34px;
+      row-gap: calc(34 * var(--h5-px));
       align-items: center;
       justify-content: center;
 
@@ -70,10 +70,10 @@
         display: flex;
         justify-content: space-between;
         width: 100%;
-        padding: 0 81px;
-        font-size: 24px;
+        padding: 0 calc(81 * var(--h5-px));
+        font-size: calc(24 * var(--h5-px));
         font-weight: 500;
-        line-height: 30px;
+        line-height: calc(30 * var(--h5-px));
         color: #5a5a5a;
 
         span + span {
@@ -86,32 +86,32 @@
     .btnArea {
       display: flex;
       flex-direction: column;
-      row-gap: 12px;
-      padding: 0 24px;
+      row-gap: calc(12 * var(--h5-px));
+      padding: 0 calc(24 * var(--h5-px));
     }
   }
 }
 
 .preSettleDetail {
-  width: 650px;
-  padding: 48px 68px;
+  width: calc(650 * var(--h5-px));
+  padding: calc(48 * var(--h5-px)) calc(68 * var(--h5-px));
   background-color: white;
-  border: 2px solid #dafbff;
-  border-radius: 16px;
+  border: calc(2 * var(--h5-px)) solid #dafbff;
+  border-radius: calc(16 * var(--h5-px));
 
   .detail {
     display: flex;
     flex-direction: column;
-    row-gap: 34px;
+    row-gap: calc(34 * var(--h5-px));
     width: 100%;
 
     .item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 24px;
+      font-size: calc(24 * var(--h5-px));
       font-weight: 500;
-      line-height: 30px;
+      line-height: calc(30 * var(--h5-px));
       color: #5a5a5a;
 
       p + p {
@@ -125,10 +125,10 @@
 .cancelAlert {
   @include flex-column-center;
   justify-content: space-between;
-  width: 695px;
-  height: 320px;
-  padding: 29px 32px;
-  border-radius: 15px;
+  width: calc(695 * var(--h5-px));
+  height: calc(320 * var(--h5-px));
+  padding: calc(29 * var(--h5-px)) calc(32 * var(--h5-px));
+  border-radius: calc(15 * var(--h5-px));
 
   .title {
     @include fontStyle(34, 800, 42);
@@ -143,6 +143,6 @@
 
   .btnCon {
     @include flex-row-center;
-    column-gap: 20px;
+    column-gap: calc(20 * var(--h5-px));
   }
 }

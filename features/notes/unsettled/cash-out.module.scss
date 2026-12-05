@@ -4,24 +4,24 @@
   @include flex-row-center;
   justify-content: space-between;
   width: 100%;
-  padding: 16px 18px 16px 16px;
-  margin: 14px 8px 14px 0;
+  padding: calc(16 * var(--h5-px)) calc(18 * var(--h5-px)) calc(16 * var(--h5-px)) calc(16 * var(--h5-px));
+  margin: calc(14 * var(--h5-px)) calc(8 * var(--h5-px)) calc(14 * var(--h5-px)) 0;
   background-color: white;
-  border: 1px solid #4098d8;
-  border-radius: 60px;
+  border: calc(1 * var(--h5-px)) solid #4098d8;
+  border-radius: calc(60 * var(--h5-px));
 
   &.success {
-    border: 1px solid #00861b;
+    border: calc(1 * var(--h5-px)) solid #00861b;
   }
 
   &.fail {
-    border: 1px solid #d40000;
+    border: calc(1 * var(--h5-px)) solid #d40000;
   }
 
   .icon {
-    width: 60px;
-    height: 60px;
-    margin-right: 20px;
+    width: calc(60 * var(--h5-px));
+    height: calc(60 * var(--h5-px));
+    margin-right: calc(20 * var(--h5-px));
   }
 
   p {

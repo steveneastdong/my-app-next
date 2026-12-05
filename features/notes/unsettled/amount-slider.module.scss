@@ -8,7 +8,7 @@
 .field {
   @include flex-column-center;
   width: 100%;
-  padding-top: 20px;
+  padding-top: calc(20 * var(--h5-px));
 
   .betBalance {
     @include flex-row-center;
@@ -22,30 +22,30 @@
 
     p + p {
       @include fontStyle(20, 500, 24);
-      transform: scale(0.8) translateX(25px);
+      transform: scale(0.8) translateX(calc(25 * var(--h5-px)));
     }
 
     .limit {
-      transform: scale(0.8) translateX(20px);
+      transform: scale(0.8) translateX(calc(20 * var(--h5-px)));
     }
 
     .winAmount {
-      transform: scale(0.8) translateX(50px);
+      transform: scale(0.8) translateX(calc(50 * var(--h5-px)));
     }
   }
 
   .inputCon {
     width: 100%;
-    height: 82px;
-    margin: 5px 0 25px;
+    height: calc(82 * var(--h5-px));
+    margin: calc(5 * var(--h5-px)) 0 calc(25 * var(--h5-px));
     background-color: white;
-    border-radius: 15px;
-    box-shadow: 0 0 5px 0 #0066ff40 inset;
+    border-radius: calc(15 * var(--h5-px));
+    box-shadow: 0 0 calc(5 * var(--h5-px)) 0 #0066ff40 inset;
 
     input {
       width: 100%;
       height: 100%;
-      padding: 0 16px;
+      padding: 0 calc(16 * var(--h5-px));
       @include fontStyle(24, 800, 30);
       color: $text-thuong;
       cursor: pointer;
@@ -68,15 +68,15 @@
 /* 百分比滑块：轨道 #B4DFFF，已选部分蓝色，滑块上显示百分比 */
 .slider {
   width: 100%;
-  padding: 25px 35px 30px;
+  padding: calc(25 * var(--h5-px)) calc(35 * var(--h5-px)) calc(30 * var(--h5-px));
 
   .track {
     position: relative;
-    height: 6px;
+    height: calc(6 * var(--h5-px));
     cursor: pointer;
     touch-action: none;
     background-color: #b4dfff;
-    border-radius: 3px;
+    border-radius: calc(3 * var(--h5-px));
   }
 
   .fill {
@@ -85,25 +85,25 @@
     left: 0;
     height: 100%;
     background-color: $blue-2Q;
-    border-radius: 3px;
+    border-radius: calc(3 * var(--h5-px));
   }
 
   .thumb {
     position: absolute;
     top: 50%;
-    width: 70px;
-    height: 41px;
-    line-height: 41px;
+    width: calc(70 * var(--h5-px));
+    height: calc(41 * var(--h5-px));
+    line-height: calc(41 * var(--h5-px));
     color: white;
     text-align: center;
     background-color: #419cf7;
-    border: 0.5PX solid white;
-    border-radius: 8px;
+    border: 0.5px solid white;
+    border-radius: calc(8 * var(--h5-px));
     transform: translate(-50%, -50%);
 
     .txt {
       display: inline-block;
-      font-size: 24px;
+      font-size: calc(24 * var(--h5-px));
       font-weight: 500;
       transform: scale(0.8);
     }

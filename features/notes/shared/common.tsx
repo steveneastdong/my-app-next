@@ -10,7 +10,7 @@ import warningImg from "@/assets/h5/sports/notes/warning.svg";
 import { copyToClipboard } from "../core/utils";
 import styles from "./common.module.scss";
 
-/** h5 设计稿 px → 随屏幕缩放的长度（与 scripts/postcss-h5-px 相同），用于行内样式 */
+/** h5 设计稿 px → 随屏幕缩放的长度（与 SCSS 里的写法相同），用于行内样式 */
 export const h5px = (px: number) => `calc(${px} * var(--h5-px))`;
 
 const sizeStyle = (width?: number, height?: number): CSSProperties => {

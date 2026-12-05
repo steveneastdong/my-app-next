@@ -4,16 +4,16 @@
 .collusionSettleItem {
   display: flex;
   flex-direction: column;
-  padding: 18px 0;
-  margin: 0 28px;
+  padding: calc(18 * var(--h5-px)) 0;
+  margin: 0 calc(28 * var(--h5-px));
   background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
-  border-radius: 15px;
-  box-shadow: 0 3px 20px 0 #0066ff40;
+  border-radius: calc(15 * var(--h5-px));
+  box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066ff40;
 
   .orderTop {
     display: flex;
     flex-direction: column;
-    padding: 0 18px;
+    padding: 0 calc(18 * var(--h5-px));
 
     .matchTitle {
       display: flex;
@@ -27,24 +27,24 @@
 
         &::before {
           position: absolute;
-          top: 10px;
-          left: -10px;
-          width: 6px;
-          height: 30px;
+          top: calc(10 * var(--h5-px));
+          left: calc(-10 * var(--h5-px));
+          width: calc(6 * var(--h5-px));
+          height: calc(30 * var(--h5-px));
           content: '';
           background-color: #4098d8;
-          border-radius: 3px;
+          border-radius: calc(3 * var(--h5-px));
         }
 
         .icon {
-          width: 48px;
-          height: 48px;
-          margin-right: 10px;
+          width: calc(48 * var(--h5-px));
+          height: calc(48 * var(--h5-px));
+          margin-right: calc(10 * var(--h5-px));
         }
 
         .matchName {
-          width: 420px;
-          font-size: 26px;
+          width: calc(420 * var(--h5-px));
+          font-size: calc(26 * var(--h5-px));
           font-weight: 800;
           color: #6c7aab;
           word-break: break-word;
@@ -55,24 +55,24 @@
         position: relative;
         display: flex;
         align-items: center;
-        margin-left: 10px;
+        margin-left: calc(10 * var(--h5-px));
         @include fontStyle(26, 800, 32);
         color: #6c7aab;
 
         &::before {
           position: absolute;
           top: 0;
-          left: -20px;
-          width: 4px;
-          height: 30px;
+          left: calc(-20 * var(--h5-px));
+          width: calc(4 * var(--h5-px));
+          height: calc(30 * var(--h5-px));
           content: '';
           background-color: #4098d8;
-          border-radius: 3px;
+          border-radius: calc(3 * var(--h5-px));
         }
       }
 
       .status {
-        font-size: 24px;
+        font-size: calc(24 * var(--h5-px));
         font-weight: 500;
         color: #00b31d;
         white-space: nowrap;
@@ -81,20 +81,20 @@
 
     .infoCon,
     .collusionInfoCon {
-      margin-top: 15px;
+      margin-top: calc(15 * var(--h5-px));
     }
   }
 
   .balanceContent {
     display: flex;
     justify-content: flex-start;
-    padding: 0 18px;
-    margin: 15px 0;
+    padding: 0 calc(18 * var(--h5-px));
+    margin: calc(15 * var(--h5-px)) 0;
 
     &.parlayBalance {
-      padding: 26px 0;
-      margin: 0 18px;
-      border-top: 1px solid #b4dfff;
+      padding: calc(26 * var(--h5-px)) 0;
+      margin: 0 calc(18 * var(--h5-px));
+      border-top: calc(1 * var(--h5-px)) solid #b4dfff;
     }
 
     .contentItem {
@@ -102,28 +102,28 @@
       flex-direction: column;
 
       .title {
-        font-size: 24px;
+        font-size: calc(24 * var(--h5-px));
         font-weight: 500;
-        line-height: 30px;
+        line-height: calc(30 * var(--h5-px));
       }
 
       .amount {
-        margin-top: 5px;
-        font-size: 26px;
+        margin-top: calc(5 * var(--h5-px));
+        font-size: calc(26 * var(--h5-px));
         font-weight: 800;
-        line-height: 32px;
+        line-height: calc(32 * var(--h5-px));
         color: #4098d8;
       }
 
       &:last-child {
-        margin-right: 75px;
+        margin-right: calc(75 * var(--h5-px));
         margin-left: auto;
       }
     }
   }
 
   .betBtnArea {
-    padding: 0 18px;
+    padding: 0 calc(18 * var(--h5-px));
 
     .betInfo {
       display: flex;
@@ -139,46 +139,46 @@
     .preSettle {
       display: flex;
       align-items: center;
-      margin-top: 10px;
+      margin-top: calc(10 * var(--h5-px));
       cursor: pointer;
 
       p {
-        font-size: 26px;
+        font-size: calc(26 * var(--h5-px));
         font-weight: 800;
-        line-height: 32px;
+        line-height: calc(32 * var(--h5-px));
         color: #4098d8;
         text-decoration: underline;
       }
 
       .more {
-        width: 10px;
-        height: 20px;
-        margin-left: 15px;
+        width: calc(10 * var(--h5-px));
+        height: calc(20 * var(--h5-px));
+        margin-left: calc(15 * var(--h5-px));
       }
     }
 
     .bottomContent {
-      margin-top: 22px;
-      border-top: 1px solid #b4dfff;
+      margin-top: calc(22 * var(--h5-px));
+      border-top: calc(1 * var(--h5-px)) solid #b4dfff;
 
       &.parlayBottom {
-        padding-top: 10px;
+        padding-top: calc(10 * var(--h5-px));
 
         .bottomContentSettle {
           margin-top: 0;
         }
 
         .bottomContentSetting img {
-          width: 50px;
-          height: 50px;
+          width: calc(50 * var(--h5-px));
+          height: calc(50 * var(--h5-px));
         }
       }
 
       .bottomContentSettle {
         display: flex;
         align-items: center;
-        column-gap: 17px;
-        margin-top: 10px;
+        column-gap: calc(17 * var(--h5-px));
+        margin-top: calc(10 * var(--h5-px));
 
         .submitBtn {
           flex: 1;
@@ -194,9 +194,9 @@
           align-items: center;
 
           .waiting {
-            width: 40px;
-            height: 40px;
-            margin-right: 10px;
+            width: calc(40 * var(--h5-px));
+            height: calc(40 * var(--h5-px));
+            margin-right: calc(10 * var(--h5-px));
           }
         }
 
@@ -204,21 +204,21 @@
           position: relative;
           flex-shrink: 0;
           @include flex-column-center;
-          width: 80px;
-          height: 80px;
+          width: calc(80 * var(--h5-px));
+          height: calc(80 * var(--h5-px));
           padding: 0;
           cursor: pointer;
           background-color: white;
-          border-radius: 12px;
+          border-radius: calc(12 * var(--h5-px));
 
           img {
-            width: 60px;
-            height: 60px;
+            width: calc(60 * var(--h5-px));
+            height: calc(60 * var(--h5-px));
           }
 
           i {
             position: relative;
-            top: -6px;
+            top: calc(-6 * var(--h5-px));
             @include fontStyle(16, 500, 20);
             font-style: normal;
             color: #5a5a5a;
@@ -229,17 +229,17 @@
       }
 
       .reserveDetail {
-        padding: 0 16px;
-        margin-top: 10px;
+        padding: 0 calc(16 * var(--h5-px));
+        margin-top: calc(10 * var(--h5-px));
 
         &.parlayReserve {
-          padding: 0 15px;
+          padding: 0 calc(15 * var(--h5-px));
         }
 
         .reserveTitle {
           position: relative;
-          width: 300px;
-          height: 48px;
+          width: calc(300 * var(--h5-px));
+          height: calc(48 * var(--h5-px));
           @include fontStyle(24, 500, 30);
           color: $blue-2Q;
           text-align: center;
@@ -249,14 +249,14 @@
             bottom: 0;
             display: flex;
             width: 100%;
-            height: 9px;
+            height: calc(9 * var(--h5-px));
             background-color: $blue-2Q;
-            border-radius: 4.5px;
+            border-radius: calc(4.5 * var(--h5-px));
           }
         }
 
         .btn {
-          margin-top: 27px;
+          margin-top: calc(27 * var(--h5-px));
         }
       }
     }
@@ -270,13 +270,13 @@
     .tabHeader {
       display: flex;
       justify-content: space-between;
-      border-bottom: solid 5px #b4dfff;
+      border-bottom: solid calc(5 * var(--h5-px)) #b4dfff;
     }
 
     .tab {
       position: relative;
-      padding: 8px 4px 10px;
-      font-size: 24px;
+      padding: calc(8 * var(--h5-px)) calc(4 * var(--h5-px)) calc(10 * var(--h5-px));
+      font-size: calc(24 * var(--h5-px));
       cursor: pointer;
 
       &.tabActive {
@@ -285,12 +285,12 @@
         &::after {
           position: absolute;
           right: 0;
-          bottom: -6px;
+          bottom: calc(-6 * var(--h5-px));
           left: 0;
-          height: 9px;
+          height: calc(9 * var(--h5-px));
           content: '';
           background-color: #4098d8;
-          border-radius: 3.5px;
+          border-radius: calc(3.5 * var(--h5-px));
         }
       }
     }
@@ -303,12 +303,12 @@
     }
 
     .submitBtn {
-      margin-top: 27px;
+      margin-top: calc(27 * var(--h5-px));
     }
   }
 
   .tips {
-    margin: 10px 0;
+    margin: calc(10 * var(--h5-px)) 0;
     @include fontStyle(24, 500, 30);
     font-style: italic;
     color: #d40000;
@@ -316,7 +316,7 @@
 
   .btnCon {
     @include flex-row-center;
-    column-gap: 10px;
+    column-gap: calc(10 * var(--h5-px));
   }
 }
 
@@ -325,5 +325,5 @@
 }
 
 .collusionSettleItem .btnCon {
-  column-gap: 20px;
+  column-gap: calc(20 * var(--h5-px));
 }

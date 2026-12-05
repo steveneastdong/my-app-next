@@ -1,14 +1,14 @@
 // 对应 h5 mine/components/Banner/style.module.scss。轮播本身（圆点、每张图的宽度）的样式在 ui/banner-swiper.module.css
 .wrapper {
 	position: relative;
-	height: 450px;
+	height: calc(450 * var(--h5-px));
 
 	.item {
 		display: flex;
 		flex-direction: column;
 		justify-content: flex-end;
 		width: 100%;
-		height: 370px;
+		height: calc(370 * var(--h5-px));
 		overflow: visible;
 		background-repeat: no-repeat;
 		background-position: 50% 50%;

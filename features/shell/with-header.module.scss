@@ -3,13 +3,13 @@
     position: relative;
     min-height: 100%;
     min-height: var(--app-height);
-    padding-bottom: 120px;
+    padding-bottom: calc(120 * var(--h5-px));
     overflow-x: hidden;
     background: #f0faff;
 }
 
 .fixed {
-    padding-top: 115px;
+    padding-top: calc(115 * var(--h5-px));
 }
 
 .header {
@@ -20,10 +20,10 @@
         z-index: 5;
         display: flex;
         align-items: center;
-        min-height: 115px;
-        padding-top: 20px;
-        padding-bottom: 20px;
-        padding-left: 33px;
+        min-height: calc(115 * var(--h5-px));
+        padding-top: calc(20 * var(--h5-px));
+        padding-bottom: calc(20 * var(--h5-px));
+        padding-left: calc(33 * var(--h5-px));
     }
 }
 
@@ -45,10 +45,10 @@
 
     &::before {
         position: absolute;
-        top: -455px;
+        top: calc(-455 * var(--h5-px));
         left: -21.4%;
         width: 143%;
-        height: 777px;
+        height: calc(777 * var(--h5-px));
         content: '';
         background: linear-gradient(181.73deg, #8EDDFD 10.23%, #5CB3F9 82.51%);
         border-radius: 50%;
@@ -57,8 +57,8 @@
 
 .button {
     display: block;
-    width: 46px;
-    height: 46px;
+    width: calc(46 * var(--h5-px));
+    height: calc(46 * var(--h5-px));
     padding: 0;
     background: none;
     border: none;
@@ -73,31 +73,31 @@
 
 .logo {
     flex: 1;
-    min-width: 81px;
-    height: 81px;
-    margin-left: 15px;
+    min-width: calc(81 * var(--h5-px));
+    height: calc(81 * var(--h5-px));
+    margin-left: calc(15 * var(--h5-px));
 
     .img {
         display: block;
-        width: 81px;
-        height: 81px;
+        width: calc(81 * var(--h5-px));
+        height: calc(81 * var(--h5-px));
         object-fit: contain;
     }
 }
 
 .extra {
     display: flex;
-    gap: 14px;
+    gap: calc(14 * var(--h5-px));
     align-items: center;
     justify-content: center;
-    margin-right: 20px;
-    margin-left: 12px;
+    margin-right: calc(20 * var(--h5-px));
+    margin-left: calc(12 * var(--h5-px));
 }
 
 .appDownloadGif {
     position: relative;
     width: 100%;
-    height: 150px;
+    height: calc(150 * var(--h5-px));
 
     img {
         position: absolute;
@@ -108,14 +108,14 @@
 
     .close {
         position: absolute;
-        top: 1px;
-        right: 1px;
+        top: calc(1 * var(--h5-px));
+        right: calc(1 * var(--h5-px));
         box-sizing: content-box;
-        width: 26px;
-        height: 26px;
+        width: calc(26 * var(--h5-px));
+        height: calc(26 * var(--h5-px));
         background: rgba(255, 255, 255, 1);
         background-clip: padding-box;
-        border: 10px solid transparent;
+        border: calc(10 * var(--h5-px)) solid transparent;
         border-radius: 50%;
     }
 }

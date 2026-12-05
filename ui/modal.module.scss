@@ -20,26 +20,26 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: calc(30 * var(--h5-px));
     align-items: center;
-    width: 562px;
-    max-width: 700px;
-    padding: 31px 22px 30px;
+    width: calc(562 * var(--h5-px));
+    max-width: calc(700 * var(--h5-px));
+    padding: calc(31 * var(--h5-px)) calc(22 * var(--h5-px)) calc(30 * var(--h5-px));
     background: #fff;
-    border-radius: 30px;
+    border-radius: calc(30 * var(--h5-px));
 }
 
 .closeImg {
     position: absolute;
-    top: -30px;
-    right: -30px;
-    width: 60px;
-    height: 60px;
+    top: calc(-30 * var(--h5-px));
+    right: calc(-30 * var(--h5-px));
+    width: calc(60 * var(--h5-px));
+    height: calc(60 * var(--h5-px));
 }
 
 .icon {
-    width: 66px;
-    height: 58px;
+    width: calc(66 * var(--h5-px));
+    height: calc(58 * var(--h5-px));
 
     img,
     svg {
@@ -50,17 +50,17 @@
 }
 
 .subTitle {
-    font-size: 32px;
+    font-size: calc(32 * var(--h5-px));
     font-weight: 800;
-    line-height: 29px;
+    line-height: calc(29 * var(--h5-px));
     color: $blue-2Q;
 }
 
 .text {
     width: 100%;
-    font-size: 28px;
+    font-size: calc(28 * var(--h5-px));
     font-weight: 500;
-    line-height: 32px;
+    line-height: calc(32 * var(--h5-px));
     color: #5a5a5a;
     text-align: center;
     white-space: pre-line;
@@ -70,16 +70,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 240px;
-    height: 76px;
-    margin-top: 14px;
-    font-size: 28px;
+    width: calc(240 * var(--h5-px));
+    height: calc(76 * var(--h5-px));
+    margin-top: calc(14 * var(--h5-px));
+    font-size: calc(28 * var(--h5-px));
     font-weight: 800;
     color: #fff;
     white-space: nowrap;
     background: linear-gradient(180deg, #5de1ff 0%, #3075f2 100%);
     border: none;
-    border-radius: 8px;
+    border-radius: calc(8 * var(--h5-px));
 
     &:active {
         background: linear-gradient(180deg, #0084fc 0%, #0048cb 108.4%);

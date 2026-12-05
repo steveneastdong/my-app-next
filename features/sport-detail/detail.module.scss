@@ -6,7 +6,7 @@
 }
 
 .outright {
-    padding-top: 116px;
+    padding-top: calc(116 * var(--h5-px));
 
     // 外层 overflow: hidden 让 sticky 以外层为滚动容器，top 会把标题栏整体下推、盖住第一行（h5 同样有这个问题）
     .sticky {
@@ -33,15 +33,15 @@
 }
 
 .chat {
-    padding-top: 120px;
+    padding-top: calc(120 * var(--h5-px));
 }
 
 .sticky {
     position: sticky;
-    top: 116px;
+    top: calc(116 * var(--h5-px));
     left: 0;
     right: 0;
-    padding: 16px 0 0;
+    padding: calc(16 * var(--h5-px)) 0 0;
     z-index: 99;
     &.isShowMatch {
         position: relative;
@@ -49,10 +49,10 @@
 }
 
 .sections,.live {
-    margin-top: 16px;
-    padding-bottom: 29px;
-    margin-left: 28px;
-    margin-right: 28px;
+    margin-top: calc(16 * var(--h5-px));
+    padding-bottom: calc(29 * var(--h5-px));
+    margin-left: calc(28 * var(--h5-px));
+    margin-right: calc(28 * var(--h5-px));
 }
 
 .loading {
@@ -73,25 +73,25 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 15px;
+    gap: calc(15 * var(--h5-px));
 
     svg,
 
     img {
-        width: 100px;
-        height: 100px;
+        width: calc(100 * var(--h5-px));
+        height: calc(100 * var(--h5-px));
     }
 
     p {
         color: #6C7AAB;
-        font-size: 24px;
+        font-size: calc(24 * var(--h5-px));
         font-weight: 500;
-        line-height: 29px;
+        line-height: calc(29 * var(--h5-px));
     }
 }
 
 .locked {
-    margin-top: 100px;
+    margin-top: calc(100 * var(--h5-px));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -100,22 +100,22 @@
     svg,
 
     img {
-        width: 250px;
-        height: 245px;
+        width: calc(250 * var(--h5-px));
+        height: calc(245 * var(--h5-px));
     }
 
     .desc {
-        margin-top: 20px;
+        margin-top: calc(20 * var(--h5-px));
         color: #6C7AAB;
-        font-size: 24px;
+        font-size: calc(24 * var(--h5-px));
         font-weight: 500;
-        line-height: 29px;
+        line-height: calc(29 * var(--h5-px));
     }
 }
 // 对应 antd-mobile SpinLoading（默认 32 像素、主色）
 .spinner {
-    width: 32PX;
-    height: 32PX;
+    width: 32px;
+    height: 32px;
     stroke: #1677ff;
     animation: spinner-rotate 0.8s linear infinite;
 }

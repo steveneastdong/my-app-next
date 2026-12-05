@@ -9,30 +9,30 @@
 
 .dot {
     position: absolute;
-    right: -6px;
-    bottom: 26px;
+    right: calc(-6 * var(--h5-px));
+    bottom: calc(26 * var(--h5-px));
     z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 25px;
-    height: 25px;
-    padding-top: 1px;
-    font-size: 18px;
+    width: calc(25 * var(--h5-px));
+    height: calc(25 * var(--h5-px));
+    padding-top: calc(1 * var(--h5-px));
+    font-size: calc(18 * var(--h5-px));
     font-weight: 600;
     color: #fff;
     text-align: center;
     background: #d40000;
-    border-radius: 5px;
-    box-shadow: 0 2px 2px rgb(0 0 0 / 30%);
+    border-radius: calc(5 * var(--h5-px));
+    box-shadow: 0 calc(2 * var(--h5-px)) calc(2 * var(--h5-px)) rgb(0 0 0 / 30%);
     opacity: 0;
     animation: popup 500ms forwards;
     animation-delay: 200ms;
 }
 
 .bell {
-    width: 53px;
-    height: 53px;
+    width: calc(53 * var(--h5-px));
+    height: calc(53 * var(--h5-px));
     transform-origin: top center;
     animation: bellAnimation 1000ms ease-in-out;
     animation-delay: 200ms;
@@ -58,12 +58,12 @@
 
 @keyframes clapper {
     0% { transform: translateX(0) rotate(0deg); }
-    15% { transform: translateX(-5px) rotate(50deg); }
-    32.5% { transform: translateX(5px) rotate(-35deg); }
-    50% { transform: translateX(-4px) rotate(25deg); }
-    65% { transform: translateX(3px) rotate(-15deg); }
-    80% { transform: translateX(-2px) rotate(5deg); }
-    90% { transform: translateX(1px) rotate(-5deg); }
+    15% { transform: translateX(calc(-5 * var(--h5-px))) rotate(50deg); }
+    32.5% { transform: translateX(calc(5 * var(--h5-px))) rotate(-35deg); }
+    50% { transform: translateX(calc(-4 * var(--h5-px))) rotate(25deg); }
+    65% { transform: translateX(calc(3 * var(--h5-px))) rotate(-15deg); }
+    80% { transform: translateX(calc(-2 * var(--h5-px))) rotate(5deg); }
+    90% { transform: translateX(calc(1 * var(--h5-px))) rotate(-5deg); }
     100% { transform: none; }
 }
 

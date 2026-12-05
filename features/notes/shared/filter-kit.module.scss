@@ -1,4 +1,4 @@
-/* 日期滚轮：antd-mobile Picker 的默认样式（真实像素，用大写 PX）+ h5 datePickerTransaction 的覆盖样式 */
+/* 日期滚轮：antd-mobile Picker 的默认样式（真实像素）+ h5 datePickerTransaction 的覆盖样式 */
 
 .pickerRoot {
   position: fixed;
@@ -20,11 +20,11 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 300PX;
+  height: 300px;
   overflow: hidden;
   background: #fff;
-  border-top-left-radius: 8PX;
-  border-top-right-radius: 8PX;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
   animation: slideUp 0.3s;
 }
 
@@ -35,31 +35,31 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
-  padding: 4PX;
-  margin-bottom: 8px;
+  padding: 4px;
+  margin-bottom: calc(8 * var(--h5-px));
   background: rgb(255 255 255 / 100%);
-  border-radius: 15px;
-  box-shadow: 0 3px 20px 0 rgb(0 102 255 / 25%);
+  border-radius: calc(15 * var(--h5-px));
+  box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 rgb(0 102 255 / 25%);
 
   .headerButton {
     display: inline-block;
-    padding: 8PX;
+    padding: 8px;
     font-family: Montserrat, sans-serif;
-    font-size: 24px;
+    font-size: calc(24 * var(--h5-px));
     font-weight: 500;
-    line-height: 29px;
+    line-height: calc(29 * var(--h5-px));
     color: rgb(90 90 90 / 100%);
     cursor: pointer;
   }
 
   .headerTitle {
     flex: 1;
-    padding: 4PX;
-    margin-left: 60px;
+    padding: 4px;
+    margin-left: calc(60 * var(--h5-px));
     font-family: Montserrat, sans-serif;
-    font-size: 24px;
+    font-size: calc(24 * var(--h5-px));
     font-weight: 700;
-    line-height: 29px;
+    line-height: calc(29 * var(--h5-px));
     color: rgb(108 122 171 / 100%);
     text-align: center;
     letter-spacing: 0;
@@ -71,7 +71,7 @@
   display: flex;
   flex: 1;
   width: 100%;
-  padding-top: 10px;
+  padding-top: calc(10 * var(--h5-px));
   overflow: hidden;
 }
 
@@ -88,7 +88,7 @@
 
 .wheel {
   position: absolute;
-  top: calc(50% - 17PX);
+  top: calc(50% - 17px);
   left: 0;
   width: 100%;
 }
@@ -97,22 +97,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 34PX;
-  padding: 0 6PX;
-  font-size: 16PX;
+  height: 34px;
+  padding: 0 6px;
+  font-size: 16px;
   color: #333;
   white-space: nowrap;
 }
 
 .viewMask {
   position: absolute;
-  top: 8px;
+  top: calc(8 * var(--h5-px));
   left: 0;
   z-index: 1;
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: calc(100% - 8px);
+  height: calc(100% - calc(8 * var(--h5-px)));
   pointer-events: none;
 
   .maskTop,
@@ -131,16 +131,16 @@
 
   .maskMiddle {
     flex: none;
-    height: 34PX;
-    border-top: solid 1PX #eee;
-    border-bottom: solid 1PX #eee;
+    height: 34px;
+    border-top: solid 1px #eee;
+    border-bottom: solid 1px #eee;
   }
 }
 
 /* antd SpinLoading：默认 32px 灰色 */
 .spin {
-  width: 32PX;
-  height: 32PX;
+  width: 32px;
+  height: 32px;
   stroke: #999;
   animation: spinRotate 0.8s linear infinite;
 

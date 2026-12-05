@@ -1,52 +1,52 @@
 .item-content-detail {
-	padding: 14px 10px 15px;
+	padding: calc(14 * var(--h5-px)) calc(10 * var(--h5-px)) calc(15 * var(--h5-px));
 	overflow: hidden;
 
 	.item-content-title {
 		.league-collect {
 			display: flex;
 			align-items: center;
-			padding-bottom: 12px;
+			padding-bottom: calc(12 * var(--h5-px));
 			color: red;
 
 			.league-collect-img {
-				width: 34px;
-				height: 34px;
+				width: calc(34 * var(--h5-px));
+				height: calc(34 * var(--h5-px));
 			}
 
 			.league-time {
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				height: 38px;
-				padding-right: 10px;
-				padding-left: 10px;
-				margin-left: 10px;
+				height: calc(38 * var(--h5-px));
+				padding-right: calc(10 * var(--h5-px));
+				padding-left: calc(10 * var(--h5-px));
+				margin-left: calc(10 * var(--h5-px));
 				overflow: hidden;
 				font-family: Montserrat;
-				font-size: 24px;
+				font-size: calc(24 * var(--h5-px));
 				font-weight: 600;
 				color: white;
 				text-overflow: ellipsis;
 				white-space: nowrap;
 				background-color: #d44a40;
-				border-radius: 10px;
+				border-radius: calc(10 * var(--h5-px));
 
 				.league-time-right {
-					width: 80px;
-					margin-left: 10px;
-					font-size: 24px;
+					width: calc(80 * var(--h5-px));
+					margin-left: calc(10 * var(--h5-px));
+					font-size: calc(24 * var(--h5-px));
 
 					&.league-time-right-long {
-						width: 140px;
+						width: calc(140 * var(--h5-px));
 					}
 				}
 			}
 
 			.league-img {
-				width: 51px;
-				height: 28px;
-				margin-left: 7px;
+				width: calc(51 * var(--h5-px));
+				height: calc(28 * var(--h5-px));
+				margin-left: calc(7 * var(--h5-px));
 			}
 		}
 	}
@@ -55,36 +55,36 @@
 		display: flex;
 
 		.item-content-left {
-			width: 318px;
+			width: calc(318 * var(--h5-px));
 
 			.league-match {
-				margin-top: 38px;
+				margin-top: calc(38 * var(--h5-px));
 
 				.league-team {
 					display: inline-flex;
 					align-items: center;
-					min-width: 248px;
-					max-width: 330px;
-					height: 63px;
-					padding-right: 20px;
-					padding-left: 8px;
-					margin-top: 14px;
-					border-radius: 10px;
-					box-shadow: 0 1px 15px 0 rgb(0 178 255 / 11%);
+					min-width: calc(248 * var(--h5-px));
+					max-width: calc(330 * var(--h5-px));
+					height: calc(63 * var(--h5-px));
+					padding-right: calc(20 * var(--h5-px));
+					padding-left: calc(8 * var(--h5-px));
+					margin-top: calc(14 * var(--h5-px));
+					border-radius: calc(10 * var(--h5-px));
+					box-shadow: 0 calc(1 * var(--h5-px)) calc(15 * var(--h5-px)) 0 rgb(0 178 255 / 11%);
 
 					&:first-child {
 						margin-top: 0;
 					}
 
 					.team-img {
-						width: 56px;
-						height: 56px;
+						width: calc(56 * var(--h5-px));
+						height: calc(56 * var(--h5-px));
 					}
 
 					.team-na {
-						margin-left: 6px;
+						margin-left: calc(6 * var(--h5-px));
 						overflow: hidden;
-						font-size: 24px;
+						font-size: calc(24 * var(--h5-px));
 						font-weight: 600;
 						color: #000;
 						text-align: left;
@@ -93,11 +93,11 @@
 					}
 
 					.get-card {
-						padding: 1px 7px;
-						margin-left: 5px;
+						padding: calc(1 * var(--h5-px)) calc(7 * var(--h5-px));
+						margin-left: calc(5 * var(--h5-px));
 						font-family: Montserrat;
 						font-weight: 600;
-						border-radius: 5px;
+						border-radius: calc(5 * var(--h5-px));
 
 						&.red {
 							background-color: #d44a40;
@@ -139,16 +139,16 @@
 					display: flex;
 					align-items: center;
 					justify-content: center;
-					margin-bottom: 35px;
-					font-size: 18px;
+					margin-bottom: calc(35 * var(--h5-px));
+					font-size: calc(18 * var(--h5-px));
 					text-align: center;
 					background: #fff;
 				}
 
 				.swiper-scrollbar {
 					left: 50%;
-					width: 75px;
-					height: 3px;
+					width: calc(75 * var(--h5-px));
+					height: calc(3 * var(--h5-px));
 					transform: translateX(-50%);
 
 					.swiper-scrollbar-drag {
@@ -162,11 +162,11 @@
 				align-items: center;
 				justify-content: center;
 				width: 100%;
-				height: 30px;
+				height: calc(30 * var(--h5-px));
 				overflow: hidden;
-				font-size: 22px;
+				font-size: calc(22 * var(--h5-px));
 				font-weight: 600;
-				line-height: 30px;
+				line-height: calc(30 * var(--h5-px));
 				color: #35c0ff;
 				text-align: center;
 				text-overflow: ellipsis;
@@ -184,9 +184,9 @@
 						flex-direction: row;
 						align-items: center;
 						justify-content: center;
-						height: 44px;
-						padding: 0 8px;
-						margin-top: 3px;
+						height: calc(44 * var(--h5-px));
+						padding: 0 calc(8 * var(--h5-px));
+						margin-top: calc(3 * var(--h5-px));
 
 						&.odds {
 							.odds-item-content {
@@ -205,7 +205,7 @@
 									display: flex;
 									align-items: center;
 									justify-content: flex-end;
-									width: 70px;
+									width: calc(70 * var(--h5-px));
 									margin-left: 0;
 								}
 							}
@@ -216,7 +216,7 @@
 						}
 
 						.odds-number {
-							margin-left: 10px;
+							margin-left: calc(10 * var(--h5-px));
 						}
 					}
 				}
@@ -227,11 +227,11 @@
 					flex-direction: column;
 					align-items: center;
 					justify-content: center;
-					height: 63px;
-					margin-top: 12px;
+					height: calc(63 * var(--h5-px));
+					margin-top: calc(12 * var(--h5-px));
 
 					.odds-title {
-						font-size: 20px;
+						font-size: calc(20 * var(--h5-px));
 						font-weight: 600;
 						color: #595959;
 					}
@@ -240,7 +240,7 @@
 						display: flex;
 						align-items: center;
 						justify-content: center;
-						font-size: 22px;
+						font-size: calc(22 * var(--h5-px));
 						font-weight: 600;
 						color: #000;
 
@@ -253,37 +253,37 @@
 						}
 
 						.change-arrow {
-							width: 9px;
-							height: 5px;
-							margin-left: 5px;
+							width: calc(9 * var(--h5-px));
+							height: calc(5 * var(--h5-px));
+							margin-left: calc(5 * var(--h5-px));
 						}
 
 						&.up {
-							margin-left: 10px;
+							margin-left: calc(10 * var(--h5-px));
 							color: #e80000;
 						}
 
 						&.down {
-							margin-left: 10px;
+							margin-left: calc(10 * var(--h5-px));
 							color: #00b200;
 						}
 					}
 
 					&.odds {
-						width: 145px;
+						width: calc(145 * var(--h5-px));
 
 						// width: 145px;
 						background: #fff;
-						border-radius: 5px;
-						box-shadow: 0 5px 16px -7px #00b2ff70;
+						border-radius: calc(5 * var(--h5-px));
+						box-shadow: 0 calc(5 * var(--h5-px)) calc(16 * var(--h5-px)) calc(-7 * var(--h5-px)) #00b2ff70;
 
 						&:first-child {
-							margin-top: 8px;
+							margin-top: calc(8 * var(--h5-px));
 						}
 
 						&.isSelected {
 							background: linear-gradient(0deg, #35c0ff, #35c0ff);
-							box-shadow: 0 5px 16px -7px #00b2ff70;
+							box-shadow: 0 calc(5 * var(--h5-px)) calc(16 * var(--h5-px)) calc(-7 * var(--h5-px)) #00b2ff70;
 
 							.odds-title {
 								color: white;
@@ -295,34 +295,34 @@
 						}
 
 						.lock-status {
-							width: 22px;
-							height: 22px;
+							width: calc(22 * var(--h5-px));
+							height: calc(22 * var(--h5-px));
 						}
 					}
 
 					.team-score {
-						font-size: 30px;
+						font-size: calc(30 * var(--h5-px));
 						font-weight: 600;
-						line-height: 63px;
+						line-height: calc(63 * var(--h5-px));
 					}
 
 					.first-play-team {
 						position: absolute;
-						right: -9px;
-						bottom: 9px;
-						padding-left: 10px;
+						right: calc(-9 * var(--h5-px));
+						bottom: calc(9 * var(--h5-px));
+						padding-left: calc(10 * var(--h5-px));
 						transform: translate(0, -50%);
 						z-index: 9;
 						&::before {
 							position: absolute;
-							bottom: 9px;
+							bottom: calc(9 * var(--h5-px));
 							left: 0;
-							width: 8px;
-							height: 8px;
-							margin-left: 2px;
+							width: calc(8 * var(--h5-px));
+							height: calc(8 * var(--h5-px));
+							margin-left: calc(2 * var(--h5-px));
 							content: '';
 							background-color: #d44a40;
-							border-radius: 8px;
+							border-radius: calc(8 * var(--h5-px));
 							transform: translateY(-50%);
 						}
 					}
@@ -333,8 +333,8 @@
 				display: flex;
 				flex-direction: column;
 				align-items: center;
-				width: 72px;
-				font-size: 22px;
+				width: calc(72 * var(--h5-px));
+				font-size: calc(22 * var(--h5-px));
 				font-weight: 600;
 				color: #35c0ff;
 
@@ -343,9 +343,9 @@
 					align-items: center;
 
 					.play-total {
-						width: 14.16px;
-						height: 12.07px;
-						margin-left: 3px;
+						width: calc(14.16 * var(--h5-px));
+						height: calc(12.07 * var(--h5-px));
+						margin-left: calc(3 * var(--h5-px));
 					}
 				}
 			}
@@ -364,7 +364,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding-top: 14px;
+		padding-top: calc(14 * var(--h5-px));
 
 		.bottom-control-left {
 			display: flex;
@@ -373,7 +373,7 @@
 
 		.bottom-control-right {
 			display: flex;
-			padding-right: 30px;
+			padding-right: calc(30 * var(--h5-px));
 		}
 
 		.bottom-control-item-wrap {
@@ -382,28 +382,28 @@
 			// height: 63px;
 
 			.bottom-control-img {
-				width: 30px;
-				height: 30px;
-				margin-left: 15px;
+				width: calc(30 * var(--h5-px));
+				height: calc(30 * var(--h5-px));
+				margin-left: calc(15 * var(--h5-px));
 
 				&.animation {
-					width: 34.7px;
-					height: 21.48px;
+					width: calc(34.7 * var(--h5-px));
+					height: calc(21.48 * var(--h5-px));
 				}
 
 				&.neutral {
-					width: 34.71px;
-					height: 23.28px;
+					width: calc(34.71 * var(--h5-px));
+					height: calc(23.28 * var(--h5-px));
 				}
 
 				&.half-score {
-					width: 27.62px;
-					height: 24.79px;
+					width: calc(27.62 * var(--h5-px));
+					height: calc(24.79 * var(--h5-px));
 				}
 
 				&.corner-kick {
-					width: 18.85px;
-					height: 21.68px;
+					width: calc(18.85 * var(--h5-px));
+					height: calc(21.68 * var(--h5-px));
 				}
 			}
 
@@ -412,22 +412,22 @@
 				align-items: center;
 
 				.separation-line {
-					margin: 0 10px;
+					margin: 0 calc(10 * var(--h5-px));
 				}
 
 				.control-score {
-					margin-left: 3px;
-					font-size: 16px;
+					margin-left: calc(3 * var(--h5-px));
+					font-size: calc(16 * var(--h5-px));
 					font-weight: 800;
-					line-height: 19.5px;
+					line-height: calc(19.5 * var(--h5-px));
 					color: #000;
 				}
 
 				.cell-bold {
 					font-family: Montserrat;
-					font-size: 16px;
+					font-size: calc(16 * var(--h5-px));
 					font-weight: 600;
-					line-height: 20px;
+					line-height: calc(20 * var(--h5-px));
 					color: rgb(0 0 0 / 100%);
 					text-align: right;
 					letter-spacing: 0;
@@ -442,17 +442,17 @@
 				position: relative;
 				display: flex;
 				align-items: center;
-				padding-left: 10px;
-				margin-left: 10px;
-				font-size: 16px;
+				padding-left: calc(10 * var(--h5-px));
+				margin-left: calc(10 * var(--h5-px));
+				font-size: calc(16 * var(--h5-px));
 
 				&.period-score-leftLine {
 					&::after {
 						position: absolute;
 						top: 50%;
 						left: 0;
-						width: 1px;
-						height: 20px;
+						width: calc(1 * var(--h5-px));
+						height: calc(20 * var(--h5-px));
 						content: '';
 						background-color: #000;
 						transform: translateY(-50%);
@@ -460,16 +460,16 @@
 				}
 
 				span {
-					margin-right: 30px;
+					margin-right: calc(30 * var(--h5-px));
 					font-family: Montserrat;
-					font-size: 16px;
+					font-size: calc(16 * var(--h5-px));
 					font-weight: 600;
 
 					// color: rgb(90 90 90 / 100%);
 					color: rgb(13 12 12 / 100%);
 
 					&:last-child {
-						margin-right: 2px;
+						margin-right: calc(2 * var(--h5-px));
 						font-weight: 800;
 						color: #000;
 					}
@@ -483,16 +483,16 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 420px;
-	min-height: 70px;
-	margin-top: 20px;
+	width: calc(420 * var(--h5-px));
+	min-height: calc(70 * var(--h5-px));
+	margin-top: calc(20 * var(--h5-px));
 	background-color: white;
-	border-radius: 60px;
-	box-shadow: 0 0 8px 0 #002bc340;
+	border-radius: calc(60 * var(--h5-px));
+	box-shadow: 0 0 calc(8 * var(--h5-px)) 0 #002bc340;
 
 	.iconStarSvg {
-		width: 50px;
-		height: 50px;
+		width: calc(50 * var(--h5-px));
+		height: calc(50 * var(--h5-px));
 
 		svg {
 			width: 100%;
@@ -501,14 +501,14 @@
 	}
 
 	.succsss-dialog-text {
-		margin-left: 20px;
-		font-size: 24px;
+		margin-left: calc(20 * var(--h5-px));
+		font-size: calc(24 * var(--h5-px));
 		font-weight: 800;
 	}
 
 	&.dialog-success-subscribe {
-		padding: 0 20px;
-		border: 1px solid #00861b;
+		padding: 0 calc(20 * var(--h5-px));
+		border: calc(1 * var(--h5-px)) solid #00861b;
 
 		.succsss-dialog-text {
 			color: #09bb1b;
@@ -516,8 +516,8 @@
 	}
 
 	&.dialog-success-unsubscribe {
-		padding: 0 20px;
-		border: 1px solid #d44a40;
+		padding: 0 calc(20 * var(--h5-px));
+		border: calc(1 * var(--h5-px)) solid #d44a40;
 
 		.succsss-dialog-text {
 			color: #d44a40;

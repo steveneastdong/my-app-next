@@ -2,39 +2,39 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: calc(8 * var(--h5-px));
 }
 
 .button {
-    min-width: 177px;
-    border-radius: 29px;
-    padding-left: 24px;
-    padding-right: 20px;
-    font-size: 24px;
+    min-width: calc(177 * var(--h5-px));
+    border-radius: calc(29 * var(--h5-px));
+    padding-left: calc(24 * var(--h5-px));
+    padding-right: calc(20 * var(--h5-px));
+    font-size: calc(24 * var(--h5-px));
     font-weight: 600;
-    line-height: 57px;
+    line-height: calc(57 * var(--h5-px));
     text-align: center;
     background: linear-gradient(0deg, #2CCC59 -14.06%, #89E810 148.44%);
-    box-shadow: 13px 4px 30px 0px rgba(40, 238, 155, 1) inset, -7px 4px 8px 0px rgba(215, 250, 255, 0.55) inset;
+    box-shadow: calc(13 * var(--h5-px)) calc(4 * var(--h5-px)) calc(30 * var(--h5-px)) 0 rgba(40, 238, 155, 1) inset, calc(-7 * var(--h5-px)) calc(4 * var(--h5-px)) calc(8 * var(--h5-px)) 0 rgba(215, 250, 255, 0.55) inset;
     color: #fff;
 }
 
 .regButton {
-    width: 177px;
-    height: 57px;
+    width: calc(177 * var(--h5-px));
+    height: calc(57 * var(--h5-px));
     object-fit: contain;
 }
 
 .buttonBlue {
     background: linear-gradient(0deg, #02B7F0 -14.06%, #8CC4F8 148.44%);
-    box-shadow: 18px 4px 30px 0px rgba(186, 252, 248, 0.75) inset, -7px 4px 8px 0px rgba(215, 250, 255, 0.55) inset;
+    box-shadow: calc(18 * var(--h5-px)) calc(4 * var(--h5-px)) calc(30 * var(--h5-px)) 0 rgba(186, 252, 248, 0.75) inset, calc(-7 * var(--h5-px)) calc(4 * var(--h5-px)) calc(8 * var(--h5-px)) 0 rgba(215, 250, 255, 0.55) inset;
 }
 
 .wallet {
     display: flex;
     align-items: center;
-    gap: 5px;
-    margin-right: 12px;
+    gap: calc(5 * var(--h5-px));
+    margin-right: calc(12 * var(--h5-px));
 
     @keyframes rotation {
         0% {
@@ -47,21 +47,21 @@
     }
 
     .icon {
-        width: 39px;
-        height: 30px;
-        margin-right: 5px;
+        width: calc(39 * var(--h5-px));
+        height: calc(30 * var(--h5-px));
+        margin-right: calc(5 * var(--h5-px));
     }
 
     .amount {
-        margin-right: 5px;
-        font-size: 32px;
+        margin-right: calc(5 * var(--h5-px));
+        font-size: calc(32 * var(--h5-px));
         font-weight: 600;
         color: #fff;
     }
 
     .refresh {
-        width: 15px;
-        height: 15px;
+        width: calc(15 * var(--h5-px));
+        height: calc(15 * var(--h5-px));
 
         &.refreshing {
             animation: rotation 1s linear infinite;

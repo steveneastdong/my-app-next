@@ -28,10 +28,10 @@
 
 	.back-top {
 		position: fixed;
-		right: 35px;
-		bottom: 120px;
-		width: 80px;
-		height: 80px;
+		right: calc(35 * var(--h5-px));
+		bottom: calc(120 * var(--h5-px));
+		width: calc(80 * var(--h5-px));
+		height: calc(80 * var(--h5-px));
 		// h5 原样没有层级，滚动时会被赔率滑块区域盖住；提到最前，低于联赛筛选等弹层（1010）
 		z-index: 1000;
 
@@ -48,17 +48,17 @@
 
 	>.inner {
 		// padding-top: 161px;
-		padding-top: 148px;
+		padding-top: calc(148 * var(--h5-px));
 	}
 }
 
 .app-header {
 	z-index: 10;
-	height: 300px;
-	padding: 0 30px;
-	padding-top: 20px;
+	height: calc(300 * var(--h5-px));
+	padding: 0 calc(30 * var(--h5-px));
+	padding-top: calc(20 * var(--h5-px));
 	background-image: linear-gradient(#8eddfd 0%, #5cb3f9 100%);
-	border-radius: 0 0 100px 100px;
+	border-radius: 0 0 calc(100 * var(--h5-px)) calc(100 * var(--h5-px));
 
 	// border-radius: 150px;
 
@@ -73,14 +73,14 @@
 		}
 
 		.left-bar {
-			width: 45px;
-			height: 30px;
+			width: calc(45 * var(--h5-px));
+			height: calc(30 * var(--h5-px));
 		}
 
 		.sport-logo {
-			width: 96px;
-			height: 42px;
-			margin-left: 25px;
+			width: calc(96 * var(--h5-px));
+			height: calc(42 * var(--h5-px));
+			margin-left: calc(25 * var(--h5-px));
 		}
 
 		.right-control {
@@ -94,10 +94,10 @@
 				color: white;
 
 				.user-login {
-					width: 192px;
-					height: 57px;
-					margin-right: 7px;
-					line-height: 57px;
+					width: calc(192 * var(--h5-px));
+					height: calc(57 * var(--h5-px));
+					margin-right: calc(7 * var(--h5-px));
+					line-height: calc(57 * var(--h5-px));
 					text-align: center;
 
 					// box-shadow: -7px 4px 8px 0px #D7FAFF8C inset;
@@ -106,8 +106,8 @@
 					// background-image: url('../../../assets/images/sports/img/SportsList/login.png');
 					// background-repeat: no-repeat;
 					// background-size: cover;
-					border-radius: 58px;
-					box-shadow: 18px 4px 30px 0 #bafcf8bf inset;
+					border-radius: calc(58 * var(--h5-px));
+					box-shadow: calc(18 * var(--h5-px)) calc(4 * var(--h5-px)) calc(30 * var(--h5-px)) 0 #bafcf8bf inset;
 
 					&:active {
 						opacity: 0.8;
@@ -115,16 +115,16 @@
 				}
 
 				.user-register {
-					width: 177px;
-					height: 57px;
-					line-height: 57px;
+					width: calc(177 * var(--h5-px));
+					height: calc(57 * var(--h5-px));
+					line-height: calc(57 * var(--h5-px));
 					text-align: center;
 					background: linear-gradient(0deg, #2ccc59 -14.06%, #89e810 148.44%);
 
 					// background-image: url('../../../assets/images/sports/img/SportsList/register.png');
 					// background-size: cover;
-					border-radius: 58px;
-					box-shadow: 13px 4px 30px 0 #28ee9b inset;
+					border-radius: calc(58 * var(--h5-px));
+					box-shadow: calc(13 * var(--h5-px)) calc(4 * var(--h5-px)) calc(30 * var(--h5-px)) 0 #28ee9b inset;
 
 					&:active {
 						opacity: 0.8;
@@ -132,20 +132,20 @@
 				}
 
 				.wallet-img {
-					width: 39px;
-					height: 30px;
-					margin-right: 5px;
+					width: calc(39 * var(--h5-px));
+					height: calc(30 * var(--h5-px));
+					margin-right: calc(5 * var(--h5-px));
 				}
 
 				.wallet-availbleMount {
-					margin-right: 5px;
-					font-size: 32px;
+					margin-right: calc(5 * var(--h5-px));
+					font-size: calc(32 * var(--h5-px));
 					font-weight: 600;
 				}
 
 				.refresh-img {
-					width: 15px;
-					height: 15px;
+					width: calc(15 * var(--h5-px));
+					height: calc(15 * var(--h5-px));
 
 					&.refresh-img-rotation {
 						animation: rotation 1s linear infinite;
@@ -156,15 +156,15 @@
 					display: flex;
 					align-items: center;
 					justify-content: center;
-					width: 180px;
-					height: 57px;
-					margin-left: 15px;
-					font-size: 24px;
+					width: calc(180 * var(--h5-px));
+					height: calc(57 * var(--h5-px));
+					margin-left: calc(15 * var(--h5-px));
+					font-size: calc(24 * var(--h5-px));
 					font-weight: 600;
 					color: #fff;
 					background: linear-gradient(0deg, #02b7f0 -14.06%, #8cc4f8 148.44%);
-					border-radius: 58px;
-					box-shadow: 12px 4px 30px 0 #bafcf8bf inset;
+					border-radius: calc(58 * var(--h5-px));
+					box-shadow: calc(12 * var(--h5-px)) calc(4 * var(--h5-px)) calc(30 * var(--h5-px)) 0 #bafcf8bf inset;
 				}
 			}
 
@@ -173,15 +173,15 @@
 				align-items: center;
 
 				.notification-logo {
-					width: 53px;
-					height: 53px;
-					margin-left: 5px;
+					width: calc(53 * var(--h5-px));
+					height: calc(53 * var(--h5-px));
+					margin-left: calc(5 * var(--h5-px));
 				}
 
 				.service-logo {
-					width: 36.52px;
-					height: 42.86px;
-					margin-left: 10px;
+					width: calc(36.52 * var(--h5-px));
+					height: calc(42.86 * var(--h5-px));
+					margin-left: calc(10 * var(--h5-px));
 				}
 			}
 		}
@@ -190,24 +190,24 @@
 	.notice-container {
 		display: flex;
 		align-items: center;
-		margin-top: 20px;
+		margin-top: calc(20 * var(--h5-px));
 		overflow: hidden;
 		color: white;
 
 		.notice-icon {
-			width: 20px;
-			height: 19px;
+			width: calc(20 * var(--h5-px));
+			height: calc(19 * var(--h5-px));
 		}
 
 		.notice-content {
-			margin-left: 5px;
+			margin-left: calc(5 * var(--h5-px));
 		}
 	}
 }
 
 .sports-nav {
 	position: relative;
-	padding: 0 20px;
+	padding: 0 calc(20 * var(--h5-px));
 
 	&::after {
 		position: absolute;
@@ -215,7 +215,7 @@
 		left: 0;
 		z-index: -10;
 		width: 100%;
-		height: 10px;
+		height: calc(10 * var(--h5-px));
 		content: "";
 		// background-color: #eaefed;
 	}
@@ -223,12 +223,12 @@
 	// background-color: #eaefed;
 
 	.sports-nav-tabs {
-		border-radius: 20px;
-		box-shadow: 0 0 23px 1px #008faca3;
+		border-radius: calc(20 * var(--h5-px));
+		box-shadow: 0 0 calc(23 * var(--h5-px)) calc(1 * var(--h5-px)) #008faca3;
 
 		.adm-tabs-header {
-			height: 133px;
-			margin-bottom: -28px;
+			height: calc(133 * var(--h5-px));
+			margin-bottom: calc(-28 * var(--h5-px));
 			border-bottom: unset;
 		}
 
@@ -259,7 +259,7 @@
 
 	.adm-tabs-header {
 		background-color: #35c0ff;
-		border-radius: 20px 20px 0 0;
+		border-radius: calc(20 * var(--h5-px)) calc(20 * var(--h5-px)) 0 0;
 	}
 
 	.adm-tabs-tab-wrapper {
@@ -269,14 +269,14 @@
 		.adm-tabs-tab {
 			position: relative;
 			width: 100%;
-			padding: 18px 20px 43px;
+			padding: calc(18 * var(--h5-px)) calc(20 * var(--h5-px)) calc(43 * var(--h5-px));
 
 			&::after {
 				position: absolute;
 				top: 40%;
-				right: -2px;
-				width: 1px;
-				height: 42px;
+				right: calc(-2 * var(--h5-px));
+				width: calc(1 * var(--h5-px));
+				height: calc(42 * var(--h5-px));
 				content: "";
 				background-color: white;
 				transform: translate(-50%, -50%);
@@ -296,18 +296,18 @@
 			.tab-header {
 				display: flex;
 				align-items: center;
-				font-size: 24px;
+				font-size: calc(24 * var(--h5-px));
 				font-weight: 700;
 				color: white;
 
 				.euro-logo-wrap {
-					width: 43px;
-					height: 54px;
+					width: calc(43 * var(--h5-px));
+					height: calc(54 * var(--h5-px));
 					background-size: 100% 100%;
 					// animation: rotate 5s linear infinite;
 					/* 持续旋转5秒，线性变化，无限循环 */
-					margin-bottom: 16px;
-					margin-right: 4px;
+					margin-bottom: calc(16 * var(--h5-px));
+					margin-right: calc(4 * var(--h5-px));
 				}
 
 				.tab-header-content {
@@ -320,7 +320,7 @@
 
 			&.adm-tabs-tab-active {
 				background-color: white;
-				border-radius: 20px 20px 0 0;
+				border-radius: calc(20 * var(--h5-px)) calc(20 * var(--h5-px)) 0 0;
 
 				.tab-header {
 					color: #40b2d8;
@@ -362,25 +362,25 @@
 
 		// background-color: #eaefed;
 		background-color: #35c0ff;
-		border-bottom-right-radius: 20px;
-		border-bottom-left-radius: 20px;
+		border-bottom-right-radius: calc(20 * var(--h5-px));
+		border-bottom-left-radius: calc(20 * var(--h5-px));
 
 		.tab-content-wrap {
 			position: relative;
 			display: flex;
 			align-items: center;
-			padding: 10px 10px;
+			padding: calc(10 * var(--h5-px)) calc(10 * var(--h5-px));
 			background-color: white;
-			border-radius: 20px;
+			border-radius: calc(20 * var(--h5-px));
 
 			.empty-subcrible {
 				position: absolute;
-				top: -1px;
+				top: calc(-1 * var(--h5-px));
 				left: 0;
 				width: 100%;
 				background-color: white;
-				border-bottom: 10px solid #4098d8;
-				border-radius: 12px;
+				border-bottom: calc(10 * var(--h5-px)) solid #4098d8;
+				border-radius: calc(12 * var(--h5-px));
 				z-index: 1;
 
 				.empty-subcrible-content {
@@ -388,20 +388,20 @@
 					flex-direction: column;
 					align-items: center;
 					width: 100%;
-					height: calc(100vh - 400px);
+					height: calc(100vh - calc(400 * var(--h5-px)));
 					background-color: white;
 
 					img {
-						width: 423px;
-						height: 351px;
-						margin-top: 231px;
+						width: calc(423 * var(--h5-px));
+						height: calc(351 * var(--h5-px));
+						margin-top: calc(231 * var(--h5-px));
 					}
 
 					span {
-						margin-top: 89px;
-						font-size: 27px;
+						margin-top: calc(89 * var(--h5-px));
+						font-size: calc(27 * var(--h5-px));
 						font-weight: 400;
-						line-height: 32.68px;
+						line-height: calc(32.68 * var(--h5-px));
 						color: #6c7aab;
 					}
 				}
@@ -409,15 +409,15 @@
 
 			.tab-content {
 				display: flex;
-				height: 83px;
+				height: calc(83 * var(--h5-px));
 
 				// padding: 0 10px;
 				overflow-x: scroll;
 
 				// background-color: #bae0e8;
 				background: #def8fa;
-				border-radius: 50px;
-				box-shadow: 0 0 15px 0 #087f8f33 inset;
+				border-radius: calc(50 * var(--h5-px));
+				box-shadow: 0 0 calc(15 * var(--h5-px)) 0 #087f8f33 inset;
 
 				&::-webkit-scrollbar {
 					display: none;
@@ -429,14 +429,14 @@
 					align-items: center;
 
 					// width: 280px;
-					padding: 0 20px;
+					padding: 0 calc(20 * var(--h5-px));
 					font-weight: 700;
 					color: white;
 					text-transform: capitalize;
 
 					&.active {
 						background-color: #35c0ff;
-						border-radius: 60px;
+						border-radius: calc(60 * var(--h5-px));
 
 						&:active {
 							opacity: 0.8;
@@ -444,18 +444,18 @@
 					}
 
 					.sport-img {
-						width: 60px;
-						max-width: 60px;
-						height: 70px;
-						margin-right: 6px;
+						width: calc(60 * var(--h5-px));
+						max-width: calc(60 * var(--h5-px));
+						height: calc(70 * var(--h5-px));
+						margin-right: calc(6 * var(--h5-px));
 					}
 				}
 			}
 
 			.tab-switch {
-				width: 17px;
-				height: 11px;
-				margin-left: 10px;
+				width: calc(17 * var(--h5-px));
+				height: calc(11 * var(--h5-px));
+				margin-left: calc(10 * var(--h5-px));
 
 				&.tab-switch-rotate {
 					transform: rotate(180deg);
@@ -467,7 +467,7 @@
 
 .fliter-bar {
 	z-index: 1;
-	padding: 14px 20px;
+	padding: calc(14 * var(--h5-px)) calc(20 * var(--h5-px));
 	overflow: hidden;
 	// background-color: #eaefed;
 
@@ -480,42 +480,42 @@
 			background-color: white;
 
 			// border-radius: 42.5px;
-			border-radius: 42.5px 42.5px 11px 11px;
+			border-radius: calc(42.5 * var(--h5-px)) calc(42.5 * var(--h5-px)) calc(11 * var(--h5-px)) calc(11 * var(--h5-px));
 		}
 
 		.fliter-bar-content {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
-			height: 52px;
-			padding: 0 20px;
-			font-size: 24px;
+			height: calc(52 * var(--h5-px));
+			padding: 0 calc(20 * var(--h5-px));
+			font-size: calc(24 * var(--h5-px));
 			font-weight: 700;
 			background-color: white;
 
 			// background-color: white;
 
-			border-radius: 85px;
+			border-radius: calc(85 * var(--h5-px));
 
 			// box-shadow: 0 2px 21px 1px #6cd2e752;
 			// box-shadow: 0 2px 21px 1px #6cd2e752;
 			box-shadow:
-				0 2px 4px #6cd2e752,
-				0 4px 8px #6cd2e71f,
-				0 8px 16px #6cd2e71f;
+				0 calc(2 * var(--h5-px)) calc(4 * var(--h5-px)) #6cd2e752,
+				0 calc(4 * var(--h5-px)) calc(8 * var(--h5-px)) #6cd2e71f,
+				0 calc(8 * var(--h5-px)) calc(16 * var(--h5-px)) #6cd2e71f;
 
 			.filter-toogle-search {
-				width: 30px;
-				height: 30px;
+				width: calc(30 * var(--h5-px));
+				height: calc(30 * var(--h5-px));
 				flex-shrink: 0;
 				cursor: pointer;
 			}
 
 			.filter-toogle-divider {
-				height: 30px;
-				width: 1px;
+				height: calc(30 * var(--h5-px));
+				width: calc(1 * var(--h5-px));
 				background: #9EB4B7;
-				margin: 0px 10px;
+				margin: 0 calc(10 * var(--h5-px));
 			}
 
 			.fliter-toogle-line {
@@ -526,17 +526,17 @@
 				font-family: Montserrat;
 				font-weight: 800;
 				color: #9eb4b7;
-				line-height: 30px;
+				line-height: calc(30 * var(--h5-px));
 
 				&.is-active {
 					color: #46d1f2;
 				}
 
 				&.right {
-					margin-left: 7px;
+					margin-left: calc(7 * var(--h5-px));
 					font-family: Montserrat;
 					font-weight: 800;
-					line-height: 30px;
+					line-height: calc(30 * var(--h5-px));
 				}
 			}
 
@@ -547,15 +547,15 @@
 				.filter-item-date {
 					display: flex;
 					align-items: center;
-					font-size: 24px;
+					font-size: calc(24 * var(--h5-px));
 					font-weight: 600;
 					color: #4bbbeb;
 
 					.filter-item-date-svg {
-						width: 26px;
-						height: 26px;
+						width: calc(26 * var(--h5-px));
+						height: calc(26 * var(--h5-px));
 						// margin-right: 19px;
-						margin-left: 10px;
+						margin-left: calc(10 * var(--h5-px));
 
 						svg {
 							width: 100%;
@@ -572,9 +572,9 @@
 				.toogle-title,
 				.leagueIds {
 					font-family: Montserrat;
-					font-size: 24px;
+					font-size: calc(24 * var(--h5-px));
 					font-weight: 600;
-					line-height: 29px;
+					line-height: calc(29 * var(--h5-px));
 					color: rgb(75 187 235 / 100%);
 				}
 
@@ -585,9 +585,9 @@
 				.switch-icon,
 				.filter-icon,
 				.toogle-icon {
-					width: 20px;
-					height: 20px;
-					margin-left: 10px;
+					width: calc(20 * var(--h5-px));
+					height: calc(20 * var(--h5-px));
+					margin-left: calc(10 * var(--h5-px));
 
 					&.expanded {
 						transition: transform 0.3s ease-in-out;
@@ -601,50 +601,50 @@
 				}
 
 				.filter-icon {
-					width: 40px;
-					height: 40px;
+					width: calc(40 * var(--h5-px));
+					height: calc(40 * var(--h5-px));
 				}
 			}
 		}
 
 		.dropdown-wraper-date-container {
 			width: 100%;
-			padding: 0 16px;
+			padding: 0 calc(16 * var(--h5-px));
 			overflow: hidden;
 
 			.dropdown-wraper-date {
 				display: flex;
 				flex-wrap: nowrap;
 				align-items: center;
-				column-gap: 10px;
-				padding: 16px 0;
+				column-gap: calc(10 * var(--h5-px));
+				padding: calc(16 * var(--h5-px)) 0;
 				overflow-x: scroll;
-				border-bottom-right-radius: 20px;
-				border-bottom-left-radius: 20px;
+				border-bottom-right-radius: calc(20 * var(--h5-px));
+				border-bottom-left-radius: calc(20 * var(--h5-px));
 
 				&::-webkit-scrollbar {
 					display: none;
 				}
 
 				.date-item {
-					min-width: 140px;
+					min-width: calc(140 * var(--h5-px));
 					display: flex;
 					// flex-basis: 140px;
 					// flex-direction: column;
 					flex-shrink: 0;
 					align-items: center;
 					justify-content: center;
-					column-gap: 6px;
+					column-gap: calc(6 * var(--h5-px));
 					// height: 84px;
-					padding: 8px;
+					padding: calc(8 * var(--h5-px));
 					// margin-right: 9px;
-					font-size: 24px;
+					font-size: calc(24 * var(--h5-px));
 					font-weight: 700;
-					line-height: 30px;
+					line-height: calc(30 * var(--h5-px));
 					color: #35c0ff;
 					background: white;
-					border: 2px solid #35c0ff;
-					border-radius: 7px;
+					border: calc(2 * var(--h5-px)) solid #35c0ff;
+					border-radius: calc(7 * var(--h5-px));
 
 					.date {
 						font-weight: 700;

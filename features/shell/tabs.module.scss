@@ -8,9 +8,9 @@
     flex-direction: column;
     justify-content: flex-end;
     width: 100%;
-    height: 97px;
-    min-height: 97px;
-    filter: drop-shadow(0 4px 21px rgb(0 133 255 / 68%));
+    height: calc(97 * var(--h5-px));
+    min-height: calc(97 * var(--h5-px));
+    filter: drop-shadow(0 calc(4 * var(--h5-px)) calc(21 * var(--h5-px)) rgb(0 133 255 / 68%));
     transition: transform 0.2s ease-in-out;
 
     &.hide {
@@ -21,8 +21,8 @@
 .footer {
     position: relative;
     width: 100%;
-    height: 97px;
-    min-height: 97px;
+    height: calc(97 * var(--h5-px));
+    min-height: calc(97 * var(--h5-px));
 }
 
 .bg {
@@ -43,7 +43,7 @@
     justify-content: space-between;
     width: 100%;
     height: 100%;
-    padding: 0 10PX;
+    padding: 0 10px;
 }
 
 .tabItem {
@@ -51,7 +51,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-width: 120px;
+    min-width: calc(120 * var(--h5-px));
     height: 100%;
 
     .navImg {
@@ -64,7 +64,7 @@
     }
 
     .title {
-        font-size: 24px;
+        font-size: calc(24 * var(--h5-px));
         font-weight: 600;
         color: #49677b;
     }
@@ -75,11 +75,11 @@
 }
 
 .games {
-    margin-right: 78px;
+    margin-right: calc(78 * var(--h5-px));
 }
 
 .notes {
-    margin-left: 78px;
+    margin-left: calc(78 * var(--h5-px));
 }
 
 .live {
@@ -89,8 +89,8 @@
         position: absolute;
         right: 17%;
         bottom: 72%;
-        width: 49px;
-        height: 23px;
+        width: calc(49 * var(--h5-px));
+        height: calc(23 * var(--h5-px));
         content: '';
         background-image: url('../../assets/h5/sports/img/SportsList/soonCome.gif');
         background-size: cover;
@@ -100,30 +100,30 @@
 
 .main {
     position: absolute;
-    bottom: 10px;
+    bottom: calc(10 * var(--h5-px));
     left: 50%;
-    width: 136px;
-    height: 136px;
+    width: calc(136 * var(--h5-px));
+    height: calc(136 * var(--h5-px));
     transform: translateX(-50%);
 
     .mainIcon {
         position: absolute;
-        top: 20px;
+        top: calc(20 * var(--h5-px));
         left: 50%;
-        width: 54px !important;
-        height: 54px;
+        width: calc(54 * var(--h5-px)) !important;
+        height: calc(54 * var(--h5-px));
         transform: translateX(-50%);
     }
 
     .mainTitle {
         position: absolute;
-        bottom: 24px;
+        bottom: calc(24 * var(--h5-px));
         left: 50%;
         font-family: var(--font-roboto), Roboto, sans-serif;
-        font-size: 20px;
+        font-size: calc(20 * var(--h5-px));
         font-weight: 700;
         color: white;
-        text-shadow: 0 2px 2px rgba(0, 143, 204, 0.25);
+        text-shadow: 0 calc(2 * var(--h5-px)) calc(2 * var(--h5-px)) rgba(0, 143, 204, 0.25);
         white-space: nowrap;
         transform: translateX(-50%);
     }

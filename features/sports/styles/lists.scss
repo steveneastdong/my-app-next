@@ -1,15 +1,15 @@
 .lists-container-wrap {
-	padding-bottom: 5px;
+	padding-bottom: calc(5 * var(--h5-px));
 	background-color: transparent;
 
 	.row.accordContainer {
-		padding: 0 20px;
+		padding: 0 calc(20 * var(--h5-px));
 
 		// h5 用虚拟列表只渲染屏幕附近的行；这里让浏览器跳过屏幕外展开行的布局和绘制。
 		// 没渲染过的行先按估计高度占位，渲染过一次后记住真实高度（auto），滚动条不会乱跳
 		&.is-expanded {
 			content-visibility: auto;
-			contain-intrinsic-height: auto 360px;
+			contain-intrinsic-height: auto calc(360 * var(--h5-px));
 		}
 
 		&.is-single {
@@ -39,17 +39,17 @@
 				.item-header-match-container {
 					.league-name {
 						.league-name-box {
-							border-bottom-left-radius: 20px;
+							border-bottom-left-radius: calc(20 * var(--h5-px));
 						}
 					}
 				}
 
 				.accord-header {
 					width: 100%;
-					padding-bottom: 18.52px;
+					padding-bottom: calc(18.52 * var(--h5-px));
 					cursor: pointer;
-					border-bottom: 3px solid #4098d8;
-					border-radius: 0 0 20px 20px;
+					border-bottom: calc(3 * var(--h5-px)) solid #4098d8;
+					border-radius: 0 0 calc(20 * var(--h5-px)) calc(20 * var(--h5-px));
 				}
 
 				&.expanded {
@@ -63,7 +63,7 @@
 						top: 0;
 						left: 50%;
 						width: 95%;
-						height: 1px;
+						height: calc(1 * var(--h5-px));
 						content: '';
 						background-color: #d1e5ee;
 
@@ -94,16 +94,16 @@
 		}
 
 		&.is-last {
-			padding-bottom: 14px;
+			padding-bottom: calc(14 * var(--h5-px));
 
 			.row-item-wrap {
 				// padding-bottom: 20px;
 				.content-wrap-container {
 					&.expanded {
-						border-bottom: 10px solid #4098d8;
+						border-bottom: calc(10 * var(--h5-px)) solid #4098d8;
 					}
 
-					border-radius: 0 0 20px 20px;
+					border-radius: 0 0 calc(20 * var(--h5-px)) calc(20 * var(--h5-px));
 				}
 			}
 		}
@@ -111,12 +111,12 @@
 		&.is-first {
 			.row-item-wrap {
 				.content-wrap-container {
-					border-radius: 20px;
-					border-top-left-radius: 20px;
-					border-top-right-radius: 20px;
+					border-radius: calc(20 * var(--h5-px));
+					border-top-left-radius: calc(20 * var(--h5-px));
+					border-top-right-radius: calc(20 * var(--h5-px));
 
 					&.expanded {
-						border-radius: 20px 20px 0 0;
+						border-radius: calc(20 * var(--h5-px)) calc(20 * var(--h5-px)) 0 0;
 
 						&::after {
 							display: none;
@@ -129,14 +129,14 @@
 		}
 
 		&.is-single.is-first {
-			padding-bottom: 14px;
+			padding-bottom: calc(14 * var(--h5-px));
 
 			.row-item-wrap {
 				.content-wrap-container {
-					border-radius: 20px;
+					border-radius: calc(20 * var(--h5-px));
 
 					&.expanded {
-						border-bottom: 10px solid #4098d8;
+						border-bottom: calc(10 * var(--h5-px)) solid #4098d8;
 					}
 				}
 			}
@@ -145,9 +145,9 @@
 
 	.lists-container-nomore {
 		font-family: Montserrat;
-		font-size: 22px;
+		font-size: calc(22 * var(--h5-px));
 		font-weight: 400;
-		line-height: 27px;
+		line-height: calc(27 * var(--h5-px));
 		color: rgb(108 122 171 / 100%);
 		text-align: center;
 		letter-spacing: 0;
@@ -164,17 +164,17 @@
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	row-gap: 20px;
+	row-gap: calc(20 * var(--h5-px));
 
 	.empty-icon {
-		margin-top: 220px;
-		width: 249.999px;
-		height: 246.554px;
+		margin-top: calc(220 * var(--h5-px));
+		width: calc(249.999 * var(--h5-px));
+		height: calc(246.554 * var(--h5-px));
 		flex-shrink: 0;
 	}
 
 	.empty-txt {
-		width: 449px;
+		width: calc(449 * var(--h5-px));
 		color: #6C7AAB;
 		@include fontStyle(24, 500, );
 		text-align: center;
@@ -185,11 +185,11 @@
 // 加载中的骨架条（对应 h5 react-loading-skeleton：baseColor #f4f4f4 / highlightColor #eee，行内样式是真实像素）
 .sports-skeleton-bar {
 	position: relative;
-	height: 30PX;
-	margin-bottom: 4PX;
+	height: 30px;
+	margin-bottom: 4px;
 	overflow: hidden;
 	background-color: #f4f4f4;
-	border-radius: 4PX;
+	border-radius: 4px;
 
 	&::after {
 		position: absolute;

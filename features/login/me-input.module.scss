@@ -14,9 +14,9 @@
 		height: 100%;
 		padding: 0;
 		font-family: Montserrat;
-		font-size: 24px;
+		font-size: calc(24 * var(--h5-px));
 		font-weight: 500;
-		line-height: 29.26px;
+		line-height: calc(29.26 * var(--h5-px));
 		color: #5a5a5a;
 		background: transparent;
 		border: none;
@@ -32,7 +32,7 @@
 		width: 100%;
 		overflow: hidden;
 		font-family: Montserrat;
-		font-size: 24px;
+		font-size: calc(24 * var(--h5-px));
 		font-weight: 500;
 		color: #bfbfbf;
 		text-overflow: ellipsis;
@@ -41,7 +41,7 @@
 		transform: translateY(-50%);
 
 		.required {
-			margin-left: 5px;
+			margin-left: calc(5 * var(--h5-px));
 			color: #35c0ff;
 		}
 	}
@@ -51,11 +51,11 @@
 		top: 100%;
 		left: 0;
 		width: 105%;
-		padding-top: 10px;
+		padding-top: calc(10 * var(--h5-px));
 		font-family: Montserrat;
-		font-size: 24px;
+		font-size: calc(24 * var(--h5-px));
 		font-weight: 500;
-		line-height: 29.26px;
+		line-height: calc(29.26 * var(--h5-px));
 		color: #d40000;
 	}
 }
@@ -64,13 +64,13 @@
 	position: relative;
 	z-index: 101;
 	flex: none;
-	padding: 4px;
-	margin-left: 8px;
+	padding: calc(4 * var(--h5-px));
+	margin-left: calc(8 * var(--h5-px));
 	cursor: pointer;
 
 	.svgWrap {
-		width: 30px;
-		height: 30px;
+		width: calc(30 * var(--h5-px));
+		height: calc(30 * var(--h5-px));
 
 		img {
 			display: block;

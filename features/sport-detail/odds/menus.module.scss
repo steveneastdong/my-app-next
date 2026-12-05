@@ -1,9 +1,9 @@
 .menus {
-    margin: 0px 20px 0;
-    border-radius: 85px;
+    margin: 0 calc(20 * var(--h5-px)) 0;
+    border-radius: calc(85 * var(--h5-px));
     background: #FFF;
-    box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.14), 0px 2px 21px 1px rgba(108, 210, 231, 0.32);
-    height: 60px;
+    box-shadow: 0 calc(1 * var(--h5-px)) calc(3 * var(--h5-px)) 0 rgba(0, 0, 0, 0.14), 0 calc(2 * var(--h5-px)) calc(21 * var(--h5-px)) calc(1 * var(--h5-px)) rgba(108, 210, 231, 0.32);
+    height: calc(60 * var(--h5-px));
     display: flex;
     align-items: center;
     justify-content: space-around;
@@ -20,9 +20,9 @@
     }
 
     .current {
-        border-radius: 58px;
+        border-radius: calc(58 * var(--h5-px));
         background: linear-gradient(0deg, #02B7F0 -14.06%, #8CC4F8 148.44%);
-        box-shadow: -7px 4px 8px 0px rgba(215, 250, 255, 0.55) inset;
+        box-shadow: calc(-7 * var(--h5-px)) calc(4 * var(--h5-px)) calc(8 * var(--h5-px)) 0 rgba(215, 250, 255, 0.55) inset;
         color: #fff;
     }
 }

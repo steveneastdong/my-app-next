@@ -25,21 +25,22 @@ $xanh-xam-title: #484c6f;
     align-items: center;
 }
 
+// $size、$lineHeight 是设计稿上的 px（不带单位）
 @mixin fontStyle($size: 24, $weight: 500, $lineHeight: 30) {
-    font-size: $size + px;
+    font-size: calc(#{$size} * var(--h5-px));
     font-weight: $weight;
-    line-height: $lineHeight + px;
+    line-height: calc(#{$lineHeight} * var(--h5-px));
 }
 
 // 超出显示省略号
-@mixin txtEllipsis($wid: 300px) {
+@mixin txtEllipsis($wid: calc(300 * var(--h5-px))) {
     width: $wid;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-@mixin ellipsis($lines: 2, $height: 24px) {
+@mixin ellipsis($lines: 2, $height: calc(24 * var(--h5-px))) {
     display: -webkit-box; /* 兼容 Webkit 内核 */
     -webkit-box-orient: vertical; /* 设定为垂直布局 */
     -webkit-line-clamp: $lines; /* 控制显示行数 */

@@ -11,30 +11,30 @@
 		.tab-content-container {
 			display: flex;
 			align-items: center;
-			padding: 10px 10px 0;
+			padding: calc(10 * var(--h5-px)) calc(10 * var(--h5-px)) 0;
 		}
 
 		.tab-content-all-sports {
-			padding: 20px 0;
-			margin-top: 20px;
+			padding: calc(20 * var(--h5-px)) 0;
+			margin-top: calc(20 * var(--h5-px));
 			background: linear-gradient(180deg, #fff 0%, #f0faff 100%);
 			background-color: white;
-			border-radius: 15px;
-			box-shadow: 0 3px 20px 0 #0066ff40;
+			border-radius: calc(15 * var(--h5-px));
+			box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066ff40;
 
 			.all-sports-title {
 				display: flex;
 				align-items: center;
-				padding: 0 30px;
-				font-size: 34px;
+				padding: 0 calc(30 * var(--h5-px));
+				font-size: calc(34 * var(--h5-px));
 				font-weight: 800;
-				line-height: 41px;
+				line-height: calc(41 * var(--h5-px));
 				color: #6c7aab;
 
 				.all-sports-title-backArrow {
-					width: 34.37px;
-					height: 25px;
-					margin-right: 10px;
+					width: calc(34.37 * var(--h5-px));
+					height: calc(25 * var(--h5-px));
+					margin-right: calc(10 * var(--h5-px));
 
 					&:active {
 						opacity: 0.8;
@@ -45,13 +45,13 @@
 			.all-sports-list {
 				display: flex;
 				flex-wrap: wrap;
-				padding: 0 11px 0 30px;
-				margin-top: 25px;
+				padding: 0 calc(11 * var(--h5-px)) 0 calc(30 * var(--h5-px));
+				margin-top: calc(25 * var(--h5-px));
 				overflow-y: auto;
 
 				.all-sports-item {
 					flex: 0 0 33%;
-					padding: 0 19px 10.6px 0;
+					padding: 0 calc(19 * var(--h5-px)) calc(10.6 * var(--h5-px)) 0;
 					overflow: hidden;
 					text-overflow: ellipsis;
 					white-space: nowrap;
@@ -59,28 +59,28 @@
 					.all-sports-item-inner {
 						display: flex;
 						align-items: center;
-						height: 53px;
+						height: calc(53 * var(--h5-px));
 						background: linear-gradient(
 							180deg,
 							#fff 0%,
 							#d0e5ff 100%
 						);
-						border-radius: 8.8px;
-						box-shadow: 0 4.15px 8.31px 0 #00000024;
+						border-radius: calc(8.8 * var(--h5-px));
+						box-shadow: 0 calc(4.15 * var(--h5-px)) calc(8.31 * var(--h5-px)) 0 #00000024;
 
 						.all-sports-img {
-							width: 50px;
-							height: 50px;
-							margin-left: 5px;
+							width: calc(50 * var(--h5-px));
+							height: calc(50 * var(--h5-px));
+							margin-left: calc(5 * var(--h5-px));
 							flex-shrink: 0;
 						}
 
 						.all-sports-item-title {
-							margin-left: 3px;
+							margin-left: calc(3 * var(--h5-px));
 							overflow: hidden;
-							font-size: 24px;
+							font-size: calc(24 * var(--h5-px));
 							font-weight: 500;
-							line-height: 29px;
+							line-height: calc(29 * var(--h5-px));
 							text-overflow: ellipsis;
 							white-space: nowrap;
 							text-transform: capitalize;
@@ -90,7 +90,7 @@
 					&.active {
 						.all-sports-item-inner {
 							background: #35c0ff;
-							box-shadow: 0 4.15px 8.31px 0 #00000024;
+							box-shadow: 0 calc(4.15 * var(--h5-px)) calc(8.31 * var(--h5-px)) 0 #00000024;
 						}
 
 						&:active {
@@ -110,8 +110,8 @@
 								position: absolute;
 								top: 0;
 								right: 0;
-								width: 15px;
-								height: 15px;
+								width: calc(15 * var(--h5-px));
+								height: calc(15 * var(--h5-px));
 								content: "";
 								background-image: url("../../../assets/h5/sports/img/jumpSecondSeries.png");
 								background-size: cover;
@@ -140,8 +140,8 @@
 	.dropdown-wrap-switch {
 		display: flex;
 		align-items: center;
-		width: 30px;
-		height: 83px;
+		width: calc(30 * var(--h5-px));
+		height: calc(83 * var(--h5-px));
 	}
 }
 
@@ -150,9 +150,9 @@
 	overflow-x: auto;
 	display: flex;
 	align-items: center;
-	column-gap: 4px;
-	padding-bottom: 2px;
-	padding-right: 2px;
+	column-gap: calc(4 * var(--h5-px));
+	padding-bottom: calc(2 * var(--h5-px));
+	padding-right: calc(2 * var(--h5-px));
 
 	&::-webkit-scrollbar {
 		display: none;
@@ -160,18 +160,18 @@
 
 	.date-item {
 		flex-shrink: 0;
-		width: 126px;
-		height: 55px;
-		line-height: 55px;
-		border-radius: 36.5px;
+		width: calc(126 * var(--h5-px));
+		height: calc(55 * var(--h5-px));
+		line-height: calc(55 * var(--h5-px));
+		border-radius: calc(36.5 * var(--h5-px));
 		background: white;
 		color: #35c0ff;
 		text-align: center;
 		font-family: Montserrat;
-		font-size: 24px;
+		font-size: calc(24 * var(--h5-px));
 		font-style: normal;
 		font-weight: 600;
-		border: 1px solid #35C0FF;
+		border: calc(1 * var(--h5-px)) solid #35C0FF;
 		&.date-item-active {
 			background: #35c0ff;
 			color: white;
@@ -182,13 +182,13 @@
 .adm-dropdown-all-sports {
 	position: absolute;
 	width: 100vw;
-	padding: 10px 20px;
+	padding: calc(10 * var(--h5-px)) calc(20 * var(--h5-px));
 
 	.adm-dropdown-all-sports-container {
 		background: linear-gradient(180deg, #fff 0%, #f0faff 100%);
 		background-color: white;
-		border-radius: 15px;
-		box-shadow: 0 3px 20px 0 #0066ff40;
+		border-radius: calc(15 * var(--h5-px));
+		box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 #0066ff40;
 	}
 }
 
@@ -202,7 +202,7 @@
 }
 
 // ---- antd-mobile Tabs 的基础样式（h5 用的是组件库的 Tabs，这里自己写了同样结构的 DOM） ----
-// 组件库原样式是真实像素，用大写 PX 避免被换算
+// 组件库原样式是真实像素，不按设计稿换算
 .adm-tabs {
 	position: relative;
 	min-width: 0;
@@ -210,7 +210,7 @@
 
 .adm-tabs-header {
 	position: relative;
-	border-bottom: solid 1PX #eee;
+	border-bottom: solid 1px #eee;
 }
 
 .adm-tabs-tab-list {
@@ -228,7 +228,7 @@
 }
 
 .adm-tabs-tab-wrapper {
-	padding: 0 12PX;
+	padding: 0 12px;
 }
 
 .adm-tabs-tab-wrapper-stretch {
@@ -238,13 +238,13 @@
 .adm-tabs-tab {
 	position: relative;
 	width: min-content;
-	padding: 8PX 0 10PX;
+	padding: 8px 0 10px;
 	margin: 0 auto;
-	font-size: 17PX;
+	font-size: 17px;
 	white-space: nowrap;
 	cursor: pointer;
 }
 
 .adm-tabs-content {
-	padding: 12PX;
+	padding: 12px;
 }

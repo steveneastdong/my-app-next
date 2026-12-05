@@ -20,10 +20,10 @@
 
 .wrapper {
     position: absolute;
-    top: 141px;
-    left: 15px;
-    right: 15px;
-    bottom: 18px;
+    top: calc(141 * var(--h5-px));
+    left: calc(15 * var(--h5-px));
+    right: calc(15 * var(--h5-px));
+    bottom: calc(18 * var(--h5-px));
 
     display: flex;
     flex-direction: column;
@@ -31,11 +31,11 @@
     justify-content: flex-start;
 
     >div {
-        border-radius: 29px;
+        border-radius: calc(29 * var(--h5-px));
         overflow-y: auto;
         background-color: #fff;
-        box-shadow: 0px 3px 20px 0px rgba(0, 102, 255, 0.25);
-        padding: 18px 15px;
+        box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 rgba(0, 102, 255, 0.25);
+        padding: calc(18 * var(--h5-px)) calc(15 * var(--h5-px));
 
         &::-webkit-scrollbar {
             display: none;
@@ -49,15 +49,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 220px;
+    height: calc(220 * var(--h5-px));
 }
 
 .list {
     .section {
-        margin-bottom: 15px;
+        margin-bottom: calc(15 * var(--h5-px));
         background-color: #fff;
-        border-radius: 0 11px 11px 11px;
-        box-shadow: 0px 3px 20px 0px rgba(0, 102, 255, 0.25);
+        border-radius: 0 calc(11 * var(--h5-px)) calc(11 * var(--h5-px)) calc(11 * var(--h5-px));
+        box-shadow: 0 calc(3 * var(--h5-px)) calc(20 * var(--h5-px)) 0 rgba(0, 102, 255, 0.25);
         overflow: hidden;
 
         &:last-of-type {
@@ -66,24 +66,24 @@
     }
 
     .league {
-        width: 484px;
-        height: 42px;
-        border-radius: 0 0 42px 0;
+        width: calc(484 * var(--h5-px));
+        height: calc(42 * var(--h5-px));
+        border-radius: 0 0 calc(42 * var(--h5-px)) 0;
         background-color: rgba(53, 192, 255, 1);
-        padding: 0 24px;
+        padding: 0 calc(24 * var(--h5-px));
         overflow: hidden;
 
         display: flex;
         align-items: center;
 
         img {
-            width: 32px;
-            height: 32px;
-            margin-right: 8px;
+            width: calc(32 * var(--h5-px));
+            height: calc(32 * var(--h5-px));
+            margin-right: calc(8 * var(--h5-px));
         }
 
         .text {
-            font-size: 24px;
+            font-size: calc(24 * var(--h5-px));
             font-weight: 700;
             color: #fff;
             flex: 1;
@@ -102,23 +102,23 @@
 }
 
 .normal {
-    padding: 18px 0;
+    padding: calc(18 * var(--h5-px)) 0;
 
     .date {
-        font-size: 24px;
+        font-size: calc(24 * var(--h5-px));
         font-weight: 600;
-        line-height: 29px;
+        line-height: calc(29 * var(--h5-px));
         color: rgba(212, 0, 0, 1);
     }
 }
 
 .live {
     .period {
-        margin-top: 18px;
+        margin-top: calc(18 * var(--h5-px));
         color: rgba(212, 0, 0, 1);
-        font-size: 24px;
+        font-size: calc(24 * var(--h5-px));
         font-weight: 600;
-        line-height: 35px;
+        line-height: calc(35 * var(--h5-px));
         text-align: center;
 
         display: flex;
@@ -126,7 +126,7 @@
         justify-content: center;
 
         .time {
-            width: 80px;
+            width: calc(80 * var(--h5-px));
             text-align: right;
         }
     }
@@ -135,18 +135,18 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 10px;
-        padding: 14px 0 15px;
+        gap: calc(10 * var(--h5-px));
+        padding: calc(14 * var(--h5-px)) 0 calc(15 * var(--h5-px));
 
         .item {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: calc(5 * var(--h5-px));
         }
 
         .icon {
-            width: 24px;
-            height: 24px;
+            width: calc(24 * var(--h5-px));
+            height: calc(24 * var(--h5-px));
 
             svg,
 
@@ -159,34 +159,34 @@
 
         .text {
             font-family: Montserrat;
-            font-size: 20px;
+            font-size: calc(20 * var(--h5-px));
             font-weight: 600;
-            line-height: 24px;
+            line-height: calc(24 * var(--h5-px));
             color: rgba(114, 114, 114, 1);
         }
     }
 }
 
 .status {
-    margin-top: 8px;
+    margin-top: calc(8 * var(--h5-px));
     align-self: stretch;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: calc(20 * var(--h5-px));
+    padding-right: calc(20 * var(--h5-px));
 
     .time {
-        width: 165px;
-        font-size: 32px;
+        width: calc(165 * var(--h5-px));
+        font-size: calc(32 * var(--h5-px));
         font-weight: 800;
         color: rgba(53, 192, 255, 1);
         text-align: center;
     }
 
     .score {
-        width: 170px;
-        font-size: 40px;
+        width: calc(170 * var(--h5-px));
+        font-size: calc(40 * var(--h5-px));
         font-weight: 800;
         color: rgba(53, 192, 255, 1);
         text-align: center;
@@ -194,22 +194,22 @@
 
     .home,
     .away {
-        width: 10px;
+        width: calc(10 * var(--h5-px));
         flex: 1;
 
         display: flex;
         justify-content: flex-start;
         align-items: center;
-        gap: 15px;
-        height: 64px;
+        gap: calc(15 * var(--h5-px));
+        height: calc(64 * var(--h5-px));
 
         .logo {
-            width: 64px;
-            height: 64px;
+            width: calc(64 * var(--h5-px));
+            height: calc(64 * var(--h5-px));
         }
 
         .name {
-            font-size: 24px;
+            font-size: calc(24 * var(--h5-px));
             font-weight: 800;
             color: rgba(108, 122, 171, 1);
             overflow: hidden;

@@ -2,22 +2,22 @@
 .notice {
     position: relative;
     display: flex;
-    gap: 10px;
+    gap: calc(10 * var(--h5-px));
     align-items: center;
-    padding: 6px 0;
+    padding: calc(6 * var(--h5-px)) 0;
 
     .speaker {
-        width: 20px;
-        height: 19px;
-        margin-left: 6px;
+        width: calc(20 * var(--h5-px));
+        height: calc(19 * var(--h5-px));
+        margin-left: calc(6 * var(--h5-px));
     }
 
     .content {
         flex: 1;
-        width: 1PX;
-        font-size: 24px;
+        width: 1px;
+        font-size: calc(24 * var(--h5-px));
         font-weight: 400;
-        line-height: 30px;
+        line-height: calc(30 * var(--h5-px));
         color: #f1fffd;
     }
 
