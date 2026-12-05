@@ -35,6 +35,9 @@ export const toGamePage = (data: Pagination<GameItem> | null | undefined): Page<
   noMore: !data?.list?.length || data.currPageNum === data.totalPage,
 });
 
+/** 列表页顶部“今日热门”只展示前 2 个；接口返回十几个，其余不发给浏览器 */
+export const toPinned = (data: GameItem[] | null | undefined): GameItem[] => (data ?? []).slice(0, 2);
+
 /** Banner 只保留用到的字段并按 bannerSort 排序 */
 export const toBanners = (data: Pagination<BannerItem> | null | undefined): BannerItem[] =>
   (data?.list ?? [])

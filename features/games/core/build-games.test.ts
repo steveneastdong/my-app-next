@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildGames, CATEGORY_ORDER } from "./build-games";
-import { entryErrorMessage, gameListHref, hasSubList, isMaintenance, isSelfSports, supplierAction, toBanners, toGamePage } from "./shared";
+import { entryErrorMessage, gameListHref, hasSubList, isMaintenance, isSelfSports, supplierAction, toBanners, toGamePage, toPinned } from "./shared";
 import { GameCategory, type GameItem, type GameMenuItem, type GameSupplier } from "./types";
 
 const menuItem = (patch: Partial<GameMenuItem>): GameMenuItem => ({
@@ -126,5 +126,16 @@ describe("entryErrorMessage", () => {
     expect(entryErrorMessage(new TypeError("Failed to fetch"))).toBe("error unknown");
     expect(entryErrorMessage({ code: 75 })).toBe("error unknown");
     expect(entryErrorMessage(null)).toBe("error unknown");
+  });
+});
+
+describe("toPinned", () => {
+  it("只保留前 2 个", () => {
+    const list = ["A", "B", "C"].map((gameCode) => ({ gameCode }));
+    expect(toPinned(list)).toEqual([{ gameCode: "A" }, { gameCode: "B" }]);
+  });
+
+  it("接口没有数据时是空数组", () => {
+    expect(toPinned(null)).toEqual([]);
   });
 });

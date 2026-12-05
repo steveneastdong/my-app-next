@@ -2,7 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { serverSend as send } from "@/lib/server";
 import { buildGames } from "./build-games";
-import { gameRequests, toBanners, toGamePage, type Page } from "./shared";
+import { gameRequests, toBanners, toGamePage, toPinned, type Page } from "./shared";
 import type { BannerItem, GameItem, Games } from "./types";
 
 /**
@@ -21,7 +21,7 @@ export async function getLobbyData(): Promise<{ games: Games | null; banners: Ba
 export type SupplierGames = {
   /** 第一页游戏（不带搜索词）；取数失败为 null，浏览器会自己再请求 */
   first: Page<GameItem> | null;
-  /** 今日热门；取数失败为 null */
+  /** 今日热门（只取展示的前 2 个）；取数失败为 null */
   hot: GameItem[] | null;
 };
 
@@ -35,5 +35,5 @@ export async function getSupplierGames(gameType: string, platform: string): Prom
     send(gameRequests.list({ gameType, platform, page: 1 })),
     send(gameRequests.hot(gameType)),
   ]);
-  return { first: page && toGamePage(page), hot };
+  return { first: page && toGamePage(page), hot: hot && toPinned(hot) };
 }

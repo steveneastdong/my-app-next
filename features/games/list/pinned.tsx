@@ -24,16 +24,15 @@ export function Pinned({ initialList }: { initialList: GameItem[] | null }) {
           <div>GAME HOT HÔM NAY</div>
         </div>
 
-        {list.slice(0, 2).map((el, i) => (
+        {list.map((el, i) => (
           <div key={el.gameCode ?? i} className={`${styles.item} ${i === 0 ? styles.item1 : styles.item2}`}>
             <div className={styles.inner}>
               <img className={styles.thumb} src={fileUrl(el.imgUrl)} alt="" />
               <div className={styles.col2}>
                 <div className={styles.name}>{el.vnName}</div>
-                {/* h5 此处进入失败不提示，保持一致 */}
-                <a className={styles.button} onClick={() => void enterGame({ item: el }, { alert: false })}>
+                <button type="button" className={styles.button} onClick={() => void enterGame({ item: el }, { alert: false })}>
                   CHƠI NGAY
-                </a>
+                </button>
               </div>
               <div className={styles.rank} />
             </div>
