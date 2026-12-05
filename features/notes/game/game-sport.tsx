@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import defaultSport from "@/assets/h5/common/img/defaultSport.png";
 import iconCs from "@/assets/h5/common/svg/icon-cs.svg";
 import betRecordBg from "@/assets/h5/sports/notes/betRecordBg.jpg";
-import goBackImg from "@/assets/h5/sports/notes/goBack.svg";
+import goBackImg from "@/assets/h5/common/svg/back.svg";
 import { showServiceHelp } from "@/features/shell/service-help";
 import { sportImg } from "@/domain/sports/constants";
 import { getGameBetList } from "../core/api";
