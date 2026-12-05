@@ -1,8 +1,18 @@
 import type { NextConfig } from "next";
 
-const trim = (url?: string) => url?.replace(/\/$/, "");
-const member = trim(process.env.APP_PROXY_MEMBER);
-const files = trim(process.env.APP_FILE_URL);
+/**
+ * 读取必需的后端地址。没配或者不是 http(s) 地址时直接报错，让 next dev / next build 当场失败：
+ * 少了它们 /member、/file 的转发不会生效，站点所有接口和图片都是 404，不能等到线上才发现。
+ */
+function requiredUrl(name: "APP_PROXY_MEMBER" | "APP_FILE_URL") {
+  const value = process.env[name]?.trim();
+  if (!value || !/^https?:\/\/\S+$/.test(value)) {
+    throw new Error(`环境变量 ${name} ${value ? "不是 http(s) 地址" : "没有配置"}，说明见 .env.example`);
+  }
+  return value.replace(/\/$/, "");
+}
+const member = requiredUrl("APP_PROXY_MEMBER");
+const files = requiredUrl("APP_FILE_URL");
 
 /**
  * 所有响应都带的安全响应头。
@@ -62,8 +72,8 @@ const nextConfig: NextConfig = {
         },
       ],
       afterFiles: [
-        ...(member ? [{ source: "/member/:path*", destination: `${member}/member/:path*` }] : []),
-        ...(files ? [{ source: "/file/:path*", destination: `${files}/:path*` }] : []),
+        { source: "/member/:path*", destination: `${member}/member/:path*` },
+        { source: "/file/:path*", destination: `${files}/:path*` },
       ],
       fallback: [],
     };

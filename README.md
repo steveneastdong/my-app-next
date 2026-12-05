@@ -21,7 +21,7 @@ pnpm dev:prod     # 线上后端，http://localhost:3002（注意：是真实数
 | `pnpm test` | 单测（vitest，只测纯函数和请求层） |
 | `pnpm build` / `pnpm start` | 生产构建 / 启动 |
 
-推送到 `main` 或提 PR 时，GitHub Actions 会跑 lint、typecheck、test（`.github/workflows/ci.yml`）。
+推送到 `main` 或提 PR 时，GitHub Actions 会跑 lint、typecheck、test 和一次生产构建（`.github/workflows/ci.yml`）。Node 版本以 `.nvmrc` 为准。依赖更新由 Dependabot 每周开 PR（`.github/dependabot.yml`）。
 
 ## 环境变量
 
@@ -29,8 +29,8 @@ pnpm dev:prod     # 线上后端，http://localhost:3002（注意：是真实数
 
 | 变量 | 说明 |
 | --- | --- |
-| `APP_PROXY_MEMBER` | 会员接口域名。浏览器请求同源的 `/member/*`，由 Next 转发；服务端渲染时直连 |
-| `APP_FILE_URL` | 静态文件域名，浏览器请求 `/file/*` 时转发到这里 |
+| `APP_PROXY_MEMBER` | **必需**，缺少时启动和构建直接报错。会员接口域名。浏览器请求同源的 `/member/*`，由 Next 转发；服务端渲染时直连 |
+| `APP_FILE_URL` | **必需**，同上。静态文件域名，浏览器请求 `/file/*` 时转发到这里 |
 | `NEXT_PUBLIC_WEBSOCKET_URL` | 订单结果推送地址，不配置时只靠轮询 |
 | `NEXT_PUBLIC_IMG_CDN` | 静态图 CDN，不配置时用 h5 里写死的地址 |
 | `HEALTH_CHECK_TOKEN` | `/api/health?token=...` 的口令，只在部署平台里配置 |

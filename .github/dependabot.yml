@@ -1,0 +1,21 @@
+# 每周一检查依赖更新并开 PR，CI 通过后再合并
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      # next、react 要一起升，而且新版本常有破坏性变更（见 AGENTS.md），单独一个 PR 方便仔细看
+      framework:
+        patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react", "@types/react-dom"]
+      # 其余的小版本和补丁合成一个 PR，大版本各自单独开
+      minor-and-patch:
+        update-types: [minor, patch]
+        exclude-patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react", "@types/react-dom"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -1,4 +1,4 @@
-# 每次推送到 main 或提 PR 时检查：lint（含模块依赖方向规则）、类型、单测
+# 每次推送到 main 或提 PR 时检查：lint（含模块依赖方向规则）、类型、单测、生产构建
 name: CI
 
 on:
@@ -13,16 +13,26 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       # pnpm 版本取自 package.json 的 packageManager
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      # 构建缓存（Next 文档 ci-build-caching）：依赖或源码变了就存一份新的，否则沿用最近的一份
+      - uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('**/*.ts', '**/*.tsx', '**/*.scss', '**/*.css') }}
+          restore-keys: |
+            next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      # 用 .env.production 做一次生产构建：类型检查发现不了的问题（预渲染出错、配置写错）在这里暴露。
+      # 构建时取不到后端数据不会失败（服务端取数失败返回 null，由浏览器再请求）
+      - run: pnpm build

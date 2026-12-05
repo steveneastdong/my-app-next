@@ -8,7 +8,7 @@ tags: ci, lint, typecheck
 
 **Impact: HIGH**
 
-CI（`.github/workflows/ci.yml`）在推送到 `main` 或提 PR 时跑这三项，本地提交前先跑一遍：
+CI（`.github/workflows/ci.yml`）在推送到 `main` 或提 PR 时跑 lint、typecheck、test，最后做一次生产构建。前三项本地提交前先跑一遍（构建不要在本地跑，开发服务器运行时执行 `next build` 会弄坏它，见 [reference-local-dev](reference-local-dev.md)）：
 
 ```bash
 pnpm lint
