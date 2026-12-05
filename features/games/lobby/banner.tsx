@@ -12,12 +12,12 @@ import { fileUrl } from "@/lib/files";
 import { useHydrated } from "@/lib/hooks";
 import { getBanners } from "../core/api";
 import type { BannerItem } from "../core/types";
-import styles from "./banner.module.scss";
+import styles from "./banner.module.css";
 
 /** 真正的轮播，水合后才加载（Swiper 不进首屏 JS） */
 const SwiperCarousel = lazy(() => import("./banner-swiper"));
 
-/** 图片宽度（设计稿 px），与 banner.module.scss 里 .swiper-slide / .item 的 674px 一致 */
+/** 图片宽度（设计稿 px），与 banner.module.css 里 .swiper-slide 和下面图片的 w-674 一致 */
 const SLIDE_WIDTH = 674;
 
 /** 一张轮播图；静态第一帧和 Swiper 用同一份 */
@@ -35,7 +35,7 @@ function StaticCoverflow({ slides }: { slides: Slide[] }) {
   return (
     <div className={`swiper swiper-coverflow swiper-3d swiper-initialized swiper-horizontal ${styles.swiperInner}`}>
       {/* centeredSlides：把第一张移到正中，偏移 = (容器宽 - 图片宽) / 2；translate 的百分比相对 wrapper 自身（与容器同宽） */}
-      <div className="swiper-wrapper" style={{ transform: `translate3d(calc((100% - ${SLIDE_WIDTH} * var(--h5-px)) / 2), 0px, 0px)` }}>
+      <div className="swiper-wrapper" style={{ transform: `translate3d(calc((100% - ${SLIDE_WIDTH} * var(--spacing)) / 2), 0px, 0px)` }}>
         {slides.map((slide, i) => (
           <div
             key={slide.key}
@@ -85,17 +85,17 @@ export function Banner({ initialList }: { initialList: BannerItem[] | null }) {
 
   const slides: Slide[] = list.map((el) => ({
     key: el.id,
-    node: <div className={styles.item} style={{ backgroundImage: `url(${fileUrl(el.bannerUrl)})` }} onClick={() => jumpPage(el.link)} />,
+    node: <div className="flex h-297 w-674 cursor-pointer flex-col justify-end overflow-visible radius-16 bg-[length:100%_100%] bg-center bg-no-repeat" style={{ backgroundImage: `url(${fileUrl(el.bannerUrl)})` }} onClick={() => jumpPage(el.link)} />,
   }));
 
   if (slides.length === 1) {
-    return <div className={styles.single}>{slides[0].node}</div>;
+    return <div className="relative mt-18 flex h-360 justify-center">{slides[0].node}</div>;
   }
 
   const staticFrame = <StaticCoverflow slides={slides} />;
 
   return (
-    <div className={styles.wrapper}>
+    <div className="relative mt-18 h-360">
       {hydrated ? (
         <Suspense fallback={staticFrame}>
           <SwiperCarousel className={styles.swiperInner} coverflow={COVERFLOW} slides={slides} />

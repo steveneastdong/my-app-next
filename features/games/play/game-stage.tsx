@@ -3,7 +3,8 @@
 import { useLayoutEffect, useState } from "react";
 import { QuickIcons } from "./quick-icons";
 import { readStage, type Stage } from "./stage-store";
-import styles from "./game-stage.module.scss";
+
+const FRAME = "fixed top-0 left-0 h-full w-screen border-none";
 
 /**
  * 全屏游戏容器（/h5），对应 h5 pages/MyH5：iframe 打开游戏地址，或直接渲染厂商返回的启动页。
@@ -19,15 +20,15 @@ export function GameStage() {
     return () => setStage(null);
   }, []);
 
-  if (!stage) return <div className={styles.wrapper} />;
+  if (!stage) return <div />;
   const { url, html } = stage;
 
   return (
-    <div className={styles.wrapper}>
+    <div>
       {html ? (
-        <iframe className={styles.mainBody} srcDoc={html} title="game" />
+        <iframe className={FRAME} srcDoc={html} title="game" />
       ) : url ? (
-        <iframe className={styles.mainBody} src={url.replace("http:", "https:")} title="game" allow="autoplay; fullscreen; clipboard-write; encrypted-media" />
+        <iframe className={FRAME} src={url.replace("http:", "https:")} title="game" allow="autoplay; fullscreen; clipboard-write; encrypted-media" />
       ) : null}
       <QuickIcons />
     </div>

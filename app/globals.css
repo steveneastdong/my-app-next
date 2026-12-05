@@ -4,7 +4,8 @@
  */
 @import "tailwindcss";
 
-@theme {
+/* static：主题变量始终输出。组件旁边的普通 CSS（如 Swiper 的覆盖样式）直接用 var(--spacing)，不能因为某个变量暂时没有工具类用到就被省掉 */
+@theme static {
   /* 设计稿上的 1px，与 styles/h5/base.scss 的 --h5-px 是同一个公式，改一处要同时改另一处 */
   --spacing: calc(min(100vw, 540px) / 750);
 
@@ -19,6 +20,15 @@
   --color-red-2q: #d40000;
   --color-blue-2q: #4098d8;
   --color-xanh-xam-title: #484c6f;
+
+  /* 图片加载前的骨架扫光 */
+  --animate-shimmer: shimmer 1.5s ease-in-out infinite;
+
+  @keyframes shimmer {
+    to {
+      transform: translateX(100%);
+    }
+  }
 }
 
 /* Tailwind 的字号和圆角不按 --spacing 计算，补两个按设计稿 px 换算的工具类 */

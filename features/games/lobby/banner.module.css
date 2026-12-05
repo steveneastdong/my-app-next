@@ -1,0 +1,54 @@
+/*
+ * 只放 Swiper 自带类名的覆盖样式。这些不能写成 Tailwind 工具类：工具类在 @layer 里，优先级低于 Swiper 自己不分层的样式。
+ * 数字是设计稿 px，乘 var(--spacing) 换算（与 Tailwind 的 w-674 等同一个公式）。
+ */
+.swiperInner {
+  position: relative;
+  width: 100%;
+  padding-bottom: calc(var(--spacing) * 63);
+
+  :global(.swiper-slide) {
+    width: calc(var(--spacing) * 674);
+  }
+
+  :global(.swiper-pagination) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    gap: 0;
+    align-items: center;
+    justify-content: center;
+    height: calc(var(--spacing) * 80);
+  }
+
+  :global(.swiper-pagination-bullet) {
+    width: calc(var(--spacing) * 10);
+    height: calc(var(--spacing) * 10);
+    background-color: #2f71f2;
+    border-radius: calc(var(--spacing) * 5);
+    opacity: 1;
+    transition: all 0.3s;
+  }
+
+  :global(.swiper-pagination-bullet-active) {
+    position: relative;
+    width: calc(var(--spacing) * 20);
+    height: calc(var(--spacing) * 20);
+    background-color: #0578ff;
+    border-radius: 50%;
+
+    &::after {
+      position: absolute;
+      inset: calc(var(--spacing) * -1) 0 calc(var(--spacing) * 1);
+      content: "";
+      background: linear-gradient(178.55deg, #64dbf9 1.24%, #55cdfd 34.42%, #43a1f8 65.51%, #357ff4 96.2%);
+      border-radius: 50%;
+      box-shadow:
+        0 calc(var(--spacing) * 4) calc(var(--spacing) * 8) 0 rgb(0 0 0 / 14%),
+        0 calc(var(--spacing) * 8) calc(var(--spacing) * 10) 0 rgb(0 0 0 / 12%),
+        0 calc(var(--spacing) * 2) calc(var(--spacing) * 21) 0 rgb(0 0 0 / 20%);
+    }
+  }
+}

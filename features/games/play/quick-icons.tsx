@@ -6,13 +6,15 @@ import backNav from "@/assets/h5/game/img/back_nav.png";
 import bigBox from "@/assets/h5/game/img/big-box-icon.png";
 import goDeposit from "@/assets/h5/game/img/go_deposit.png";
 import { getStagePlatform } from "./stage-store";
-import styles from "./quick-icons.module.scss";
 
+/** 图标边长（真实像素，不随屏幕宽度缩放），与下面类名里的 33px 一致 */
 const SIZE = 33;
 /** 收起时露出一半 */
 const PEEK = 16;
 /** 指针移动超过这个距离才算拖动，否则算点击（手指按下时总会有一点抖动） */
 const DRAG_THRESHOLD = 4;
+
+const ICON = "block size-[33px] cursor-pointer";
 
 /** 浮标上能点的三个图标 */
 type Action = "expand" | "deposit" | "back";
@@ -109,19 +111,22 @@ export function QuickIcons() {
   return (
     <div
       ref={box}
-      className={styles.box}
+      className="fixed left-0 z-2003 inline-flex touch-none items-end select-none [transition:left_0.3s_ease-out,bottom_0.3s_ease-out]"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
     >
-      <div className={styles.gameQuickIcons}>
-        <div className={`${styles.bigBox} ${expanded ? styles.hideBig : ""}`} data-action="expand">
-          <img className={styles.icon} src={bigBox.src} alt="menu" draggable={false} />
+      <div className="relative h-[93px] w-[33px]">
+        <div
+          className={`absolute bottom-[14px] left-0 cursor-pointer [transition:transform_0.4s_ease-in-out,opacity_0.3s_ease-in-out] ${expanded ? "pointer-events-none z-2 opacity-0 [transform:scale(0.2)]" : "z-3 opacity-100 [transform:scale(1)]"}`}
+          data-action="expand"
+        >
+          <img className={ICON} src={bigBox.src} alt="menu" draggable={false} />
         </div>
-        <div className={`${styles.miniBox} ${expanded ? styles.showMini : ""}`}>
-          <img className={styles.icon} src={goDeposit.src} alt="deposit" draggable={false} data-action="deposit" />
-          <img className={styles.icon} src={backNav.src} alt="back" draggable={false} data-action="back" />
+        <div className={`absolute bottom-0 left-0 flex h-[96px] w-[33px] flex-col items-center justify-center gap-[10px] overflow-hidden ${expanded ? "pointer-events-auto z-3 opacity-100" : "pointer-events-none -z-2 opacity-0"}`}>
+          <img className={ICON} src={goDeposit.src} alt="deposit" draggable={false} data-action="deposit" />
+          <img className={ICON} src={backNav.src} alt="back" draggable={false} data-action="back" />
         </div>
       </div>
     </div>
