@@ -1,5 +1,6 @@
 "use client";
 
+import { ApiError } from "@/lib/api-error";
 import { post } from "@/lib/request";
 import type { ApiResult } from "@/lib/types";
 import { LocalKey, SessionKey } from "./storage";
@@ -61,24 +62,30 @@ const refreshToken = () =>
 
 export async function fbPost<T>(path: string, body: unknown, signal?: AbortSignal): Promise<ApiResult<T>> {
   const base = await fbApiUrl();
-  if (!base) throw new Error("FB 服务地址不存在");
+  if (!base) throw new ApiError("network", { cause: new Error("FB 服务地址不存在") });
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   const token = readToken()?.token;
   if (token) headers.authorization = token;
 
-  const res = await fetch(`${base}${path}`, { method: "POST", headers, body: JSON.stringify(body), signal });
-  if (!res.ok) throw res;
-  const json = (await res.json()) as ApiResult<T>;
+  const res = await fetch(`${base}${path}`, { method: "POST", headers, body: JSON.stringify(body), signal }).catch((cause: unknown) => {
+    // 调用方主动取消的请求原样抛出，取消不算请求失败
+    if (signal?.aborted) throw cause;
+    throw new ApiError("network", { cause });
+  });
+  if (!res.ok) throw new ApiError("http", { status: res.status });
+  const json = (await res.json().catch((cause: unknown) => {
+    throw new ApiError("http", { status: res.status, cause });
+  })) as ApiResult<T>;
   // 体育维护
   if (json.code === 8) {
     sessionStorage.setItem(SessionKey.SportMaintaining, "true");
     location.href = "/sportMaintenance";
-    throw json;
+    throw new ApiError("maintenance", { code: json.code });
   }
   // 14010 登录超时、14009 未登录：刷新令牌，下一轮再取
   if (json.code === 14010 || json.code === 14009) {
     void refreshToken();
-    throw json;
+    throw new ApiError("fb-token", { code: json.code });
   }
   return json;
 }

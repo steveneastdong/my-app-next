@@ -31,6 +31,7 @@
 - [data-server-fetch](rules/data-server-fetch.md) - 公开数据在服务端取并缓存，失败返回 null
 - [data-login-data-client-only](rules/data-login-data-client-only.md) - 需要登录的数据只在浏览器里请求
 - [data-storage-keys](rules/data-storage-keys.md) - 本地存储键名用 lib/storage.ts 的常量
+- [data-api-error](rules/data-api-error.md) - 请求失败统一是 ApiError，用 kind 判断原因
 
 ### 测试（testing，影响：HIGH）
 

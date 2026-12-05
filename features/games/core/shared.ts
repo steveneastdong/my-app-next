@@ -1,3 +1,4 @@
+import { apiErrorMessage } from "@/lib/api-error";
 import { apiRequest } from "@/lib/api-request";
 import type { Pagination } from "@/lib/types";
 import type { Page } from "@/lib/use-paged-list";
@@ -68,12 +69,5 @@ export function supplierAction(category: GameCategory, s: GameSupplier): Supplie
   return { type: "enter" };
 }
 
-/**
- * 进入游戏请求失败时弹窗显示的文案。请求层对账号冻结等状态码抛出的是整个响应（带 msg），
- * 字符串是系统繁忙一类的提示，其余（断网等）没有可显示的文案
- */
-export function entryErrorMessage(error: unknown): string {
-  if (typeof error === "string") return error;
-  const msg = (error as { msg?: unknown } | null)?.msg;
-  return typeof msg === "string" && msg ? msg : "error unknown";
-}
+/** 进入游戏请求失败时弹窗显示的文案：后端给了文案（账号冻结、系统繁忙等）就用后端的，其余（断网等）用兜底文案 */
+export const entryErrorMessage = (error: unknown): string => apiErrorMessage(error) ?? "error unknown";

@@ -55,6 +55,7 @@ domain/             多个业务模块共用的业务代码，不依赖 features
 ui/                 不含业务的通用界面组件：弹窗、加载、错误页、数字键盘；只依赖 lib
 lib/                各模块共用的基础代码，不依赖 features、domain 和 ui
   request.ts        浏览器端请求（登录过期、维护等统一处理）
+  api-error.ts      请求失败时抛出的唯一错误类型 ApiError
   server.ts         服务端取数（失败返回 null，由浏览器兜底）
   session.ts        登录信息（存在 localStorage）
   storage.ts        localStorage / sessionStorage 的键名

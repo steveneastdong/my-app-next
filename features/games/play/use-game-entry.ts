@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 import { alertModal } from "@/ui/modal";
+import { ApiError } from "@/lib/api-error";
 import { hasUser } from "@/lib/session";
 import { getGameEntry } from "../core/api";
 import { useGameEntryLoading } from "../core/entry-loading";
@@ -95,7 +96,7 @@ export function useGameEntry() {
         }
       } catch (error) {
         // 登录过期由请求层统一弹窗，这里不重复提示
-        if ((error as { name?: string })?.name !== "logout") {
+        if (!(error instanceof ApiError && error.kind === "session")) {
           void alertModal(entryErrorMessage(error), { autoClose: 2000 });
         }
       } finally {

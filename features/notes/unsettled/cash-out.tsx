@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import tipFail from "@/assets/h5/common/svg/fail.svg";
 import tipPending from "@/assets/h5/common/svg/pending.svg";
 import tipSuccess from "@/assets/h5/common/svg/success.svg";
+import { apiErrorMessage, isSessionEnded } from "@/lib/api-error";
 import { getUserName } from "@/lib/session";
 import { cancelCashOutReserve, cashOutBet, cashOutReserve, queryCashOut } from "../core/api";
 import { useNotesStore } from "../core/store";
@@ -17,18 +18,13 @@ import styles from "./cash-out.module.scss";
  * 提前结算后的状态轮询放在模块里（不随页面卸载停止），与 h5 一样离开页面也会继续查询并提示结果
  */
 
-const errMsg = (e: unknown) => (typeof e === "string" ? e : (e as { msg?: string })?.msg) || undefined;
-
-/** 登录已失效（request.ts 已弹出登出提示或静默跳转），不再另外提示 */
-const isSessionEnded = (e: unknown) => (e as { name?: string })?.name === "logout" || (e as { code?: number })?.code === 100000;
-
 /** 请求没拿到明确结果（断网、超时、HTTP 错误）时的提示：服务器可能已受理，提醒用户核对注单 */
 const UNKNOWN_MSG = "Kết nối không ổn định, vui lòng kiểm tra lại đơn cược";
 
 /** 失败提示：优先用服务器 / 异常里的文案，没有时用兜底文案；登录失效时不提示 */
 function toastFailure(e: unknown, fallback = UNKNOWN_MSG) {
   if (isSessionEnded(e)) return;
-  toast.error(errMsg(e) ?? fallback);
+  toast.error(apiErrorMessage(e) ?? fallback);
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -205,7 +201,7 @@ export async function cancelReserve(order: OrderList) {
     }
   } catch (e) {
     if (isSessionEnded(e)) return void toast.dismiss("cancel-reserve");
-    reason = errMsg(e) ?? UNKNOWN_MSG;
+    reason = apiErrorMessage(e) ?? UNKNOWN_MSG;
   }
   tip(ok ? "success" : "fail", reason);
   if (ok) useNotesStore.getState().closePanels();

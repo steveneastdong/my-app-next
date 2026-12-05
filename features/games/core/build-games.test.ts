@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { ApiError } from "@/lib/api-error";
 import { buildGames, CATEGORY_ORDER } from "./build-games";
 import { entryErrorMessage, gameListHref, hasSubList, isMaintenance, isSelfSports, supplierAction, toBanners, toGamePage, toPinned } from "./shared";
 import { GameCategory, type GameItem, type GameMenuItem, type GameSupplier } from "./types";
@@ -117,14 +118,16 @@ describe("supplierAction", () => {
 });
 
 describe("entryErrorMessage", () => {
-  it("请求层抛出的带 msg 的响应（账号冻结等）显示后端文案", () => {
-    expect(entryErrorMessage({ code: 75, msg: "Tài khoản bị khóa" })).toBe("Tài khoản bị khóa");
+  it("后端给了文案（账号冻结、系统繁忙等）就显示后端文案", () => {
+    expect(entryErrorMessage(new ApiError("blocked", { code: 75, userMessage: "Tài khoản bị khóa" }))).toBe("Tài khoản bị khóa");
+    expect(entryErrorMessage(new ApiError("busy", { code: 500, userMessage: "Hệ thống bận" }))).toBe("Hệ thống bận");
   });
 
-  it("字符串原样显示，其余情况用兜底文案", () => {
-    expect(entryErrorMessage("Hệ thống bận")).toBe("Hệ thống bận");
-    expect(entryErrorMessage(new TypeError("Failed to fetch"))).toBe("error unknown");
-    expect(entryErrorMessage({ code: 75 })).toBe("error unknown");
+  it("没有文案的失败（断网、HTTP 错误、IP 原因的登录失效）用兜底文案", () => {
+    expect(entryErrorMessage(new ApiError("network", { cause: new TypeError("Failed to fetch") }))).toBe("error unknown");
+    expect(entryErrorMessage(new ApiError("http", { status: 503 }))).toBe("error unknown");
+    expect(entryErrorMessage(new ApiError("session-ip", { code: 100000 }))).toBe("error unknown");
+    expect(entryErrorMessage(new ApiError("blocked", { code: 75 }))).toBe("error unknown");
     expect(entryErrorMessage(null)).toBe("error unknown");
   });
 });

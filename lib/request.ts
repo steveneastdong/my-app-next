@@ -1,5 +1,6 @@
 "use client";
 
+import { ApiError } from "./api-error";
 import { clearSession, getToken } from "./session";
 import type { ApiRequest } from "./api-request";
 import type { ApiResult } from "./types";
@@ -9,6 +10,7 @@ import { LocalKey } from "./storage";
  * 浏览器端请求封装，对应 h5 的 src/api/index.ts（axios 实例）：
  * - baseURL 为 /member，自动带 token 和 Accept-Language
  * - 统一处理登录过期、IP 限制、全站维护等状态码
+ * - 失败时抛出 ApiError（见 api-error.ts）；h5 在这些地方 reject 的是字符串、响应体等不同形状
  */
 const BASE = "/member";
 const DEFAULT_LOCALE = "vi-VN,vi;";
@@ -76,6 +78,10 @@ export async function post<T = unknown>(url: string, data: unknown = {}, init?: 
     headers,
     body: isForm ? data.toString() : JSON.stringify(data ?? {}),
     signal: init?.signal,
+  }).catch((cause: unknown) => {
+    // 调用方主动取消的请求原样抛出，取消不算请求失败
+    if (init?.signal?.aborted) throw cause;
+    throw new ApiError("network", { cause });
   });
 
   // 全站维护：后端返回 302 并带上维护截止时间
@@ -84,11 +90,13 @@ export async function post<T = unknown>(url: string, data: unknown = {}, init?: 
     const end = body?.data?.maitainEndTime;
     if (end) localStorage.setItem(LocalKey.MaintenanceEnd, new Date(end).toLocaleString("sv").replace(/-/g, "/"));
     if (location.pathname !== "/globalMaintenance") location.href = "/globalMaintenance";
-    throw res;
+    throw new ApiError("maintenance", { status: res.status });
   }
-  if (!res.ok) throw res;
+  if (!res.ok) throw new ApiError("http", { status: res.status });
 
-  const json = (await res.json()) as ApiResult<T>;
+  const json = (await res.json().catch((cause: unknown) => {
+    throw new ApiError("http", { status: res.status, cause });
+  })) as ApiResult<T>;
 
   switch (json.code) {
     case 4: // IP 访问限制
@@ -96,17 +104,17 @@ export async function post<T = unknown>(url: string, data: unknown = {}, init?: 
       break;
     case 5: // 登录过期
       clearSession();
-      if (json.msg?.startsWith("IP")) throw { code: 100000 };
+      if (json.msg?.startsWith("IP")) throw new ApiError("session-ip", { code: 100000 });
       onSessionExpired(json.msg ?? "");
-      throw { name: "logout" };
+      throw new ApiError("session", { code: json.code });
     case 40017: // IP 被拉黑
     case 75: // 账号冻结
     case 5012:
     case 15:
-      throw json;
+      throw new ApiError("blocked", { code: json.code, data: json.data, userMessage: json.msg || undefined });
     case 500:
     case 24:
-      throw json.msg || json.message || SYSTEM_BUSY_MSG;
+      throw new ApiError("busy", { code: json.code, userMessage: json.msg || json.message || SYSTEM_BUSY_MSG });
   }
 
   return json;

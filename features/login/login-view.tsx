@@ -17,6 +17,7 @@ import { loginApi, syncOddsSetting, type LoginParams } from "./core/api";
 import { showAnnouncement } from "./announcement";
 import { Banner, type LoginBanner } from "./banner";
 import { useGeetest } from "./core/geetest";
+import { loginFailure } from "./core/login-failure";
 import { MeInput } from "./me-input";
 import { RiskOtpModal } from "./risk-otp";
 import styles from "./login-view.module.scss";
@@ -151,11 +152,11 @@ export function LoginView({ banners, verify }: { banners: LoginBanner[]; verify:
       router.replace("/sports");
       void showAnnouncement();
     } catch (error) {
-      const err = error as { code?: number; data?: unknown; name?: string } | string;
-      if (typeof err === "string") {
-        void alertModal(err, { autoClose: 4000, closeOnMaskClick: true });
-      } else if (err?.code !== undefined && [75, 100000, 5012, 15, 40017].includes(err.code)) {
-        void alertModal(blockedContent(err.code, err.data), {
+      const failure = loginFailure(error);
+      if (failure?.type === "message") {
+        void alertModal(failure.msg, { autoClose: 4000, closeOnMaskClick: true });
+      } else if (failure?.type === "blocked") {
+        void alertModal(blockedContent(failure.code, failure.data), {
           confirmText: "LIÊN HỆ CSKH",
           subTitle: "THÔNG BÁO",
           hasCloseIcon: true,

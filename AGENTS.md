@@ -24,6 +24,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - 公开数据在各模块的 `core/server.ts` 里用 `"use cache"` 取，失败返回 `null`
 - 模块内部按统一结构放：数据层在 `core/`，样式在组件旁边，见 [architecture-feature-structure](agents/rules/architecture-feature-structure.md)
 - 共用的本地存储键名用 `lib/storage.ts` 的常量，登录信息走 `lib/session.ts`
+- 请求失败只会是 `ApiError`，用 `lib/api-error.ts` 的 `kind` 和辅助函数判断，不要猜错误的形状
 - 后端返回的 HTML 用 `sanitizeHtml` 过滤后再渲染
 - 修 bug 先复现，改完在同一个地方验证；界面改动在浏览器里实际操作验证
 - 注释用中文，只解释**为什么**，见 [quality-code-comments](agents/rules/quality-code-comments.md)

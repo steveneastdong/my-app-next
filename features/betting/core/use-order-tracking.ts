@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import toast from "react-hot-toast";
+import { busyMessage } from "@/lib/api-error";
 import { usePolling } from "@/lib/use-polling";
 import type { ApiResult } from "@/lib/types";
 import { getUnsettledOrders } from "./api";
@@ -94,7 +95,7 @@ export function useOrderTracking(userName: string | null, processRef: RefObject<
         });
       })
       // 登录过期等情况请求封装已经弹过提示
-      .catch((e: unknown) => fail(typeof e === "string" ? e : undefined));
+      .catch((e: unknown) => fail(busyMessage(e)));
   }
 
   return { watch, handleSubmitResult };
