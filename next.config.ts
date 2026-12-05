@@ -42,6 +42,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // 与 h5 一致：根路径跳到体育首页。放在这里而不是 app/page.tsx，跳转在路由层完成，不用渲染页面
+  async redirects() {
+    return [{ source: "/", destination: "/sports", permanent: false }];
+  },
   // 与 h5 的线上部署一致：浏览器始终请求同源的 /member、/file，由服务端转发到后端
   async rewrites() {
     return {
