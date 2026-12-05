@@ -51,7 +51,7 @@ export function MatchInfo() {
     return () => document.body.removeEventListener("click", onClick);
   }, []);
 
-  // 已登录看比赛视频时上报观看时长
+  // 已登录看比赛视频时上报观看时长；未登录也能看，但上报接口需要登录，所以不报
   const statsKey = iframe?.type === "video" && data.ms !== MatchStatus.NotStarted && isLogin ? iframe.url : null;
   const statsRef = useRef(data);
   useEffect(() => {
@@ -122,8 +122,9 @@ export function MatchInfo() {
     return true;
   };
 
+  // 有意和 h5 不同：h5 未登录点视频会跳登录页，这里按需求改成未登录也能看。
+  // 视频地址来自 FB 数据源，未登录时同样会下发；动画入口仍和 h5 一样要登录
   const openVideo = () => {
-    if (!isLogin) return router.push("/login");
     if (!checkStarted("video")) return;
     let url = data.vs?.m3u8SD || data.vs?.m3u8HD || data.vs?.flvSD || "";
     if (data.vs?.sourceType !== -1) {
