@@ -23,7 +23,7 @@
 - [quality-sanitize-html](rules/quality-sanitize-html.md) - 后端返回的 HTML 先过滤再渲染
 - [quality-code-comments](rules/quality-code-comments.md) - 注释用中文，只写“为什么”
 - [quality-no-reformatting](rules/quality-no-reformatting.md) - 不要重新格式化文件
-- [quality-styles](rules/quality-styles.md) - SCSS 里直接写设计稿的 px
+- [quality-styles](rules/quality-styles.md) - 样式里的数字都按设计稿的 px 写（SCSS 和 Tailwind）
 
 ### 数据（data，影响：HIGH）
 

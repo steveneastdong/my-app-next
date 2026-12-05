@@ -1,2 +1,31 @@
-/* 只用 Tailwind 的 preflight 做基础样式重置；h5 页面样式都在 styles/h5 和各模块的 .module.scss 里 */
+/*
+ * Tailwind 做基础样式重置，并给新写的组件用。从 h5 迁移来的样式仍在 styles/h5 和各模块的 .module.scss 里。
+ * 数字按 750 宽设计稿上的 px 写：p-24、w-33、leading-30、fs-28、radius-8 就是设计稿上的 24、33、30、28、8 像素。
+ */
 @import "tailwindcss";
+
+@theme {
+  /* 设计稿上的 1px，与 styles/h5/base.scss 的 --h5-px 是同一个公式，改一处要同时改另一处 */
+  --spacing: calc(min(100vw, 540px) / 750);
+
+  /* 与 styles/h5/_variables.scss 的同名变量一一对应 */
+  --color-primary: #35c0ff;
+  --color-secondary: #ff6f00;
+  --color-light-blue: #35c0ff;
+  --color-xnah-title: #6c7aab;
+  --color-text-thuong: #5a5a5a;
+  --color-bg-chung: #f0faff;
+  --color-green-2q: #00b31d;
+  --color-red-2q: #d40000;
+  --color-blue-2q: #4098d8;
+  --color-xanh-xam-title: #484c6f;
+}
+
+/* Tailwind 的字号和圆角不按 --spacing 计算，补两个按设计稿 px 换算的工具类 */
+@utility fs-* {
+  font-size: calc(var(--spacing) * --value(number));
+}
+
+@utility radius-* {
+  border-radius: calc(var(--spacing) * --value(number));
+}

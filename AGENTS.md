@@ -106,7 +106,7 @@ lib ← shell ← betting ← sports ← sport-detail ← notes
 - **框架**：Next.js 16（App Router，开启 `cacheComponents` 和 `partialPrefetching`）
 - **语言**：TypeScript（strict），React 19
 - **状态**：zustand
-- **样式**：SCSS Modules（设计稿 750 宽，px 自动换算）；Tailwind 只处理 `app/globals.css`
+- **样式**：从 h5 迁移来的是 SCSS Modules（设计稿 750 宽，px 自动换算）；新写的组件可以用 Tailwind，数字同样按设计稿 px 写，见 [quality-styles](agents/rules/quality-styles.md)
 - **测试**：vitest（node 环境，只测纯函数和请求层）
 - **包管理**：pnpm
 
