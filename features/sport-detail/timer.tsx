@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatClock } from "./constants";
-import type { MatchClock } from "./types";
-import styles from "./styles/detail.module.scss";
+import { formatClock } from "./core/constants";
+import type { MatchClock } from "./core/types";
+import styles from "./detail.module.scss";
 
 /**
  * 比赛时钟（m:ss），对应 h5 SportDetail/components/Timer：

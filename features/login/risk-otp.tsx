@@ -7,8 +7,8 @@ import warningSvg from "@/assets/h5/common/svg/warning.svg";
 import { alertModal } from "@/ui/modal";
 import type { ApiResult } from "@/lib/types";
 import { getUserName } from "@/lib/session";
-import { checkRiskOtpApi, sendRiskOtpApi } from "./api";
-import styles from "./styles/risk-otp.module.scss";
+import { checkRiskOtpApi, sendRiskOtpApi } from "./core/api";
+import styles from "./risk-otp.module.scss";
 
 const OTP_LENGTH = 6;
 const EMPTY = () => Array<string>(OTP_LENGTH).fill("");

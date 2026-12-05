@@ -7,8 +7,8 @@ import "swiper/css";
 import blueArrowSvg from "@/assets/h5/mine/svg/blue-arrow.svg";
 import { fileUrl } from "@/lib/files";
 import { sanitizeHtml } from "@/lib/sanitize-html";
-import { checkRecord, getLoginPrompt, type LoginPrompt } from "./api";
-import styles from "./styles/announcement.module.scss";
+import { checkRecord, getLoginPrompt, type LoginPrompt } from "./core/api";
+import styles from "./announcement.module.scss";
 
 /** 公告里的轮播图：5 秒自动切换，下方是可点击的指示条 */
 function Pictures({ items }: { items: string[] }) {

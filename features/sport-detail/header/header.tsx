@@ -12,12 +12,12 @@ import { COMPANY_LOGO, s3Url } from "@/domain/sports/constants";
 import { useHydrated, useLockBodyScroll } from "@/lib/hooks";
 import type { MatchItem } from "@/domain/sports/types";
 import { formatBeginTime, formatDay } from "@/domain/sports/utils";
-import { getLeagueMatches } from "./api";
-import { getScores, MatchStatus, OUTRIGHT_MATCH, ScoreType } from "./constants";
-import { useDetail } from "./context";
-import { MatchClockTimer, Spinner } from "./timer";
-import styles from "./styles/header.module.scss";
-import siblingStyles from "./styles/siblings.module.scss";
+import { getLeagueMatches } from "../core/api";
+import { getScores, MatchStatus, OUTRIGHT_MATCH, ScoreType } from "../core/constants";
+import { useDetail } from "../core/context";
+import { MatchClockTimer, Spinner } from "../timer";
+import styles from "./header.module.scss";
+import siblingStyles from "./siblings.module.scss";
 
 const time = (ts: number) => formatBeginTime(ts).split(" ")[1];
 

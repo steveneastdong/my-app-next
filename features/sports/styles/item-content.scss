@@ -525,24 +525,6 @@
 	}
 }
 
-.fix-bet-limit-toast {
-	font-family: Montserrat;
-	font-size: 24px;
-
-	// font-weight: 600;
-
-	.fix-bet-limit-toast-content {
-		display: flex;
-		align-items: center;
-
-		img {
-			width: 30px;
-			height: 30px;
-			margin-right: 10px;
-		}
-	}
-}
-
 // 赔率区改为原生横向滚动（替代 Swiper 的拖动），保留 Swiper 的类名与外观
 .odds-slider-wrapper {
 	overflow-x: auto;

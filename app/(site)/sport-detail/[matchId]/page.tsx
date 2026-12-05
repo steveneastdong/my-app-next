@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DetailLoading, DetailView } from "@/features/sport-detail/detail-view";
-import { getFbApiUrl, getMatchDetailInitial } from "@/features/sport-detail/server";
-import { getShellData } from "@/features/shell/server";
+import { getFbApiUrl, getMatchDetailInitial } from "@/features/sport-detail/core/server";
+import { getShellData } from "@/features/shell/core/server";
 import { getSportsLanguage } from "@/features/sports/core/server";
 
 export const metadata: Metadata = { title: "Thể Thao - 2Q" };

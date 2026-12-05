@@ -22,7 +22,7 @@
     left: 50%;
     width: 60px;
     height: 60px;
-    background: url('../../../assets/h5/mine/announcement-close.png') no-repeat 50% 50%;
+    background: url('../../assets/h5/mine/announcement-close.png') no-repeat 50% 50%;
     background-size: contain;
     transform: translateX(-50%);
 }
@@ -121,7 +121,7 @@
     .expanded {
         .caption {
             .arrow {
-                background: url('../../../assets/h5/mine/announcement-caption-bg.png') no-repeat 100% 100%;
+                background: url('../../assets/h5/mine/announcement-caption-bg.png') no-repeat 100% 100%;
                 background-size: contain;
 
                 img,

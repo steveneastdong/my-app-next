@@ -15,6 +15,7 @@
 
 - [architecture-module-boundaries](rules/architecture-module-boundaries.md) - 下层不能引用上层，业务模块之间互不引用
 - [architecture-thin-routes](rules/architecture-thin-routes.md) - app/ 只做组装
+- [architecture-feature-structure](rules/architecture-feature-structure.md) - 模块内部结构统一：core/ 放数据层，样式放在组件旁边
 - [architecture-hidden-routes](rules/architecture-hidden-routes.md) - 离开的页面只是被隐藏，状态要自己清
 
 ### 质量（quality，影响：CRITICAL）

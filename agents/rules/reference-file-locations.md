@@ -13,7 +13,7 @@ tags: reference, files
 | 路由 | `app/(site)/`（`(site)` 是路由分组，不出现在地址里） |
 | 根路径跳转、接口转发、安全响应头 | `next.config.ts` |
 | 浏览器端请求（登录过期、维护统一处理） | `lib/request.ts` |
-| 服务端取数 | `lib/server.ts`，各模块的 `server.ts` |
+| 服务端取数 | `lib/server.ts`，各模块的 `core/server.ts` |
 | 登录信息 | `lib/session.ts` |
 | 本地存储键名 | `lib/storage.ts` |
 | FB 体育数据源 | `lib/fb-api.ts` |

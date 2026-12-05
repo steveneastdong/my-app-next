@@ -13,7 +13,7 @@ import userNav from "@/assets/h5/sports/img/SportsList/user-nav.png";
 import iconSoccer from "@/assets/h5/common/svg/icon-soccer.svg";
 import sportMainActive from "@/assets/h5/common/img/sport-main-active.png";
 import sportMain from "@/assets/h5/common/img/sport-main.png";
-import { setTabbarVisible, useTabbarVisible } from "./tabbar-visibility";
+import { setTabbarVisible, useTabbarVisible } from "./core/tabbar-visibility";
 import styles from "./tabs.module.scss";
 
 const TABS = [

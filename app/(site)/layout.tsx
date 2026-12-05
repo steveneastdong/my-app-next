@@ -6,7 +6,7 @@ import { getBetLanguage } from "@/domain/sports/bet-language";
 import { AnnouncementHost } from "@/features/login/announcement";
 import { FullPageLoading } from "@/ui/loading";
 import { ModalHost } from "@/ui/modal";
-import { getShellData } from "@/features/shell/server";
+import { getShellData } from "@/features/shell/core/server";
 import { ServiceHelpHost } from "@/features/shell/service-help";
 import { SessionExpiredHost } from "@/features/shell/session-expired";
 import { Tabs } from "@/features/shell/tabs";

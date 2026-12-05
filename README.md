@@ -63,6 +63,21 @@ styles/h5/          从 h5 迁移来的全局样式和 SCSS 变量
 assets/h5/          从 h5 迁移来的图片
 ```
 
+### 模块内部结构
+
+每个业务模块都是同一个形状：
+
+```
+features/<模块>/
+  core/             数据层：api.ts（浏览器请求）、server.ts（服务端取数）、shared.ts（两端共用的接口定义）、
+                    types.ts、constants.ts、状态、纯函数和单测；不放界面组件和样式
+  <界面区域>/       组件多的模块按界面区域分子目录；组件少的平铺在模块根目录
+  <模块>-view.tsx   模块入口
+  styles/           整个模块共用的全局样式表（h5 迁来的 .scss）
+```
+
+组件专用的 `.module.scss` 放在组件旁边。数据层文件名只出现在 `core/` 里，由 `features/structure.test.ts` 检查。
+
 ### 模块依赖方向
 
 ```
@@ -74,7 +89,7 @@ assets/h5/          从 h5 迁移来的图片
 
 ## 约定
 
-- **数据获取**：不需要登录的公开数据在各模块的 `server.ts` 里用 `"use cache"` + `cacheLife` + `cacheTag` 取，失败返回 `null`，页面再让浏览器请求一次。需要登录的数据只在浏览器里请求（token 在 localStorage，服务端拿不到）。
+- **数据获取**：不需要登录的公开数据在各模块的 `core/server.ts` 里用 `"use cache"` + `cacheLife` + `cacheTag` 取，失败返回 `null`，页面再让浏览器请求一次。需要登录的数据只在浏览器里请求（token 在 localStorage，服务端拿不到）。
 - **缓存标签**：`h5-shell`、`h5-games`、`h5-games-{类型}-{厂商}`、`h5-sports`、`h5-sports-language`、`h5-sport-detail`、`h5-fb-api-url`。
 - **登录态**：与 h5 一致，`token` / `userName` 存在 localStorage，读写走 `lib/session.ts`。需要登录的页面用 `RequireLogin` 包住，在浏览器里判断后跳转。
 - **样式**：h5 的设计稿宽 750，SCSS 里直接写设计稿上的 px，由 `scripts/postcss-h5-px.cjs` 换算；`$color-primary` 等变量和 mixin 可以直接用。新写的组件也可以用 Tailwind：主题在 `app/globals.css`，`p-24`、`fs-28`、`radius-8` 等数字同样是设计稿上的 px，颜色名与 SCSS 变量同名（`text-primary`、`bg-bg-chung`）。

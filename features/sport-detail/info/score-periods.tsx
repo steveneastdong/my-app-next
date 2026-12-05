@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo } from "react";
-import { NO_TOTAL_SPORTS, SCORE_PERIODS, ScoreType } from "./constants";
-import { useDetail } from "./context";
-import styles from "./styles/match-info.module.scss";
+import { NO_TOTAL_SPORTS, SCORE_PERIODS, ScoreType } from "../core/constants";
+import { useDetail } from "../core/context";
+import styles from "./match-info.module.scss";
 
 /** 篮球每节、网球每盘等的比分，以及合计 */
 export function ScorePeriods() {

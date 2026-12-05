@@ -4,7 +4,7 @@ import { fileUrl } from "@/lib/files";
 import { AppDownloadBar, HeaderLink, MenuButton } from "./header-actions";
 import { NoticeBar } from "./notice";
 import { NotifyBell } from "./notify-bell";
-import type { ShellData } from "./server";
+import type { ShellData } from "./core/server";
 import { UserArea } from "./user";
 import styles from "./with-header.module.scss";
 

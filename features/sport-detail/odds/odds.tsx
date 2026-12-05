@@ -25,14 +25,14 @@ import {
   OUTRIGHT_PLAY_TYPE,
   PARTIES_WITH_EVEN,
   PARTIES_WITHOUT_EVEN,
-} from "./constants";
-import { useDetail, usePreferredMarkets, type MenuKey } from "./context";
-import type { DetailMarket, DetailMarketGroup, DetailOption } from "./types";
-import detailStyles from "./styles/detail.module.scss";
-import menuStyles from "./styles/menus.module.scss";
-import oddsStyles from "./styles/odds-section.module.scss";
-import outrightStyles from "./styles/outright-caption.module.scss";
-import tagStyles from "./styles/tags.module.scss";
+} from "../core/constants";
+import { useDetail, usePreferredMarkets, type MenuKey } from "../core/context";
+import type { DetailMarket, DetailMarketGroup, DetailOption } from "../core/types";
+import detailStyles from "../detail.module.scss";
+import menuStyles from "./menus.module.scss";
+import oddsStyles from "./odds-section.module.scss";
+import outrightStyles from "./outright-caption.module.scss";
+import tagStyles from "./tags.module.scss";
 
 const MENUS: { text: string; key: MenuKey }[] = [
   { text: "ĐẶT CƯỢC", key: "bet" },

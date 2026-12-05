@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import deleteTrashImg from "@/assets/h5/sports/img/SportsList/deleteTrash.png";
 import { refreshBalance } from "@/domain/wallet";
 import { useSession } from "@/lib/session";
-import { getOddsSetting, postBetMultiple, postSinglePass } from "./api";
+import { getOddsSetting, postBetMultiple, postSinglePass } from "./core/api";
 import { BetItemRow } from "./bet-item";
 import { BetAmount, BetListTitle, Sheet, SubmitButton } from "./bet-list-parts";
 import { NumKeyBoard } from "./num-keyboard";
@@ -18,12 +18,12 @@ import {
   slipTotals,
   sosLabel,
   uuid,
-} from "./order-payload";
+} from "./core/order-payload";
 import type { BetLanguage } from "@/domain/sports/bet-language";
 import { useBetStore } from "@/domain/sports/bet-store";
 import { OrderStatus } from "@/domain/sports/bet-types";
-import { useLiveOdds } from "./use-live-odds";
-import { useOrderTracking } from "./use-order-tracking";
+import { useLiveOdds } from "./core/use-live-odds";
+import { useOrderTracking } from "./core/use-order-tracking";
 
 /** 盘口设置只在登录后取一次 */
 let settingRequest: Promise<{ oddsType: number; oddsChange: number }> | null = null;

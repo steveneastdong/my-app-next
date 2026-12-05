@@ -7,6 +7,7 @@ import { PlayType, showByMatchStatus } from "./constants";
 import type { ScoreGroup } from "./types";
 import { getUserName } from "@/lib/session";
 import { useBetStore } from "./bet-store";
+import "./add-bet.scss";
 
 /** 投注单最多 10 项 */
 const MAX_BETS = 10;

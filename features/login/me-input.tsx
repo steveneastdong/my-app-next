@@ -3,7 +3,7 @@
 import { useState } from "react";
 import eyeCloseImg from "@/assets/h5/common/img/eye-close.png";
 import eyeOpenImg from "@/assets/h5/common/img/eye-open.png";
-import styles from "./styles/me-input.module.scss";
+import styles from "./me-input.module.scss";
 
 type Props = {
   id?: string;

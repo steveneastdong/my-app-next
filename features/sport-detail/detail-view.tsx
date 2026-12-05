@@ -4,15 +4,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePolling } from "@/lib/use-polling";
 import type { SportsLanguage } from "@/domain/sports/types";
 import { fbApiUrl } from "@/lib/fb-api";
-import { getMatchDetail } from "./api";
-import { cacheOdds, OUTRIGHT_MATCH } from "./constants";
-import { DetailContext, type DetailContextValue, type MenuKey } from "./context";
-import { DetailHeader } from "./header";
-import { MatchInfo } from "./match-info";
-import { EmptyContent, Menus, OutrightCaption, Sections, Tags } from "./odds";
+import { getMatchDetail } from "./core/api";
+import { cacheOdds, OUTRIGHT_MATCH } from "./core/constants";
+import { DetailContext, type DetailContextValue, type MenuKey } from "./core/context";
+import { DetailHeader } from "./header/header";
+import { MatchInfo } from "./info/match-info";
+import { EmptyContent, Menus, OutrightCaption, Sections, Tags } from "./odds/odds";
 import { Spinner } from "./timer";
-import type { MatchDetail } from "./types";
-import styles from "./styles/detail.module.scss";
+import type { MatchDetail } from "./core/types";
+import styles from "./detail.module.scss";
 
 export interface DetailViewProps {
   matchId: number;

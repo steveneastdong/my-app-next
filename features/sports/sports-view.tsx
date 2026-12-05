@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
-import { setTabbarVisible } from "@/features/shell/tabbar-visibility";
+import { setTabbarVisible } from "@/features/shell/core/tabbar-visibility";
 import { useSession } from "@/lib/session";
 import { getMatchStatistical } from "./core/api";
 import { Champion } from "./list/champion";

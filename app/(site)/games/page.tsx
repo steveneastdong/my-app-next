@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { GameProvider } from "@/features/games/core/games-provider";
-import { GamesPage } from "@/features/games/core/games-page";
+import { GamesPage } from "@/features/games/games-page";
 import { getLobbyData } from "@/features/games/core/server";
 import { Banner } from "@/features/games/lobby/banner";
 import { MaintenanceToast } from "@/features/games/lobby/maintenance-toast";
 import { Sections } from "@/features/games/lobby/sections";
-import { getShellData } from "@/features/shell/server";
+import { getShellData } from "@/features/shell/core/server";
 import { WithHeader } from "@/features/shell/with-header";
 
 export const metadata: Metadata = { title: "Sảnh Game - 2Q" };

@@ -1,0 +1,16 @@
+// 投注单满 10 项的提示，对应 h5 RenderOp / OddsContainer 的同名样式；类名是全局的，由 toast 库挂到页面上
+.fix-bet-limit-toast {
+	font-family: Montserrat;
+	font-size: 24px;
+
+	.fix-bet-limit-toast-content {
+		display: flex;
+		align-items: center;
+
+		img {
+			width: 30px;
+			height: 30px;
+			margin-right: 10px;
+		}
+	}
+}

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Marquee from "react-fast-marquee";
 import iconSpeaker from "@/assets/h5/common/svg/icon-speaker.svg";
-import type { Notice } from "./server";
+import type { Notice } from "./core/server";
 import styles from "./notice.module.scss";
 
 /** 页头下方的跑马灯公告，点击进入站内信，对应 h5 WithHeader/Notice */

@@ -5,9 +5,9 @@ import fireSvg from "@/assets/h5/common/svg/fire.svg";
 import buttonCloseSvg from "@/assets/h5/sports/svg/button-close.svg";
 import floatExitSvg from "@/assets/h5/sports/svg/float-exit.svg";
 import iconFloatWindowSvg from "@/assets/h5/sports/svg/icon-float-window.svg";
-import { MatchStatus } from "./constants";
-import { useDetail } from "./context";
-import styles from "./styles/match-info.module.scss";
+import { MatchStatus } from "../core/constants";
+import { useDetail } from "../core/context";
+import styles from "./match-info.module.scss";
 
 export type IframeState = { url: string; type: "animation" | "video" };
 

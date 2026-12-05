@@ -4,7 +4,7 @@ import { Suspense } from "react";
 // 放在请求时渲染的组件里引入会触发开发期“预渲染遇到未缓存数据”的校验报错
 import "swiper/css";
 import "swiper/css/scrollbar";
-import { getShellData } from "@/features/shell/server";
+import { getShellData } from "@/features/shell/core/server";
 import { WithHeader } from "@/features/shell/with-header";
 import { getSportsInitial, getSportsLanguage } from "@/features/sports/core/server";
 import { SportsFallback, SportsView } from "@/features/sports/sports-view";

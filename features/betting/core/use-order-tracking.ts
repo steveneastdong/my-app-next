@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import { usePolling } from "@/lib/use-polling";
 import type { ApiResult } from "@/lib/types";
 import { getUnsettledOrders } from "./api";
-import { orderToast } from "./bet-list-parts";
+import { orderToast } from "../bet-list-parts";
 import { onOrderEvent, publishOrderEvent } from "@/domain/sports/order-events";
 import { useBetStore } from "@/domain/sports/bet-store";
 import { OrderStatus } from "@/domain/sports/bet-types";

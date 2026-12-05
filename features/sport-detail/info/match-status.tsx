@@ -4,10 +4,10 @@ import iconCornerSvg from "@/assets/h5/sports/svg/icon-corner.svg";
 import iconHtSvg from "@/assets/h5/sports/svg/icon-ht.svg";
 import { useHydrated } from "@/lib/hooks";
 import { formatBeginTime } from "@/domain/sports/utils";
-import { getScores, MatchStatus } from "./constants";
-import { useDetail } from "./context";
-import { MatchClockTimer } from "./timer";
-import styles from "./styles/match-info.module.scss";
+import { getScores, MatchStatus } from "../core/constants";
+import { useDetail } from "../core/context";
+import { MatchClockTimer } from "../timer";
+import styles from "./match-info.module.scss";
 
 /** 两队中间：比赛阶段 + 时钟 + 比分（进行中 / 已结束），或开赛时间 + VS（未开赛） */
 export function MatchStatusView() {

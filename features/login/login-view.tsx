@@ -13,13 +13,13 @@ import { loadContacts, showServiceHelp } from "@/features/shell/service-help";
 import { s3Url } from "@/domain/sports/constants";
 import { getToken, setSession } from "@/lib/session";
 import { LocalKey } from "@/lib/storage";
-import { loginApi, syncOddsSetting, type LoginParams } from "./api";
+import { loginApi, syncOddsSetting, type LoginParams } from "./core/api";
 import { showAnnouncement } from "./announcement";
 import { Banner, type LoginBanner } from "./banner";
-import { useGeetest } from "./geetest";
+import { useGeetest } from "./core/geetest";
 import { MeInput } from "./me-input";
 import { RiskOtpModal } from "./risk-otp";
-import styles from "./styles/login.module.scss";
+import styles from "./login-view.module.scss";
 
 declare global {
   interface Window {
