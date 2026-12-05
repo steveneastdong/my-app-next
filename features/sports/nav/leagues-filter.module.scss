@@ -24,7 +24,7 @@
 	align-items: stretch;
 	height: 100%;
 	padding-bottom: calc(20 * var(--h5-px));
-	background: #effaff;
+	background: var(--color-bg-chung);
 	border-top-left-radius: calc(29 * var(--h5-px));
 	border-bottom-left-radius: calc(29 * var(--h5-px));
 	box-shadow: var(--shadow-card);
