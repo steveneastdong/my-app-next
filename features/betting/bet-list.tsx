@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
-import deleteTrashImg from "@/assets/h5/sports/img/SportsList/deleteTrash.png";
+import deleteTrashImg from "./assets/deleteTrash.png";
 import { refreshBalance } from "@/domain/wallet";
 import { useSession } from "@/lib/session";
 import { getOddsSetting, postBetMultiple, postSinglePass } from "./core/api";

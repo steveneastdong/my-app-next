@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import downArrow from "@/assets/h5/sports/notes/downArrow.svg";
+import downArrow from "../assets/downArrow.svg";
 import { CancelButton, h5px, SubmitButton } from "../shared/common";
 import { DateRangeInputs, useDraftRange } from "../shared/filter-kit";
 import { BET_STATUS_CONFIG, timeOptions } from "../core/utils";

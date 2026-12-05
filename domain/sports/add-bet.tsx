@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import betLimitImg from "@/assets/h5/sports/img/betLimit-alert.jpg";
+import betLimitImg from "@/assets/betLimit-alert.jpg";
 import { PlayType, showByMatchStatus } from "./constants";
 import type { ScoreGroup } from "./types";
 import { getUserName } from "@/lib/session";

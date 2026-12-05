@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import maintenanceButton from "@/assets/h5/game/img/button-maintenance.png";
+import maintenanceButton from "../assets/button-maintenance.png";
 import { fileUrl } from "@/lib/files";
 import { CATEGORY_ORDER } from "../core/build-games";
 import { useGames } from "../core/games-provider";

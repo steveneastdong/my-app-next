@@ -4,7 +4,7 @@ import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide, type SwiperRef } from "swiper/react";
 import "swiper/css";
-import blueArrowSvg from "@/assets/h5/mine/svg/blue-arrow.svg";
+import blueArrowSvg from "./assets/blue-arrow.svg";
 import { fileUrl } from "@/lib/files";
 import { sanitizeHtml } from "@/lib/sanitize-html";
 import { checkRecord, getLoginPrompt, type LoginPrompt } from "./core/api";

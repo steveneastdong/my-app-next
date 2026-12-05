@@ -1,11 +1,11 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import pinnedButton from "@/assets/h5/game/img/pinned-button.png";
-import pinnedFirst from "@/assets/h5/game/img/pinned-first.png";
-import pinnedSecond from "@/assets/h5/game/img/pinned-second.png";
-import serial1 from "@/assets/h5/game/img/serial-1.png";
-import serial2 from "@/assets/h5/game/img/serial-2.png";
+import pinnedButton from "../assets/pinned-button.png";
+import pinnedFirst from "../assets/pinned-first.png";
+import pinnedSecond from "../assets/pinned-second.png";
+import serial1 from "../assets/serial-1.png";
+import serial2 from "../assets/serial-2.png";
 import { fileUrl } from "@/lib/files";
 import { getHotGames } from "../core/api";
 import { useGameQuery } from "./list-query";

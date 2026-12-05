@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import moreImg from "@/assets/h5/sports/notes/more.svg";
-import tipsImg from "@/assets/h5/sports/notes/tips.png";
+import moreImg from "../assets/more.svg";
+import tipsImg from "../assets/tips.png";
 import { CenterAlert, CopyText } from "../shared/common";
 import type { OrderInfo, OrderList } from "../core/types";
 import {

@@ -1,9 +1,9 @@
 "use client";
 
 import toast from "react-hot-toast";
-import tipFail from "@/assets/h5/common/svg/fail.svg";
-import tipPending from "@/assets/h5/common/svg/pending.svg";
-import tipSuccess from "@/assets/h5/common/svg/success.svg";
+import tipFail from "../assets/fail.svg";
+import tipPending from "../assets/pending.svg";
+import tipSuccess from "../assets/success.svg";
 import { apiErrorMessage, isSessionEnded } from "@/lib/api-error";
 import { getUserName } from "@/lib/session";
 import { cancelCashOutReserve, cashOutBet, cashOutReserve, queryCashOut } from "../core/api";

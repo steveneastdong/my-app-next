@@ -3,8 +3,8 @@
 import { hashKey, keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import downArrow from "@/assets/h5/sports/notes/downArrow.svg";
-import manageImg from "@/assets/h5/sports/notes/manage.svg";
+import downArrow from "../assets/downArrow.svg";
+import manageImg from "../assets/manage.svg";
 import { fileUrl } from "@/lib/files";
 import { LocalKey } from "@/lib/storage";
 import { getGameBetTotal } from "../core/api";

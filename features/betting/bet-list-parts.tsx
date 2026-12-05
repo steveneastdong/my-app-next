@@ -2,13 +2,13 @@
 
 import { useState, type ReactNode } from "react";
 import toast from "react-hot-toast";
-import walletBetSvg from "@/assets/h5/common/svg/walletBet.svg";
-import loadingImg from "@/assets/h5/sports/img/loading.png";
-import orderFailImg from "@/assets/h5/sports/img/order-fail.png";
-import orderSuccessImg from "@/assets/h5/sports/img/order-success.png";
-import orderFailSvg from "@/assets/h5/sports/svg/order-fail.svg";
-import orderLoadingSvg from "@/assets/h5/sports/svg/order-loading.svg";
-import orderSuccessSvg from "@/assets/h5/sports/svg/order-success.svg";
+import walletBetSvg from "./assets/walletBet.svg";
+import loadingImg from "./assets/loading.png";
+import orderFailImg from "./assets/order-fail.png";
+import orderSuccessImg from "./assets/order-success.png";
+import orderFailSvg from "./assets/order-fail.svg";
+import orderLoadingSvg from "./assets/order-loading.svg";
+import orderSuccessSvg from "./assets/order-success.svg";
 import { useWallet } from "@/domain/wallet";
 import { formatFloat } from "@/domain/sports/odds";
 import { sosLabel } from "./core/order-payload";

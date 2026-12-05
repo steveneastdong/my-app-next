@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import toast from "react-hot-toast";
-import tipWaiting from "@/assets/h5/common/svg/waiting.svg";
-import defaultSport from "@/assets/h5/common/img/defaultSport.png";
-import backImg from "@/assets/h5/sports/notes/back.svg";
-import moreImg from "@/assets/h5/sports/notes/more.svg";
-import settingImg from "@/assets/h5/sports/notes/setting.svg";
+import tipWaiting from "../assets/waiting.svg";
+import defaultSport from "../assets/defaultSport.png";
+import backImg from "../assets/back.svg";
+import moreImg from "../assets/more.svg";
+import settingImg from "../assets/setting.svg";
 import { useHydrated } from "@/lib/hooks";
 import { sportImg } from "@/domain/sports/constants";
 import { ParlaySlider, parlayInitial, PartialSlider, partialInitial, ReserveSlider, reserveInitial } from "./amount-slider";

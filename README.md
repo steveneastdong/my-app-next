@@ -61,7 +61,7 @@ lib/                各模块共用的基础代码，不依赖 features、domain
   storage.ts        localStorage / sessionStorage 的键名
   fb-api.ts         FB 体育数据源
 styles/h5/          从 h5 迁移来的全局样式和 SCSS mixin
-assets/h5/          从 h5 迁移来的图片
+assets/             两个以上模块共用的图片；只有一个模块用的在 features/<模块>/assets/
 ```
 
 ### 模块内部结构
@@ -75,9 +75,10 @@ features/<模块>/
   <界面区域>/       组件多的模块按界面区域分子目录；组件少的平铺在模块根目录
   <模块>-view.tsx   模块入口
   styles/           整个模块共用的全局样式表（h5 迁来的 .scss）
+  assets/           只有这个模块用的图片
 ```
 
-组件专用的 `.module.scss` 放在组件旁边。数据层文件名只出现在 `core/` 里，由 `features/structure.test.ts` 检查。
+组件专用的 `.module.scss` 放在组件旁边。数据层文件名只出现在 `core/` 里，图片只放在使用它的模块里，由 `features/structure.test.ts` 检查。
 
 ### 模块依赖方向
 

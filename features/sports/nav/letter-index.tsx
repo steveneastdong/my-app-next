@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
-import searchSvg from "@/assets/h5/sports/svg/search.svg";
+import searchSvg from "../assets/search.svg";
 import charStyles from "./scroll-char.module.scss";
 import searchStyles from "./search-input.module.scss";
 

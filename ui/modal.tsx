@@ -1,8 +1,8 @@
 "use client";
 
 import { useSyncExternalStore, type ReactNode } from "react";
-import closeImg from "@/assets/h5/common/img/close.png";
-import errTip from "@/assets/h5/common/svg/errTip.svg";
+import closeImg from "@/assets/close.png";
+import errTip from "@/assets/errTip.svg";
 import styles from "./modal.module.scss";
 
 /**

@@ -1,6 +1,6 @@
 "use client";
 
-import keyboardImg from "@/assets/h5/sports/img/SportsList/keyboard.png";
+import keyboardImg from "@/assets/keyboard.png";
 import "./key-pad.scss";
 
 const NUMBERS = [

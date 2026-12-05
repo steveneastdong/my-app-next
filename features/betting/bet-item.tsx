@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import orderTipImg from "@/assets/h5/sports/img/order-item-tip.png";
-import deleteTrashImg from "@/assets/h5/sports/img/SportsList/deleteTrash.png";
+import orderTipImg from "./assets/order-item-tip.png";
+import deleteTrashImg from "./assets/deleteTrash.png";
 import { showByMatchStatus } from "@/domain/sports/constants";
 import { getCurrentSc } from "@/domain/sports/utils";
 import { NumKeyBoard } from "./num-keyboard";

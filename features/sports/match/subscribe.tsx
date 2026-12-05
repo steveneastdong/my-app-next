@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import starSvg from "@/assets/h5/sports/svg/star.svg";
-import starUnSubscribeSvg from "@/assets/h5/sports/svg/star-unSubscribe.svg";
+import starSvg from "../assets/star.svg";
+import starUnSubscribeSvg from "../assets/star-unSubscribe.svg";
 import { getUserName, useSession } from "@/lib/session";
 import { postMatchSubscribe } from "../core/api";
 import { useSports } from "../core/store";

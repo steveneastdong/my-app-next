@@ -1,11 +1,11 @@
 import Decimal from "decimal.js-light";
-import cancelImg from "@/assets/h5/sports/notes/res/cancel.png";
-import lateImg from "@/assets/h5/sports/notes/res/late.png";
-import loseImg from "@/assets/h5/sports/notes/res/lose.png";
-import halfWinImg from "@/assets/h5/sports/notes/res/thang-nua.png";
-import halfLoseImg from "@/assets/h5/sports/notes/res/thua-nua.png";
-import tieImg from "@/assets/h5/sports/notes/res/tie.png";
-import winImg from "@/assets/h5/sports/notes/res/win.png";
+import cancelImg from "../assets/cancel.png";
+import lateImg from "../assets/late.png";
+import loseImg from "../assets/lose.png";
+import halfWinImg from "../assets/thang-nua.png";
+import halfLoseImg from "../assets/thua-nua.png";
+import tieImg from "../assets/tie.png";
+import winImg from "../assets/win.png";
 import { formatFloat } from "@/domain/sports/odds";
 import type { CashOutPrice, OrderList } from "./types";
 

@@ -2,9 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import backNav from "@/assets/h5/game/img/back_nav.png";
-import bigBox from "@/assets/h5/game/img/big-box-icon.png";
-import goDeposit from "@/assets/h5/game/img/go_deposit.png";
+import backNav from "../assets/back_nav.png";
+import bigBox from "../assets/big-box-icon.png";
+import goDeposit from "../assets/go_deposit.png";
 import { getStagePlatform } from "./stage-store";
 
 /** 图标边长（真实像素，不随屏幕宽度缩放），与下面类名里的 33px 一致 */

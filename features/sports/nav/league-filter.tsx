@@ -2,7 +2,7 @@
 
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
-import backIcon from "@/assets/h5/sports/svg/lef-back-page.svg";
+import backIcon from "../assets/lef-back-page.svg";
 import { useSession } from "@/lib/session";
 import { getOnSaleLeagues } from "../core/api";
 import { PlayType } from "@/domain/sports/constants";

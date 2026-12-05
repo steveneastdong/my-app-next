@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import backTopSvg from "@/assets/h5/common/svg/backTop.svg";
-import emptySvg from "@/assets/h5/common/svg/empty.svg";
+import backTopSvg from "../assets/backTop.svg";
+import emptySvg from "../assets/empty.svg";
 import { useSession } from "@/lib/session";
 import { getMatchList, oddsType } from "../core/api";
 import { ItemContent, ItemHeader } from "./match-item";

@@ -92,7 +92,7 @@ domain/             多个业务模块共用的业务代码：体育（类型、
 ui/                 不含业务的通用界面组件：弹窗、加载、错误页、数字键盘、轮播 Banner；只依赖 lib
 lib/                各模块共用的基础代码，不依赖 features、domain 和 ui
 styles/h5/          从 h5 迁移来的全局样式和 SCSS mixin
-assets/h5/          从 h5 迁移来的图片
+assets/             两个以上模块共用的图片；只有一个模块用的在 features/<模块>/assets/
 agents/             Agent 文档：规则、命令、业务知识、技能包
 ```
 

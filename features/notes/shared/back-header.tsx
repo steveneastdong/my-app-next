@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
-import backSvg from "@/assets/h5/common/svg/back.svg";
-import iconCs from "@/assets/h5/common/svg/icon-cs.svg";
+import backSvg from "@/assets/back.svg";
+import iconCs from "@/assets/icon-cs.svg";
 import { showServiceHelp } from "@/features/shell/service-help";
 import styles from "./back-header.module.scss";
 

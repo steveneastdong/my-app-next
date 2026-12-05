@@ -92,7 +92,7 @@
         width: calc(49 * var(--h5-px));
         height: calc(23 * var(--h5-px));
         content: '';
-        background-image: url('../../assets/h5/sports/img/SportsList/soonCome.gif');
+        background-image: url('./assets/soonCome.gif');
         background-size: cover;
         transform: translateX(50%);
     }

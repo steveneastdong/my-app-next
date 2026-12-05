@@ -2,10 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import starIcon from "@/assets/h5/hotMatch/star.png";
-import starNoSubscribeIcon from "@/assets/h5/hotMatch/starNoSubscribe.png";
-import vsImg from "@/assets/h5/hotMatch/vs.png";
-import rightPolygon from "@/assets/h5/sports/img/SportsList/rightPolygon.png";
+import starIcon from "../assets/hotMatch/star.png";
+import starNoSubscribeIcon from "../assets/hotMatch/starNoSubscribe.png";
+import vsImg from "../assets/hotMatch/vs.png";
+import rightPolygon from "../assets/rightPolygon.png";
 import { matchType } from "@/domain/sports/add-bet";
 import { useSession } from "@/lib/session";
 import { getConfigHotMatchList } from "../core/api";

@@ -3,10 +3,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import filterIcon from "@/assets/h5/sports/img/SportsList/filter.png";
-import filterActiveIcon from "@/assets/h5/sports/img/SportsList/filter-active.png";
-import searchIcon from "@/assets/h5/sports/img/SportsList/search.png";
-import toogleIcon from "@/assets/h5/sports/img/SportsList/toogle.png";
+import filterIcon from "../assets/filter.png";
+import filterActiveIcon from "../assets/filter-active.png";
+import searchIcon from "../assets/search.png";
+import toogleIcon from "../assets/toogle.png";
 import { useSession } from "@/lib/session";
 import { getMatchCount } from "../core/api";
 import { PlayType } from "@/domain/sports/constants";

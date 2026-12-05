@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
-import speakerImg from "@/assets/h5/sports/notes/speaker.svg";
+import speakerImg from "../assets/speaker.svg";
 import { getTopBulletins, type Bulletin } from "../core/api";
 import styles from "./event-notify.module.scss";
 

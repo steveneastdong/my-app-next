@@ -1,7 +1,7 @@
 "use client";
 
-import iconCornerSvg from "@/assets/h5/sports/svg/icon-corner.svg";
-import iconHtSvg from "@/assets/h5/sports/svg/icon-ht.svg";
+import iconCornerSvg from "../assets/icon-corner.svg";
+import iconHtSvg from "../assets/icon-ht.svg";
 import { useHydrated } from "@/lib/hooks";
 import { formatBeginTime } from "@/domain/sports/utils";
 import { getScores, MatchStatus } from "../core/constants";

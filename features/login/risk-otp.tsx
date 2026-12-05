@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import closeImg from "@/assets/h5/common/img/close.png";
-import warningRedImg from "@/assets/h5/common/img/warningRed.png";
-import warningSvg from "@/assets/h5/common/svg/warning.svg";
+import closeImg from "@/assets/close.png";
+import warningRedImg from "./assets/warningRed.png";
+import warningSvg from "./assets/warning.svg";
 import { busyMessage } from "@/lib/api-error";
 import { alertModal } from "@/ui/modal";
 import type { ApiResult } from "@/lib/types";

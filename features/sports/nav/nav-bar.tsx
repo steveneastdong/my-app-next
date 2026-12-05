@@ -1,8 +1,8 @@
 "use client";
 
 import { Activity, useEffect, useMemo, useRef, useState } from "react";
-import backLeft from "@/assets/h5/sports/img/back-left.png";
-import sportTypeSwitch from "@/assets/h5/sports/img/SportsList/sportTypeSwitch.png";
+import backLeft from "../assets/back-left.png";
+import sportTypeSwitch from "../assets/sportTypeSwitch.png";
 import { EMPTY_SUBSCRIBE_PNG, PlayType, SportId, sportImg, sportImgLarge } from "@/domain/sports/constants";
 import { ALL_SPORTS, ESPORTS_ORDER, SPORTS_ORDER, STAT_TABS, VIRTUAL_SPORTS_ORDER, type StatTab } from "../core/constants";
 import { useSports } from "../core/store";

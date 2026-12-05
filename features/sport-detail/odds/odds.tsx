@@ -2,14 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, type MouseEvent } from "react";
-import emptyPageSvg from "@/assets/h5/common/svg/empty-page.svg";
-import downIcon from "@/assets/h5/sports/img/SportsList/down.png";
-import upIcon from "@/assets/h5/sports/img/SportsList/up.png";
-import iconLockSvg from "@/assets/h5/sports/svg/icon-lock.svg";
-import iconUpSvg from "@/assets/h5/sports/svg/icon-up.svg";
-import lockSvg from "@/assets/h5/sports/svg/lock.svg";
-import upArrowSvg from "@/assets/h5/sports/svg/up_arrow.svg";
-import upArrowActiveSvg from "@/assets/h5/sports/svg/up_arrow_active.svg";
+import emptyPageSvg from "../assets/empty-page.svg";
+import downIcon from "@/assets/down.png";
+import upIcon from "@/assets/up.png";
+import iconLockSvg from "../assets/icon-lock.svg";
+import iconUpSvg from "../assets/icon-up.svg";
+import lockSvg from "../assets/lock.svg";
+import upArrowSvg from "../assets/up_arrow.svg";
+import upArrowActiveSvg from "../assets/up_arrow_active.svg";
 import { useAddBet, useIsSelected } from "@/domain/sports/add-bet";
 import { COMPANY_LOGO } from "@/domain/sports/constants";
 import { useHydrated } from "@/lib/hooks";

@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState, type MouseEvent } from "react";
-import downIcon from "@/assets/h5/sports/img/SportsList/down.png";
-import lockIcon from "@/assets/h5/sports/img/SportsList/od-lock.png";
-import upIcon from "@/assets/h5/sports/img/SportsList/up.png";
+import downIcon from "@/assets/down.png";
+import lockIcon from "../assets/od-lock.png";
+import upIcon from "@/assets/up.png";
 import { useAddBet, useIsSelected } from "@/domain/sports/add-bet";
 import { useMatchTimer } from "./match-timer";
 import type { Market, MarketGroup, MatchItem, MatchOption } from "@/domain/sports/types";

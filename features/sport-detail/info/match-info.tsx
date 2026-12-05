@@ -2,10 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import iconAlert from "@/assets/h5/sports/img/icon-alert.png";
-import iconInformation from "@/assets/h5/sports/img/icon-information.png";
-import iconAnimationSvg from "@/assets/h5/sports/svg/icon-animation.svg";
-import iconVideoSvg from "@/assets/h5/sports/svg/icon-video.svg";
+import iconAlert from "../assets/icon-alert.png";
+import iconInformation from "../assets/icon-information.png";
+import iconAnimationSvg from "../assets/icon-animation.svg";
+import iconVideoSvg from "../assets/icon-video.svg";
 import { alertModal } from "@/ui/modal";
 import { COMPANY_LOGO } from "@/domain/sports/constants";
 import { useSession } from "@/lib/session";

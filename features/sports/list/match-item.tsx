@@ -1,17 +1,17 @@
 "use client";
 
 import { useMemo, useRef, type ReactNode } from "react";
-import animationIcon from "@/assets/h5/sports/img/SportsList/animation.png";
-import animationGreyIcon from "@/assets/h5/sports/img/SportsList/animation-grey.png";
-import cornerKickIcon from "@/assets/h5/sports/img/SportsList/cornerKick.png";
-import halfScoreIcon from "@/assets/h5/sports/img/SportsList/halfScore.png";
-import liveIcon from "@/assets/h5/sports/img/SportsList/live-video.png";
-import liveGreyIcon from "@/assets/h5/sports/img/SportsList/live-video-grey.png";
-import neutralIcon from "@/assets/h5/sports/img/SportsList/neutral.png";
-import rightPolygon from "@/assets/h5/sports/img/SportsList/rightPolygon.png";
-import singleTriangle from "@/assets/h5/sports/img/SportsList/singleTriangle.png";
-import starIcon from "@/assets/h5/sports/img/SportsList/star.png";
-import starNoSubscribeIcon from "@/assets/h5/sports/img/SportsList/starNoSubscribe.png";
+import animationIcon from "../assets/animation.png";
+import animationGreyIcon from "../assets/animation-grey.png";
+import cornerKickIcon from "../assets/cornerKick.png";
+import halfScoreIcon from "../assets/halfScore.png";
+import liveIcon from "../assets/live-video.png";
+import liveGreyIcon from "../assets/live-video-grey.png";
+import neutralIcon from "../assets/neutral.png";
+import rightPolygon from "../assets/rightPolygon.png";
+import singleTriangle from "../assets/singleTriangle.png";
+import starIcon from "../assets/star.png";
+import starNoSubscribeIcon from "../assets/starNoSubscribe.png";
 import { COMPANY_LOGO, PlayType, showByMatchStatus, SportId } from "@/domain/sports/constants";
 import { CRICKET_FORMAT, FIRST_PLAY_TEAM_SID, FORMAT_NAME, MTY_1X2, MTY_CORNER, MTY_HANDICAP, MTY_TOTAL, PLATE_SCORE_SID, ROUND_SCORE_SID, SPECIAL_SCORE_SID, SPORT_PERIOD, sportOptions, THREE_COL, TITLE_FIRST, TITLE_SECOND } from "../core/constants";
 import { useToggleSubscribe } from "../match/subscribe";

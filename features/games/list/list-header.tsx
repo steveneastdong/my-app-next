@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import closeImage from "@/assets/h5/common/img/close.png";
-import backSvg from "@/assets/h5/common/svg/back.svg";
-import iconMenu from "@/assets/h5/common/svg/icon-menu.svg";
-import searchSvg from "@/assets/h5/common/svg/search.svg";
-import maintenanceButton from "@/assets/h5/game/img/button-maintenance.png";
-import menuItemBg from "@/assets/h5/game/img/menu-item-bg.png";
+import closeImage from "@/assets/close.png";
+import backSvg from "@/assets/back.svg";
+import iconMenu from "@/assets/icon-menu.svg";
+import searchSvg from "../assets/search.svg";
+import maintenanceButton from "../assets/button-maintenance.png";
+import menuItemBg from "../assets/menu-item-bg.png";
 import { fileUrl } from "@/lib/files";
 import { useLockBodyScroll } from "@/lib/hooks";
 import { gameListHref, isMaintenance } from "../core/shared";

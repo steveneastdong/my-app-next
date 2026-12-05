@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import betRecordBg from "@/assets/h5/sports/notes/betRecordBg.jpg";
-import iconCs from "@/assets/h5/common/svg/icon-cs.svg";
+import betRecordBg from "./assets/betRecordBg.jpg";
+import iconCs from "@/assets/icon-cs.svg";
 import { MenuButton } from "@/features/shell/header-actions";
 import type { BetLanguage } from "@/domain/sports/bet-language";
 import { showServiceHelp } from "@/features/shell/service-help";

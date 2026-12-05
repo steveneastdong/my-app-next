@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import refreshImg from "@/assets/h5/sports/img/SportsList/refresh.png";
+import refreshImg from "@/assets/refresh.png";
 import { EventNotify } from "./bulletin/event-notify";
 import { Settled } from "./settled/settled";
 import { useNotesStore, useUnsettledCount } from "./core/store";

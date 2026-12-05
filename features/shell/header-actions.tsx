@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
-import appdown from "@/assets/h5/sports/img/appdown.gif";
-import closeImg from "@/assets/h5/sports/img/close.png";
-import iconMenu from "@/assets/h5/common/svg/icon-menu.svg";
+import appdown from "./assets/appdown.gif";
+import closeImg from "./assets/close.png";
+import iconMenu from "@/assets/icon-menu.svg";
 import { LocalKey, SessionKey } from "@/lib/storage";
 import styles from "./with-header.module.scss";
 

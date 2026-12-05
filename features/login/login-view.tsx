@@ -2,12 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import backMainImg from "@/assets/h5/common/img/backMain.webp";
-import kefuImg from "@/assets/h5/common/img/kefu.webp";
-import loginBottomBg from "@/assets/h5/common/img/login-bottom-bg.png";
-import passwordSvg from "@/assets/h5/common/svg/password.svg";
-import userAddSvg from "@/assets/h5/common/svg/userAdd.svg";
-import usernameSvg from "@/assets/h5/common/svg/username.svg";
+import backMainImg from "./assets/backMain.webp";
+import kefuImg from "./assets/kefu.webp";
+import loginBottomBg from "./assets/login-bottom-bg.png";
+import passwordSvg from "./assets/password.svg";
+import userAddSvg from "./assets/userAdd.svg";
+import usernameSvg from "./assets/username.svg";
 import { alertModal } from "@/ui/modal";
 import { loadContacts, showServiceHelp } from "@/features/shell/service-help";
 import { s3Url } from "@/domain/sports/constants";

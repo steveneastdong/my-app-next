@@ -2,17 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import gameNavActive from "@/assets/h5/sports/img/SportsList/game-nav-active.png";
-import gameNav from "@/assets/h5/sports/img/SportsList/game-nav.png";
-import liveNavActive from "@/assets/h5/sports/img/SportsList/live-nav-active.png";
-import liveNav from "@/assets/h5/sports/img/SportsList/live-nav.png";
-import orderNavActive from "@/assets/h5/sports/img/SportsList/order-nav-active.png";
-import orderNav from "@/assets/h5/sports/img/SportsList/order-nav.png";
-import userNavActive from "@/assets/h5/sports/img/SportsList/user-nav-active.png";
-import userNav from "@/assets/h5/sports/img/SportsList/user-nav.png";
-import iconSoccer from "@/assets/h5/common/svg/icon-soccer.svg";
-import sportMainActive from "@/assets/h5/common/img/sport-main-active.png";
-import sportMain from "@/assets/h5/common/img/sport-main.png";
+import gameNavActive from "./assets/game-nav-active.png";
+import gameNav from "./assets/game-nav.png";
+import liveNavActive from "./assets/live-nav-active.png";
+import liveNav from "./assets/live-nav.png";
+import orderNavActive from "./assets/order-nav-active.png";
+import orderNav from "./assets/order-nav.png";
+import userNavActive from "./assets/user-nav-active.png";
+import userNav from "./assets/user-nav.png";
+import iconSoccer from "./assets/icon-soccer.svg";
+import sportMainActive from "./assets/sport-main-active.png";
+import sportMain from "./assets/sport-main.png";
 import { setTabbarVisible, useTabbarVisible } from "./core/tabbar-visibility";
 import styles from "./tabs.module.scss";
 

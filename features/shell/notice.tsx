@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Marquee from "react-fast-marquee";
-import iconSpeaker from "@/assets/h5/common/svg/icon-speaker.svg";
+import iconSpeaker from "./assets/icon-speaker.svg";
 import type { Notice } from "./core/server";
 import styles from "./notice.module.scss";
 

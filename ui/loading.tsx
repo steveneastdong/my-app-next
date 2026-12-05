@@ -1,4 +1,4 @@
-import loadingImg from "@/assets/h5/common/loading.webp";
+import loadingImg from "@/assets/loading.webp";
 import styles from "./loading.module.scss";
 
 /** 全屏加载动画。dark=true 时为半透明黑底（进入游戏中），否则为白底（页面数据加载中） */

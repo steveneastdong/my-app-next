@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import fireSvg from "@/assets/h5/common/svg/fire.svg";
-import buttonCloseSvg from "@/assets/h5/sports/svg/button-close.svg";
-import floatExitSvg from "@/assets/h5/sports/svg/float-exit.svg";
-import iconFloatWindowSvg from "@/assets/h5/sports/svg/icon-float-window.svg";
+import fireSvg from "../assets/fire.svg";
+import buttonCloseSvg from "../assets/button-close.svg";
+import floatExitSvg from "../assets/float-exit.svg";
+import iconFloatWindowSvg from "../assets/icon-float-window.svg";
 import { MatchStatus } from "../core/constants";
 import { useDetail } from "../core/context";
 import styles from "./match-info.module.scss";

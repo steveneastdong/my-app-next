@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import iconCs from "@/assets/h5/common/svg/icon-cs.svg";
+import iconCs from "@/assets/icon-cs.svg";
 import { fileUrl } from "@/lib/files";
 import { AppDownloadBar, HeaderLink, MenuButton } from "./header-actions";
 import { NoticeBar } from "./notice";

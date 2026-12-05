@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import registerImg from "@/assets/h5/common/img/register/register_home.webp";
-import refreshImg from "@/assets/h5/sports/img/SportsList/refresh.png";
-import walletImg from "@/assets/h5/sports/img/SportsList/wallet.png";
+import registerImg from "./assets/register_home.webp";
+import refreshImg from "@/assets/refresh.png";
+import walletImg from "./assets/wallet.png";
 import { useSession } from "@/lib/session";
 import styles from "./user.module.scss";
 import { refreshBalance, useWallet } from "@/domain/wallet";

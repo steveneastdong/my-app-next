@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import eyeCloseImg from "@/assets/h5/common/img/eye-close.png";
-import eyeOpenImg from "@/assets/h5/common/img/eye-open.png";
+import eyeCloseImg from "./assets/eye-close.png";
+import eyeOpenImg from "./assets/eye-open.png";
 import styles from "./me-input.module.scss";
 
 type Props = {
