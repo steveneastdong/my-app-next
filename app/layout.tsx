@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Roboto } from "next/font/google";
+import { QueryProvider } from "@/lib/query";
 import "./globals.css";
 
-// 与 game-sport-h5 相同的字体（原项目从 Google Fonts 引入）
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin", "vietnamese"],
@@ -37,7 +37,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: hideAppDownloadScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <QueryProvider>{children}</QueryProvider>
+      </body>
     </html>
   );
 }

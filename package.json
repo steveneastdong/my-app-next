@@ -13,6 +13,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@tanstack/react-query": "5.108.4",
     "decimal.js-light": "^2.5.1",
     "dompurify": "^3.5.1",
     "next": "16.4.6",

@@ -1,7 +1,7 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { post } from "@/lib/request";
 import { useSession } from "@/lib/session";
 import styles from "./notify-bell.module.scss";
@@ -9,20 +9,20 @@ import styles from "./notify-bell.module.scss";
 /** 消息铃铛：登录后显示未读数，点击进入站内信，对应 h5 components/Notifty */
 export function NotifyBell() {
   const { isLogin } = useSession();
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!isLogin) return;
-    let cancelled = false;
-    post<{ newsUnReadCount?: number; hotMatchUnReadCount?: number }>("/sport/hot/match/unread/count", { channelType: 1 })
-      .then(({ code, data }) => {
-        if (!cancelled && !code) setCount((data?.newsUnReadCount ?? 0) + (data?.hotMatchUnReadCount ?? 0));
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [isLogin]);
+  const { data: count = 0 } = useQuery({
+    queryKey: ["shell", "unread-count"],
+    queryFn: async ({ signal }) => {
+      const { code, data } = await post<{ newsUnReadCount?: number; hotMatchUnReadCount?: number }>(
+        "/sport/hot/match/unread/count",
+        { channelType: 1 },
+        { signal },
+      );
+      // 接口返回业务失败时抛出，角标保留上一次的未读数（返回 0 会把角标清掉）
+      if (code) throw new Error(`未读数接口返回 code ${code}`);
+      return (data?.newsUnReadCount ?? 0) + (data?.hotMatchUnReadCount ?? 0);
+    },
+    enabled: isLogin,
+  });
 
   const shown = isLogin ? count : 0;
 

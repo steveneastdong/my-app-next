@@ -1,7 +1,8 @@
 "use client";
 
+import { hashKey, keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import downArrow from "@/assets/h5/sports/notes/downArrow.svg";
 import manageImg from "@/assets/h5/sports/notes/manage.svg";
 import { fileUrl } from "@/lib/files";
@@ -104,16 +105,45 @@ function FilterPanel({ query, options, onSubmit }: { query: Query; options: Retu
   );
 }
 
+const NO_BETS: GameBetSum[] = [];
+
 /** 游戏注单（SẢNH GAME）：按游戏汇总的投注统计，点进 /gameSport 看明细，对应 h5 notes/component/gameHistory */
 export function GameHistory() {
   const router = useRouter();
   const [options] = useState(timeOptions);
   const [query, setQuery] = useState<Query>(() => initialQuery(options[0].time));
-  const queryRef = useRef(query);
 
-  const [gameBetList, setGameBetList] = useState<GameBetSum[]>([]);
-  const [sumData, setSumData] = useState<Pick<GameBetSum, "betAmountSum" | "betValidSum" | "bettingTimes" | "totalWinSum">>();
-  const [isLoading, setIsLoading] = useState(false);
+  // 筛选条件变化时重新统计；新条件的结果回来之前继续显示上一次的统计。
+  // 新条件请求失败时显示空（改用 useQuery 之前会一直显示上一个条件的统计，那是别的条件的数据）
+  const {
+    data: gameBetList = NO_BETS,
+    isFetching: isLoading,
+    refetch,
+  } = useQuery({
+    queryKey: ["notes", "game-bet-total", query],
+    queryFn: async () => {
+      const { code, data } = await getGameBetTotal(query);
+      // 接口返回业务失败时抛出，保留这个条件上一次的统计
+      if (code || !data) throw new Error(`游戏注单统计接口返回 code ${code}`);
+      return data;
+    },
+    placeholderData: keepPreviousData,
+  });
+  const sumData = useMemo(
+    () =>
+      gameBetList === NO_BETS
+        ? undefined
+        : gameBetList.reduce(
+            (acc, el) => ({
+              betAmountSum: acc.betAmountSum + el.betAmountSum,
+              betValidSum: acc.betValidSum + el.betValidSum,
+              bettingTimes: acc.bettingTimes + el.bettingTimes,
+              totalWinSum: acc.totalWinSum + el.totalWinSum,
+            }),
+            { betAmountSum: 0, betValidSum: 0, bettingTimes: 0, totalWinSum: 0 },
+          ),
+    [gameBetList],
+  );
 
   const [filterOpen, setFilterOpen] = useState(false);
 
@@ -121,36 +151,9 @@ export function GameHistory() {
     sessionStorage.removeItem(BACK_FLAG);
   }, []);
 
-  useEffect(() => {
-    let cancelled = false;
-    queryRef.current = query;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- 筛选条件变化时重新统计
-    setIsLoading(true);
-    getGameBetTotal(query)
-      .then(({ code, data }) => {
-        if (cancelled || code || !data) return;
-        const sum = data.reduce(
-          (acc, el) => ({
-            betAmountSum: acc.betAmountSum + el.betAmountSum,
-            betValidSum: acc.betValidSum + el.betValidSum,
-            bettingTimes: acc.bettingTimes + el.bettingTimes,
-            totalWinSum: acc.totalWinSum + el.totalWinSum,
-          }),
-          { betAmountSum: 0, betValidSum: 0, bettingTimes: 0, totalWinSum: 0 },
-        );
-        setGameBetList(data);
-        setSumData(sum);
-      })
-      .catch(() => {})
-      .finally(() => !cancelled && setIsLoading(false));
-    return () => {
-      cancelled = true;
-    };
-  }, [query]);
-
   const handleDetail = (item: GameBetSum) => {
-    const { startTime: s, endTime: e } = queryRef.current;
-    localStorage.setItem(LocalKey.GameHistoryQuery, JSON.stringify(queryRef.current));
+    const { startTime: s, endTime: e } = query;
+    localStorage.setItem(LocalKey.GameHistoryQuery, JSON.stringify(query));
     sessionStorage.setItem(GAME_SPORT_STATE, JSON.stringify({ item, timeArr: [s, e] }));
     router.push("/gameSport");
   };
@@ -217,6 +220,8 @@ export function GameHistory() {
           options={options}
           onSubmit={(q) => {
             setFilterOpen(false);
+            // 条件没变时再点确认也重新统计一次（与 h5 一致）
+            if (hashKey([q]) === hashKey([query])) void refetch();
             setQuery(q);
           }}
         />

@@ -1,5 +1,6 @@
 "use client";
 
+import { skipToken, useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import backIcon from "@/assets/h5/sports/svg/lef-back-page.svg";
 import { useSession } from "@/lib/session";
@@ -133,6 +134,8 @@ function LeaguesPopup({ items, selected, onChange, onClose }: { items: OnSaleLea
   );
 }
 
+const NO_LEAGUES: OnSaleLeague[] = [];
+
 /** 取当前条件下在售的联赛，并在打开筛选时显示弹窗，对应 h5 SportsList/components/LeagueFilter */
 export function LeagueFilter() {
   const { isLogin, ready } = useSession();
@@ -146,24 +149,20 @@ export function LeagueFilter() {
   const endTime = useSports((s) => s.query.endTime);
   // 已选联赛只存在 store 里（为空表示全部），弹窗打开时据此初始化
   const leagueIds = useSports((s) => s.query.leagueIds);
-  const [list, setList] = useState<OnSaleLeague[]>([]);
-
+  // 等登录态读完，避免登录用户水合时先按未登录请求一次
+  const skip = !ready || (!isLogin && type === PlayType.Favorite) || type === PlayType.Outright || !sportId;
+  const { data, isError } = useQuery({
+    queryKey: ["sports", "on-sale-leagues", type, sportId, beginTime, endTime, isLogin],
+    queryFn: skip
+      ? skipToken
+      : () =>
+          getOnSaleLeagues({ type, sportId, beginTime, endTime }).then((res): OnSaleLeague[] => (!res.code && res.data ? res.data : [])),
+  });
+  // 请求失败时弹窗里按没有联赛显示，联赛总数保持上一次的值
+  const list = isError ? NO_LEAGUES : (data ?? NO_LEAGUES);
   useEffect(() => {
-    // 等登录态读完，避免登录用户水合时先按未登录请求一次
-    if (!ready || (!isLogin && type === PlayType.Favorite) || type === PlayType.Outright || !sportId) return;
-    let cancelled = false;
-    getOnSaleLeagues({ type, sportId, beginTime, endTime })
-      .then((res) => {
-        if (cancelled) return;
-        const data = !res.code && res.data ? res.data : [];
-        setList(data);
-        setLeaguesTotal(data.length);
-      })
-      .catch(() => !cancelled && setList([]));
-    return () => {
-      cancelled = true;
-    };
-  }, [ready, type, sportId, isLogin, beginTime, endTime, setLeaguesTotal]);
+    if (data) setLeaguesTotal(data.length);
+  }, [data, setLeaguesTotal]);
 
   if (!open) return null;
   return (

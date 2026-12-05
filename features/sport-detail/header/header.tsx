@@ -1,5 +1,6 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Marquee from "react-fast-marquee";
@@ -188,17 +189,17 @@ function SiblingItem({ item, onClose }: { item: MatchItem; onClose: () => void }
 function Siblings({ onClose }: { onClose: () => void }) {
   const { data, type } = useDetail();
   const outerRef = useRef<HTMLDivElement>(null);
-  const [list, setList] = useState<MatchItem[] | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    getLeagueMatches({ leagueId: data.lg.id, type: type === 102 ? 8 : type, sportId: data.sid, orderBy: 0 })
-      .then((res) => !cancelled && setList(res.data?.list ?? []))
-      .catch(() => !cancelled && setList([]));
-    return () => {
-      cancelled = true;
-    };
-  }, [data.lg.id, data.sid, type]);
+  const { data: matches, isError } = useQuery({
+    queryKey: ["sport-detail", "siblings", data.lg.id, data.sid, type],
+    queryFn: () =>
+      getLeagueMatches({ leagueId: data.lg.id, type: type === 102 ? 8 : type, sportId: data.sid, orderBy: 0 }).then(
+        (res): MatchItem[] => res.data?.list ?? [],
+      ),
+    // 弹层关闭就丢掉结果：每次打开都从加载动画开始（与 h5 一致），不先显示上一次打开时的列表
+    gcTime: 0,
+  });
+  // 请求失败按没有赛事显示
+  const list = isError ? [] : (matches ?? null);
 
   // 弹层打开时锁住页面滚动
   useLockBodyScroll();

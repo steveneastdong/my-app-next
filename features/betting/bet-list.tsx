@@ -1,5 +1,6 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import deleteTrashImg from "@/assets/h5/sports/img/SportsList/deleteTrash.png";
 import { refreshBalance } from "@/domain/wallet";
@@ -25,8 +26,8 @@ import { OrderStatus } from "@/domain/sports/bet-types";
 import { useLiveOdds } from "./core/use-live-odds";
 import { useOrderTracking } from "./core/use-order-tracking";
 
-/** 盘口设置只在登录后取一次 */
-let settingRequest: Promise<{ oddsType: number; oddsChange: number }> | null = null;
+/** 没登录、盘口设置还没取到时的默认值 */
+const DEFAULT_SETTING = { oddsType: 1, oddsChange: 1 };
 
 /**
  * 投注单弹窗，对应 h5 Betting/BetList：
@@ -40,19 +41,14 @@ export function BetList({ language }: { language: BetLanguage | null }) {
   const s = useBetStore();
   const { visible, betList, betAmountValueList, isSelectSeries, sosList, orderStatus, orderRealTimeList, orderSosList } = s;
 
-  const [setting, setSetting] = useState({ oddsType: 1, oddsChange: 1 });
-  useEffect(() => {
-    if (!isLogin) {
-      settingRequest = null;
-      return;
-    }
-    settingRequest ??= getOddsSetting();
-    let cancelled = false;
-    void settingRequest.then((v) => !cancelled && setSetting(v));
-    return () => {
-      cancelled = true;
-    };
-  }, [isLogin]);
+  // 盘口设置只在登录后取一次：staleTime 无限长所以不会重取；gcTime 为 0，登出（或换账号）后立刻丢掉，再登录时重新取
+  const { data: setting = DEFAULT_SETTING } = useQuery({
+    queryKey: ["betting", "odds-setting", userName],
+    queryFn: getOddsSetting,
+    enabled: isLogin,
+    staleTime: Infinity,
+    gcTime: 0,
+  });
 
   // 打开 / 关闭弹窗都结束上一次下单流程，打开时恢复查询赔率
   const [queryEnabled, setQueryEnabled] = useState(visible);

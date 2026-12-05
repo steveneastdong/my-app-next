@@ -1,7 +1,7 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { fileUrl } from "@/lib/files";
-import { useFallbackData } from "@/lib/hooks";
 import { getHotGames } from "../core/api";
 import { useGameQuery } from "./list-query";
 import type { GameItem } from "../core/types";
@@ -15,7 +15,13 @@ import styles from "./pinned.module.scss";
 export function Pinned({ initialList }: { initialList: GameItem[] | null }) {
   const { gameType } = useGameQuery();
   const { enterGame } = useGameEntry();
-  const list = useFallbackData(initialList, gameType, (key, signal) => getHotGames(key, signal)) ?? [];
+  const { data } = useQuery({
+    queryKey: ["games", "hot", gameType],
+    queryFn: ({ signal }) => getHotGames(gameType, signal),
+    enabled: initialList === null,
+    staleTime: Infinity,
+  });
+  const list = initialList ?? data ?? [];
 
   return (
     <div className={styles.pinned}>

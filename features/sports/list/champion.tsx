@@ -1,7 +1,8 @@
 "use client";
 
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { getMatchList } from "../core/api";
 import { groupByFirstChar, ScrollChar, SearchInput, useLetterIndex } from "../nav/letter-index";
 import { queryKey } from "../core/shared";
@@ -9,31 +10,27 @@ import { useSports } from "../core/store";
 import type { MatchItem } from "@/domain/sports/types";
 import styles from "./champion.module.scss";
 
+const NO_MATCHES: MatchItem[] = [];
+
 /** 冠军盘：按首字母分组的赛事列表 + 搜索 + 字母索引，对应 h5 SportsList/components/Champion */
 export function Champion() {
   const router = useRouter();
   const query = useSports((s) => s.query);
-  const [list, setList] = useState<MatchItem[]>([]);
   const [search, setSearch] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // 只在查询条件的值变化时重新请求
-  const key = queryKey(query);
-  const queryRef = useRef(query);
-  useEffect(() => {
-    queryRef.current = query;
+  // 只在查询条件的值变化时重新请求；新条件的结果回来之前继续显示上一次的列表。
+  // 新条件请求失败时显示空列表（改用 useQuery 之前会一直显示上一个条件的列表，那是别的条件的数据）
+  const { data: list = NO_MATCHES } = useQuery({
+    queryKey: ["sports", "champion", queryKey(query)],
+    queryFn: async ({ signal }) => {
+      const res = await getMatchList({ ...query, current: 1, size: 50 }, signal);
+      // 接口返回业务失败时抛出，保留这个条件上一次的列表
+      if (res.code !== 0) throw new Error(`冠军盘列表接口返回 code ${res.code}`);
+      return res.data?.list ?? [];
+    },
+    placeholderData: keepPreviousData,
   });
-  useEffect(() => {
-    let cancelled = false;
-    getMatchList({ ...queryRef.current, current: 1, size: 50 })
-      .then((res) => {
-        if (!cancelled && res.code === 0) setList(res.data?.list ?? []);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [key]);
 
   const groups = useMemo(() => {
     const keyword = search.toLowerCase();

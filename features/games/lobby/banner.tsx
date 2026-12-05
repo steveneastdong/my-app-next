@@ -1,5 +1,6 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { lazy, Suspense, type ReactNode } from "react";
 import { preload } from "react-dom";
@@ -8,7 +9,7 @@ import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 import { fileUrl } from "@/lib/files";
-import { useFallbackData, useHydrated } from "@/lib/hooks";
+import { useHydrated } from "@/lib/hooks";
 import { getBanners } from "../core/api";
 import type { BannerItem } from "../core/types";
 import styles from "./banner.module.scss";
@@ -60,7 +61,13 @@ function StaticCoverflow({ slides }: { slides: Slide[] }) {
 /** 大厅顶部的 3D 轮播 Banner，对应 h5 pages/game/components/Banner */
 export function Banner({ initialList }: { initialList: BannerItem[] | null }) {
   const router = useRouter();
-  const list = useFallbackData(initialList, "banners", (_, signal) => getBanners(signal)) ?? [];
+  const { data } = useQuery({
+    queryKey: ["games", "banners"],
+    queryFn: ({ signal }) => getBanners(signal),
+    enabled: initialList === null,
+    staleTime: Infinity,
+  });
+  const list = initialList ?? data ?? [];
   // 预渲染和水合时输出静态第一帧，水合完成后再换成真正的 Swiper
   const hydrated = useHydrated();
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import filterIcon from "@/assets/h5/sports/img/SportsList/filter.png";
@@ -33,28 +34,28 @@ export function FilterBar() {
   const withDate = (type === PlayType.Parlay || type === PlayType.Early) && isLogin;
   // 日期选项和选中的日期都按“分类 + 运动”区分，切换后自然回到“全部”（查询条件里的日期由 store 的切换方法清空）
   const daysKey = `${type}-${sportId}`;
-  const [days, setDays] = useState<{ key: string; list: DayCount[]; other: { c: number; bt: number | null } } | null>(null);
   const [picked, setPicked] = useState({ key: daysKey, label: "" });
   const date = picked.key === daysKey ? picked.label : "";
-  const showDate = withDate && days?.key === daysKey;
 
   // 串关、早盘登录后取按天的赛事数量
+  const { data: days, isError, isFetching } = useQuery({
+    queryKey: ["sports", "match-count", daysKey],
+    queryFn: async () => {
+      const res = await getMatchCount(sportId);
+      // 接口返回业务失败时不显示日期栏（改用 useQuery 之前，同一条件成功过的话会留着旧的日期栏）
+      if (res.code !== 0 || !res.data) return null;
+      const list: DayCount[] = res.data.dl.map((el) => ({ date: formatDay(el.bt), total: el.c, perDay: el.bt }));
+      return { list, other: res.data.o };
+    },
+    enabled: withDate,
+  });
+  const showDate = withDate && !!days;
+  // 与 h5 一致：取不到（比如登录过期）时回到滚球。
+  // 之前成功过的条件重新请求期间 isError 还是上一次失败的结果，要等这一次请求结束再判断，否则一点进来就被弹回滚球
+  const failed = isError && !isFetching;
   useEffect(() => {
-    if (!withDate) return;
-    let cancelled = false;
-    getMatchCount(sportId)
-      .then((res) => {
-        if (cancelled || res.code !== 0 || !res.data) return;
-        setDays({ key: daysKey, list: res.data.dl.map((el) => ({ date: formatDay(el.bt), total: el.c, perDay: el.bt })), other: res.data.o });
-      })
-      .catch(() => {
-        // 与 h5 一致：取不到（比如登录过期）时回到滚球
-        if (!cancelled) selectType(PlayType.Live);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [withDate, sportId, daysKey, selectType]);
+    if (failed) selectType(PlayType.Live);
+  }, [failed, selectType]);
 
   const isAllSelect = leagueIds.length ? leagueIds.length === leaguesTotal : true;
 
