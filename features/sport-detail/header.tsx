@@ -8,11 +8,11 @@ import scheduleSvg from "@/assets/h5/common/svg/schedule.svg";
 import arrowDownSvg from "@/assets/h5/sports/svg/arrow-down.svg";
 import iconCorner2Svg from "@/assets/h5/sports/svg/icon-corner-2.svg";
 import iconHt2Svg from "@/assets/h5/sports/svg/icon-ht-2.svg";
-import { getMatchList } from "@/features/sports/core/api";
-import { COMPANY_LOGO, s3Url } from "@/lib/sports/constants";
+import { COMPANY_LOGO, s3Url } from "@/domain/sports/constants";
 import { useHydrated, useLockBodyScroll } from "@/lib/hooks";
-import type { MatchItem } from "@/lib/sports/types";
-import { formatBeginTime, formatDay } from "@/lib/sports/utils";
+import type { MatchItem } from "@/domain/sports/types";
+import { formatBeginTime, formatDay } from "@/domain/sports/utils";
+import { getLeagueMatches } from "./api";
 import { getScores, MatchStatus, OUTRIGHT_MATCH, ScoreType } from "./constants";
 import { useDetail } from "./context";
 import { MatchClockTimer, Spinner } from "./timer";
@@ -192,7 +192,7 @@ function Siblings({ onClose }: { onClose: () => void }) {
 
   useEffect(() => {
     let cancelled = false;
-    getMatchList({ leagueId: data.lg.id, type: type === 102 ? 8 : type, sportId: data.sid, orderBy: 0 })
+    getLeagueMatches({ leagueId: data.lg.id, type: type === 102 ? 8 : type, sportId: data.sid, orderBy: 0 })
       .then((res) => !cancelled && setList(res.data?.list ?? []))
       .catch(() => !cancelled && setList([]));
     return () => {

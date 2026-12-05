@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePolling } from "@/lib/use-polling";
-import type { SportsLanguage } from "@/lib/sports/types";
+import type { SportsLanguage } from "@/domain/sports/types";
 import { fbApiUrl } from "@/lib/fb-api";
 import { getMatchDetail } from "./api";
 import { cacheOdds, OUTRIGHT_MATCH } from "./constants";

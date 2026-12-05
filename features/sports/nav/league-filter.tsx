@@ -4,10 +4,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import backIcon from "@/assets/h5/sports/svg/lef-back-page.svg";
 import { useSession } from "@/lib/session";
 import { getOnSaleLeagues } from "../core/api";
-import { PlayType } from "@/lib/sports/constants";
+import { PlayType } from "@/domain/sports/constants";
 import { groupByFirstChar, ScrollChar, SearchInput, useLetterIndex } from "./letter-index";
 import { useSports } from "../core/store";
-import type { OnSaleLeague } from "@/lib/sports/types";
+import type { OnSaleLeague } from "@/domain/sports/types";
 import styles from "./leagues-filter.module.scss";
 
 /** 联赛筛选弹窗（右侧滑入），对应 h5 components/LeaguesFilter */

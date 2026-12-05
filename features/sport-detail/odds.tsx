@@ -10,10 +10,10 @@ import iconUpSvg from "@/assets/h5/sports/svg/icon-up.svg";
 import lockSvg from "@/assets/h5/sports/svg/lock.svg";
 import upArrowSvg from "@/assets/h5/sports/svg/up_arrow.svg";
 import upArrowActiveSvg from "@/assets/h5/sports/svg/up_arrow_active.svg";
-import { useAddBet, useIsSelected } from "@/features/betting/add-bet";
-import { COMPANY_LOGO } from "@/lib/sports/constants";
+import { useAddBet, useIsSelected } from "@/domain/sports/add-bet";
+import { COMPANY_LOGO } from "@/domain/sports/constants";
 import { useHydrated } from "@/lib/hooks";
-import { formatBeginTime } from "@/lib/sports/utils";
+import { formatBeginTime } from "@/domain/sports/utils";
 import { useSession } from "@/lib/session";
 import {
   getMarketTags,

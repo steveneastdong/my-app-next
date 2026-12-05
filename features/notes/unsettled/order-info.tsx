@@ -2,9 +2,9 @@
 
 import defaultSport from "@/assets/h5/common/img/defaultSport.png";
 import { useHydrated } from "@/lib/hooks";
-import { COUNTDOWN_SIDS, showByMatchStatus, sportImg } from "@/lib/sports/constants";
-import { formatBeginTime } from "@/lib/sports/utils";
-import { useMatchClock } from "@/features/sports/match/match-timer";
+import { COUNTDOWN_SIDS, showByMatchStatus, sportImg } from "@/domain/sports/constants";
+import { formatBeginTime } from "@/domain/sports/utils";
+import { useMatchClock } from "@/domain/sports/match-clock";
 import { useMatchPeriodNames, usePeriodName } from "../core/language";
 import type { OrderInfo } from "../core/types";
 import { formatDate, MARKET_TYPE, matchTitle, PLATE } from "../core/utils";

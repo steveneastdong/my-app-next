@@ -1,6 +1,7 @@
 import { apiRequest } from "@/lib/api-request";
 import { SPORTS_ORDER } from "./constants";
-import type { MatchItem, MatchListPage, MatchQuery, Statistics } from "@/lib/sports/types";
+import { matchListRequest } from "@/domain/sports/match-list";
+import type { MatchItem, MatchQuery, Statistics } from "@/domain/sports/types";
 
 /**
  * 服务端（server.ts → serverPost）和浏览器（api.ts → post）共用的接口定义与规则，
@@ -9,17 +10,11 @@ import type { MatchItem, MatchListPage, MatchQuery, Statistics } from "@/lib/spo
 
 const request = apiRequest;
 
-/** 去掉空值，对应 h5 utils filterParams */
-export function compact<T extends object>(obj: T) {
-  return Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== null && v !== undefined && v !== "")) as Partial<T>;
-}
-
 export const sportsRequests = {
   /** 赛事统计（各分类、各运动的赛事数量） */
   statistical: () => request<Statistics>("/v1/match/statistical", {}),
-  /** 赛事列表（一页）；oddsFormat 为用户设置的赔率格式 */
-  list: (query: Partial<MatchQuery> & { current?: number }, oddsFormat: number) =>
-    request<MatchListPage>("/v1/match/getList", { ...compact(query), oddsFormat }),
+  /** 赛事列表（一页）；定义在 domain，赛事详情的“同联赛赛事”也用它 */
+  list: matchListRequest,
   /** 首页置顶的热门赛事 */
   hot: (userName: string | null, oddsType: number) => request<MatchItem[]>("/v1/match/getHotMatchList", { userName, oddsType }),
 };

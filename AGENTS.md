@@ -20,7 +20,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - 写 Next 相关代码前先读 `node_modules/next/dist/docs/` 里对应的文档
 - 类型导入用 `import type { X }`
 - 用提前返回减少嵌套
-- 多个模块共用的代码：不含业务的界面组件放 `ui/`，其余放 `lib/`
+- 多个模块共用的代码：含业务的放 `domain/`，不含业务的界面组件放 `ui/`，其余放 `lib/`
 - 公开数据在各模块的 `server.ts` 里用 `"use cache"` 取，失败返回 `null`
 - 共用的本地存储键名用 `lib/storage.ts` 的常量，登录信息走 `lib/session.ts`
 - 后端返回的 HTML 用 `sanitizeHtml` 过滤后再渲染
@@ -30,7 +30,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 不要做
 
 - 不要用 `as any`、`@ts-ignore` 绕过类型
-- 不要让下层引用上层（`lib ← ui ← features ← app`），不要违反模块依赖方向
+- 不要让下层引用上层（`lib ← ui ← domain ← features ← app`），业务模块之间不要互相引用（`shell` 除外）
 - 不要改本地存储键名的值，不要改和 h5 一致的接口参数和地址形式
 - 不要运行 prettier，不要顺手重排文件格式
 - 不要在开发服务器运行时执行 `next build`
@@ -61,7 +61,7 @@ pnpm dev:prod     # 线上后端，localhost:3002（真实数据）
 ### 先问
 - 新增依赖
 - 删除文件
-- 改 `next.config.ts`、`eslint.config.mjs` 的 `FEATURE_DEPS`、CI 配置
+- 改 `next.config.ts`、`eslint.config.mjs` 的模块依赖规则、CI 配置
 - 有意做得和 h5 不一样
 - 提交、合并、推送
 - 重启用户自己开着的开发服务器（3002）
@@ -79,15 +79,16 @@ app/                路由，只做组装
   (site)/           所有页面，共用底部导航、弹窗等外壳
   api/health/       部署连通性检查
 features/           业务模块
-  shell/            外壳：顶部栏、底部导航、客服、钱包
+  shell/            外壳：顶部栏、底部导航、客服、用户信息
   betting/          投注单
   sports/           体育列表页
   sport-detail/     赛事详情
   notes/            注单
   login/            登录
   games/            游戏大厅、列表、进入游戏
-ui/                 不含业务的通用界面组件：弹窗、加载、错误页；只依赖 lib
-lib/                各模块共用的基础代码，不依赖 features 和 ui
+domain/             多个业务模块共用的业务代码：体育（类型、赔率、投注单状态）、钱包；不依赖 features
+ui/                 不含业务的通用界面组件：弹窗、加载、错误页、数字键盘；只依赖 lib
+lib/                各模块共用的基础代码，不依赖 features、domain 和 ui
 styles/h5/          从 h5 迁移来的全局样式和 SCSS 变量
 assets/h5/          从 h5 迁移来的图片
 agents/             Agent 文档：规则、命令、业务知识、技能包
@@ -96,9 +97,8 @@ agents/             Agent 文档：规则、命令、业务知识、技能包
 模块依赖方向：
 
 ```
-分层：      lib ← ui ← features ← app
-业务模块：  shell ← betting ← sports ← sport-detail ← notes
-            login 只依赖 shell，games 不依赖任何模块
+分层：      lib ← ui ← domain ← features ← app
+业务模块：  彼此平级，互不引用；只有外壳 shell 可以被其他模块引用
 ```
 
 更多位置见 [reference-file-locations](agents/rules/reference-file-locations.md)。

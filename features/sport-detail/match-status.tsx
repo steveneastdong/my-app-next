@@ -3,7 +3,7 @@
 import iconCornerSvg from "@/assets/h5/sports/svg/icon-corner.svg";
 import iconHtSvg from "@/assets/h5/sports/svg/icon-ht.svg";
 import { useHydrated } from "@/lib/hooks";
-import { formatBeginTime } from "@/lib/sports/utils";
+import { formatBeginTime } from "@/domain/sports/utils";
 import { getScores, MatchStatus } from "./constants";
 import { useDetail } from "./context";
 import { MatchClockTimer } from "./timer";

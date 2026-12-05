@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { OrderStatus, type BetAmountValue, type BetItem, type JumpLineResult, type OrderStatusValue, type SosItem } from "./types";
+import { OrderStatus, type BetAmountValue, type BetItem, type JumpLineResult, type OrderStatusValue, type SosItem } from "./bet-types";
 
 /** 加入投注单时传入的选项 */
 export type NewBetItem = Omit<BetItem, "betKey" | "matchId" | "smin" | "smax">;

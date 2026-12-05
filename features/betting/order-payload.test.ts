@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { batchLimits, mergeLiveOdds, multipleOrderTitle, multiplePayload, singleOrderTitle, singlePassPayload, slipTotals, sosLabel } from "./order-payload";
-import type { BetItem, SosItem } from "./types";
+import type { BetItem, SosItem } from "@/domain/sports/bet-types";
 
 const item = (over: Partial<BetItem> = {}): BetItem => ({
   betKey: "1-11",

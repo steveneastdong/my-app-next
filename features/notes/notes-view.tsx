@@ -4,7 +4,7 @@ import { useState } from "react";
 import betRecordBg from "@/assets/h5/sports/notes/betRecordBg.jpg";
 import iconCs from "@/assets/h5/common/svg/icon-cs.svg";
 import { MenuButton } from "@/features/shell/header-actions";
-import type { BetLanguage } from "@/features/betting/server";
+import type { BetLanguage } from "@/domain/sports/bet-language";
 import { showServiceHelp } from "@/features/shell/service-help";
 import { LocalKey } from "@/lib/storage";
 import { GameHistory } from "./game/game-history";

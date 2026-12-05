@@ -1,4 +1,4 @@
-import type { ScoreGroup } from "@/lib/sports/types";
+import type { ScoreGroup } from "@/domain/sports/types";
 import type { DetailMarketGroup } from "./types";
 
 /** 比赛状态，对应 h5 MatchStatusEnum */

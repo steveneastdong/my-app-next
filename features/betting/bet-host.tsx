@@ -6,9 +6,9 @@ import cartCenterImg from "@/assets/h5/sports/img/betCart-center.png";
 import { fetchFbToken } from "@/lib/fb-api";
 import { useSession } from "@/lib/session";
 import { BetList } from "./bet-list";
-import { useOrderSocket } from "./order-events";
-import type { BetLanguage } from "./server";
-import { useBetStore } from "./store";
+import { useOrderSocket } from "@/domain/sports/order-events";
+import type { BetLanguage } from "@/domain/sports/bet-language";
+import { useBetStore } from "@/domain/sports/bet-store";
 import "./betting.scss";
 
 /** 只在体育列表、直播和赛事详情页显示悬浮的投注单按钮 */

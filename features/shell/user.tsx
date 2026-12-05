@@ -7,7 +7,7 @@ import refreshImg from "@/assets/h5/sports/img/SportsList/refresh.png";
 import walletImg from "@/assets/h5/sports/img/SportsList/wallet.png";
 import { useSession } from "@/lib/session";
 import styles from "./user.module.scss";
-import { refreshBalance, useWallet } from "./wallet";
+import { refreshBalance, useWallet } from "@/domain/wallet";
 
 /** 页头右侧：未登录显示登录/注册，已登录显示余额和充值，对应 h5 WithHeader/User */
 export function UserArea() {

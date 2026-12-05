@@ -7,9 +7,9 @@ import { usePolling } from "@/lib/use-polling";
 import type { ApiResult } from "@/lib/types";
 import { getUnsettledOrders } from "./api";
 import { orderToast } from "./bet-list-parts";
-import { onOrderEvent, publishOrderEvent } from "./order-events";
-import { useBetStore } from "./store";
-import { OrderStatus } from "./types";
+import { onOrderEvent, publishOrderEvent } from "@/domain/sports/order-events";
+import { useBetStore } from "@/domain/sports/bet-store";
+import { OrderStatus } from "@/domain/sports/bet-types";
 
 type Pending = { webSocketId: string; thirdOrderNo?: string; pid: number; resolve: () => void; reject: () => void };
 

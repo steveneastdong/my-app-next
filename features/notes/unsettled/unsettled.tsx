@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { onOrderEvent, publishOrderEvent } from "@/features/betting/order-events";
+import { onOrderEvent, publishOrderEvent } from "@/domain/sports/order-events";
 import { usePolling } from "@/lib/use-polling";
 import { getUserName } from "@/lib/session";
 import { getCashOutPrice, getOrderList } from "../core/api";

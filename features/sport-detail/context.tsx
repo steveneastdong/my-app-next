@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useSyncExternalStore, type Dispatch, type SetStateAction } from "react";
-import type { SportsLanguage } from "@/lib/sports/types";
+import type { SportsLanguage } from "@/domain/sports/types";
 import type { MatchDetail } from "./types";
 
 export type MenuKey = "bet" | "chat";

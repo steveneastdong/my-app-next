@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getBetLanguage } from "@/features/betting/server";
+import { getBetLanguage } from "@/domain/sports/bet-language";
 import { NotesView } from "@/features/notes/notes-view";
 import { RequireLogin } from "@/features/notes/shared/require-login";
 

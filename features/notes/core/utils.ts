@@ -6,7 +6,7 @@ import halfWinImg from "@/assets/h5/sports/notes/res/thang-nua.png";
 import halfLoseImg from "@/assets/h5/sports/notes/res/thua-nua.png";
 import tieImg from "@/assets/h5/sports/notes/res/tie.png";
 import winImg from "@/assets/h5/sports/notes/res/win.png";
-import { formatFloat } from "@/features/betting/odds";
+import { formatFloat } from "@/domain/sports/odds";
 import type { CashOutPrice, OrderList } from "./types";
 
 export { formatFloat };

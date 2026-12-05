@@ -1,6 +1,6 @@
-import type { MatchQuery } from "@/lib/sports/types";
+import type { MatchQuery } from "@/domain/sports/types";
 
-/** 体育列表页自己的常量；各模块共用的基础常量（运动 id、图标等）在 lib/sports/constants.ts */
+/** 体育列表页自己的常量；各模块共用的基础常量（运动 id、图标等）在 domain/sports/constants.ts */
 
 export interface StatTab {
   id: number;

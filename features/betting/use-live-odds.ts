@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { queryBetOdds } from "./api";
-import type { BetItem, JumpLineResult } from "./types";
+import type { BetItem, JumpLineResult } from "@/domain/sports/bet-types";
 
 /**
  * 投注单打开时每 3 秒查询选中盘口的实时赔率、限额和串关组合；失败时保留上一次结果。

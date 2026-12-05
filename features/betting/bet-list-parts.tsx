@@ -9,10 +9,10 @@ import orderSuccessImg from "@/assets/h5/sports/img/order-success.png";
 import orderFailSvg from "@/assets/h5/sports/svg/order-fail.svg";
 import orderLoadingSvg from "@/assets/h5/sports/svg/order-loading.svg";
 import orderSuccessSvg from "@/assets/h5/sports/svg/order-success.svg";
-import { useWallet } from "@/features/shell/wallet";
-import { formatFloat } from "./odds";
+import { useWallet } from "@/domain/wallet";
+import { formatFloat } from "@/domain/sports/odds";
 import { sosLabel } from "./order-payload";
-import { OrderStatus, type OrderStatusValue, type SosItem } from "./types";
+import { OrderStatus, type OrderStatusValue, type SosItem } from "@/domain/sports/bet-types";
 
 /** 下单后的提示：处理中 → 成功 / 失败，对应 h5 BetList handleToast */
 export function orderToast(promise: Promise<unknown>, title: string) {

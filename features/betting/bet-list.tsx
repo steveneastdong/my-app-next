@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import deleteTrashImg from "@/assets/h5/sports/img/SportsList/deleteTrash.png";
-import { refreshBalance } from "@/features/shell/wallet";
+import { refreshBalance } from "@/domain/wallet";
 import { useSession } from "@/lib/session";
 import { getOddsSetting, postBetMultiple, postSinglePass } from "./api";
 import { BetItemRow } from "./bet-item";
@@ -19,9 +19,9 @@ import {
   sosLabel,
   uuid,
 } from "./order-payload";
-import type { BetLanguage } from "./server";
-import { useBetStore } from "./store";
-import { OrderStatus } from "./types";
+import type { BetLanguage } from "@/domain/sports/bet-language";
+import { useBetStore } from "@/domain/sports/bet-store";
+import { OrderStatus } from "@/domain/sports/bet-types";
 import { useLiveOdds } from "./use-live-odds";
 import { useOrderTracking } from "./use-order-tracking";
 

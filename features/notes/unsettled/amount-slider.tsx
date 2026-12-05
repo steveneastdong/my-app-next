@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
-import { KeyPad, nextValue } from "@/features/betting/num-keyboard";
+import { KeyPad, nextValue } from "@/ui/key-pad";
 import type { CashOutPrice, OrderList } from "../core/types";
 import { advanceSettlement, formatFloat, getOriginalInputAmount, rebate, returnCalculate, returnCrossWinAmount, singleWinAmount } from "../core/utils";
 import styles from "./amount-slider.module.scss";

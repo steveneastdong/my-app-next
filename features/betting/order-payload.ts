@@ -1,5 +1,5 @@
-import { optionName, typeTitle, winAmount } from "./odds";
-import type { BetAmountValue, BetItem, JumpLineResult, SosItem } from "./types";
+import { optionName, typeTitle, winAmount } from "@/domain/sports/odds";
+import type { BetAmountValue, BetItem, JumpLineResult, SosItem } from "@/domain/sports/bet-types";
 
 /**
  * 投注单里不依赖界面的计算：合并实时赔率、合计金额、能否提交、下单请求体。

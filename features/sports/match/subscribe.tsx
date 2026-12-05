@@ -7,7 +7,7 @@ import starUnSubscribeSvg from "@/assets/h5/sports/svg/star-unSubscribe.svg";
 import { getUserName, useSession } from "@/lib/session";
 import { postMatchSubscribe } from "../core/api";
 import { useSports } from "../core/store";
-import type { MatchItem } from "@/lib/sports/types";
+import type { MatchItem } from "@/domain/sports/types";
 
 /** 关注 / 取消关注，未登录跳登录页；成功后立即刷新统计和列表 */
 export function useToggleSubscribe() {

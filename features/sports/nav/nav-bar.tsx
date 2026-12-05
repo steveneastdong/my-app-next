@@ -3,11 +3,11 @@
 import { Activity, useEffect, useMemo, useRef, useState } from "react";
 import backLeft from "@/assets/h5/sports/img/back-left.png";
 import sportTypeSwitch from "@/assets/h5/sports/img/SportsList/sportTypeSwitch.png";
-import { EMPTY_SUBSCRIBE_PNG, PlayType, SportId, sportImg, sportImgLarge } from "@/lib/sports/constants";
+import { EMPTY_SUBSCRIBE_PNG, PlayType, SportId, sportImg, sportImgLarge } from "@/domain/sports/constants";
 import { ALL_SPORTS, ESPORTS_ORDER, SPORTS_ORDER, STAT_TABS, VIRTUAL_SPORTS_ORDER, type StatTab } from "../core/constants";
 import { useSports } from "../core/store";
-import type { SportCount } from "@/lib/sports/types";
-import { sportName } from "@/lib/sports/utils";
+import type { SportCount } from "@/domain/sports/types";
+import { sportName } from "@/domain/sports/utils";
 
 type NavTab = StatTab & { total: number; ssl: SportCount[] };
 type SportEntry = { sid: number; c: number; mt?: number; img?: string; imgSmall?: string; children: SportEntry[] };

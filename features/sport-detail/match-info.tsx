@@ -7,7 +7,7 @@ import iconInformation from "@/assets/h5/sports/img/icon-information.png";
 import iconAnimationSvg from "@/assets/h5/sports/svg/icon-animation.svg";
 import iconVideoSvg from "@/assets/h5/sports/svg/icon-video.svg";
 import { alertModal } from "@/ui/modal";
-import { COMPANY_LOGO } from "@/lib/sports/constants";
+import { COMPANY_LOGO } from "@/domain/sports/constants";
 import { useSession } from "@/lib/session";
 import { matchVideoStatistics } from "./api";
 import { MatchStatus, ScoreType } from "./constants";

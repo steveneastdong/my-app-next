@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Toaster } from "react-hot-toast";
 import "@/styles/h5/base.scss";
 import { BetHost } from "@/features/betting/bet-host";
-import { getBetLanguage } from "@/features/betting/server";
+import { getBetLanguage } from "@/domain/sports/bet-language";
 import { AnnouncementHost } from "@/features/login/announcement";
 import { FullPageLoading } from "@/ui/loading";
 import { ModalHost } from "@/ui/modal";

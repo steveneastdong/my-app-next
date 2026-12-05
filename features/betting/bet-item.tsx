@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import orderTipImg from "@/assets/h5/sports/img/order-item-tip.png";
 import deleteTrashImg from "@/assets/h5/sports/img/SportsList/deleteTrash.png";
-import { showByMatchStatus } from "@/lib/sports/constants";
-import { getCurrentSc } from "@/lib/sports/utils";
+import { showByMatchStatus } from "@/domain/sports/constants";
+import { getCurrentSc } from "@/domain/sports/utils";
 import { NumKeyBoard } from "./num-keyboard";
-import { ODDS_TYPE_NAME, secToTime, typeTitle, winAmount } from "./odds";
-import type { BetLanguage } from "./server";
-import { useBetStore } from "./store";
-import { OrderStatus, type BetItem } from "./types";
+import { ODDS_TYPE_NAME, secToTime, typeTitle, winAmount } from "@/domain/sports/odds";
+import type { BetLanguage } from "@/domain/sports/bet-language";
+import { useBetStore } from "@/domain/sports/bet-store";
+import { OrderStatus, type BetItem } from "@/domain/sports/bet-types";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 

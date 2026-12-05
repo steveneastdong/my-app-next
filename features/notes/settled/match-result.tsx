@@ -3,7 +3,7 @@
 import { createContext, use, useCallback, useState, type ReactNode } from "react";
 import defaultSport from "@/assets/h5/common/img/defaultSport.png";
 import detailSvg from "@/assets/h5/common/svg/detail.svg";
-import { sportImg } from "@/lib/sports/constants";
+import { sportImg } from "@/domain/sports/constants";
 import { getMatchResultInfo } from "../core/api";
 import { CenterAlert } from "../shared/common";
 import { Spin } from "../shared/filter-kit";

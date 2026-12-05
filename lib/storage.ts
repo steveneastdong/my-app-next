@@ -9,7 +9,7 @@ export const LocalKey = {
   UserName: "userName",
   /** 请求头 Accept-Language 的值 */
   Locale: "locale",
-  /** 盘口类型（欧盘、港盘……），见 features/betting/odds.ts 的 OddsType */
+  /** 盘口类型（欧盘、港盘……），见 domain/sports/odds.ts 的 OddsType */
   OddsType: "oddsType",
   /** 顶部 App 下载条是否被关掉："1" 为已关 */
   AppDownloadClosed: "isClose",

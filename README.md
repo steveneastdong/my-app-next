@@ -42,21 +42,23 @@ app/                路由。只做组装：取服务端数据、放 Suspense、
   (site)/           所有页面，共用底部导航、弹窗等外壳；error.tsx 是页面出错时的兜底
   api/health/       部署连通性检查
 features/           业务模块
-  shell/            外壳：顶部栏、底部导航、客服、钱包
+  shell/            外壳：顶部栏、底部导航、客服、用户信息
   betting/          投注单
   sports/           体育列表页
   sport-detail/     赛事详情
   notes/            注单（未结算、已结算、游戏注单、公告）
   login/            登录、风控验证、登录公告
   games/            游戏大厅、列表、进入游戏
-ui/                 不含业务的通用界面组件：弹窗、加载、错误页；只依赖 lib
-lib/                各模块共用的基础代码，不依赖 features 和 ui
+domain/             多个业务模块共用的业务代码，不依赖 features
+  sports/           体育：类型、常量、赔率、投注单状态、加入投注单、赛事列表请求、比赛秒表
+  wallet.ts         钱包余额
+ui/                 不含业务的通用界面组件：弹窗、加载、错误页、数字键盘；只依赖 lib
+lib/                各模块共用的基础代码，不依赖 features、domain 和 ui
   request.ts        浏览器端请求（登录过期、维护等统一处理）
   server.ts         服务端取数（失败返回 null，由浏览器兜底）
   session.ts        登录信息（存在 localStorage）
   storage.ts        localStorage / sessionStorage 的键名
   fb-api.ts         FB 体育数据源
-  sports/           体育业务的公共类型、常量、工具函数
 styles/h5/          从 h5 迁移来的全局样式和 SCSS 变量
 assets/h5/          从 h5 迁移来的图片
 ```
@@ -64,12 +66,11 @@ assets/h5/          从 h5 迁移来的图片
 ### 模块依赖方向
 
 ```
-分层：      lib ← ui ← features ← app
-业务模块：  shell ← betting ← sports ← sport-detail ← notes
-            login 只依赖 shell，games 不依赖任何模块
+分层：      lib ← ui ← domain ← features ← app
+业务模块：  彼此平级，互不引用；只有外壳 shell 可以被其他模块引用
 ```
 
-下层不能引用上层：`lib` 不能引用 `ui` 和 `features`，`ui` 不能引用 `features`。业务模块只能引用排在它前面的模块。反方向的引用会被 ESLint 报错（`eslint.config.mjs` 里的 `FEATURE_DEPS`）。多个模块都要用的代码，不含业务的界面组件放 `ui`，其余放 `lib`。
+下层不能引用上层：`lib` 不能引用 `ui`、`domain` 和 `features`，`ui` 不能引用 `domain` 和 `features`，`domain` 不能引用 `features`。业务模块之间互不引用，`shell` 除外。违反的引用会被 ESLint 报错（规则在 `eslint.config.mjs`）。多个模块都要用的代码往下沉：含业务的放 `domain`，不含业务的界面组件放 `ui`，其余放 `lib`。
 
 ## 约定
 

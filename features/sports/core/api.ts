@@ -2,7 +2,7 @@
 
 import { post, send } from "@/lib/request";
 import { sportsRequests } from "./shared";
-import type { MatchQuery, OnSaleLeague } from "@/lib/sports/types";
+import type { MatchQuery, OnSaleLeague } from "@/domain/sports/types";
 import { getOddsType } from "@/lib/storage";
 
 /** 用户设置的赔率格式，对应 h5 localStorage oddsType */

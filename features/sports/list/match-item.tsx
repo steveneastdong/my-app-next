@@ -12,12 +12,12 @@ import rightPolygon from "@/assets/h5/sports/img/SportsList/rightPolygon.png";
 import singleTriangle from "@/assets/h5/sports/img/SportsList/singleTriangle.png";
 import starIcon from "@/assets/h5/sports/img/SportsList/star.png";
 import starNoSubscribeIcon from "@/assets/h5/sports/img/SportsList/starNoSubscribe.png";
-import { COMPANY_LOGO, PlayType, showByMatchStatus, SportId } from "@/lib/sports/constants";
+import { COMPANY_LOGO, PlayType, showByMatchStatus, SportId } from "@/domain/sports/constants";
 import { CRICKET_FORMAT, FIRST_PLAY_TEAM_SID, FORMAT_NAME, MTY_1X2, MTY_CORNER, MTY_HANDICAP, MTY_TOTAL, PLATE_SCORE_SID, ROUND_SCORE_SID, SPECIAL_SCORE_SID, SPORT_PERIOD, sportOptions, THREE_COL, TITLE_FIRST, TITLE_SECOND } from "../core/constants";
 import { useToggleSubscribe } from "../match/subscribe";
 import { lockSrc, MatchTimer, OddsValue, useOddsButton, type OddsTarget } from "../match/odds-cell";
-import type { Market, MarketGroup, MatchItem } from "@/lib/sports/types";
-import { getCurrentSc } from "@/lib/sports/utils";
+import type { Market, MarketGroup, MatchItem } from "@/domain/sports/types";
+import { getCurrentSc } from "@/domain/sports/utils";
 
 /** 联赛名条 + 展开收起箭头，对应 h5 Lists/ItemHeader */
 export function ItemHeader({ item, expanded }: { item: MatchItem; expanded: boolean }) {

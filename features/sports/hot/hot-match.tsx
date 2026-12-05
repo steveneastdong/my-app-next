@@ -6,16 +6,16 @@ import starIcon from "@/assets/h5/hotMatch/star.png";
 import starNoSubscribeIcon from "@/assets/h5/hotMatch/starNoSubscribe.png";
 import vsImg from "@/assets/h5/hotMatch/vs.png";
 import rightPolygon from "@/assets/h5/sports/img/SportsList/rightPolygon.png";
-import { matchType } from "@/features/betting/add-bet";
+import { matchType } from "@/domain/sports/add-bet";
 import { useSession } from "@/lib/session";
 import { getConfigHotMatchList } from "../core/api";
-import { COMPANY_LOGO, PlayType, sportImg } from "@/lib/sports/constants";
+import { COMPANY_LOGO, PlayType, sportImg } from "@/domain/sports/constants";
 import { HOT_MTY_HANDICAP, hotSportOptions } from "../core/constants";
 import { useToggleSubscribe } from "../match/subscribe";
 import { lockSrc, MatchTimer, OddsValue, useOddsButton, type OddsTarget } from "../match/odds-cell";
 import { usePolling } from "@/lib/use-polling";
 import { useSports } from "../core/store";
-import type { MatchItem } from "@/lib/sports/types";
+import type { MatchItem } from "@/domain/sports/types";
 import styles from "./hot-match.module.scss";
 
 const handicapGroup = (item: MatchItem) => {

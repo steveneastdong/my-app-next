@@ -3,7 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { serverPost, serverSend as send } from "@/lib/server";
 import { DEFAULT_QUERY } from "./constants";
 import { pickSportId, sportsRequests } from "./shared";
-import type { MatchItem, MatchListPage, MatchQuery, SportsLanguage, Statistics } from "@/lib/sports/types";
+import type { MatchItem, MatchListPage, MatchQuery, SportsLanguage, Statistics } from "@/domain/sports/types";
 
 /**
  * 语言文件（运动名、比赛阶段名等），对应 h5 auth-context 里的 fbLanguageFile。

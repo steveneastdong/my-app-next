@@ -13,7 +13,7 @@
 
 ### 架构（architecture，影响：CRITICAL）
 
-- [architecture-module-boundaries](rules/architecture-module-boundaries.md) - 下层不能引用上层，模块只能引用排在它前面的模块
+- [architecture-module-boundaries](rules/architecture-module-boundaries.md) - 下层不能引用上层，业务模块之间互不引用
 - [architecture-thin-routes](rules/architecture-thin-routes.md) - app/ 只做组装
 - [architecture-hidden-routes](rules/architecture-hidden-routes.md) - 离开的页面只是被隐藏，状态要自己清
 

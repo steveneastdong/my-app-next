@@ -3,10 +3,10 @@
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import betLimitImg from "@/assets/h5/sports/img/betLimit-alert.jpg";
-import { PlayType, showByMatchStatus } from "@/lib/sports/constants";
-import type { ScoreGroup } from "@/lib/sports/types";
+import { PlayType, showByMatchStatus } from "./constants";
+import type { ScoreGroup } from "./types";
 import { getUserName } from "@/lib/session";
-import { useBetStore } from "./store";
+import { useBetStore } from "./bet-store";
 
 /** 投注单最多 10 项 */
 const MAX_BETS = 10;
