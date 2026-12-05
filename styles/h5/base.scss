@@ -1,8 +1,5 @@
 // h5 模块的全局基础样式（由 app/(site)/layout.tsx 引入）
-:root {
-  --app-height: 100dvh;
-}
-
+// h5 用脚本把 window.innerHeight 写进 --app-height 再到处引用；这里直接写 100dvh，浏览器自己会跟着地址栏收放变化
 .h5-root {
   min-height: 100dvh;
   background: var(--color-bg-chung);

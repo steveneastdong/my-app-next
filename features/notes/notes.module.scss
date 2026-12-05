@@ -1,7 +1,7 @@
 /* 注单页外壳，对应 h5 pages/notes/_index.module.scss + components/HeaderTabs */
 
 .notesPage {
-  height: var(--app-height);
+  height: 100dvh;
   overflow: hidden;
   background: var(--color-bg-chung);
 

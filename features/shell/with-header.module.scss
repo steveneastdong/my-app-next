@@ -2,7 +2,7 @@
 .wrapper {
     position: relative;
     min-height: 100%;
-    min-height: var(--app-height);
+    min-height: 100dvh;
     padding-bottom: calc(120 * var(--h5-px));
     overflow-x: hidden;
     background: var(--color-bg-chung);
