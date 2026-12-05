@@ -1,30 +1,4 @@
-@keyframes rotation {
-	0% {
-		transform: rotate(0deg);
-	}
-
-	100% {
-		transform: rotate(360deg);
-	}
-}
-
-.sport-page {
-	display: flex;
-	flex-direction: column;
-	height: 100vh;
-	height: 100dvh;
-	overflow-y: scroll;
-
-	&::-webkit-scrollbar {
-		display: none;
-	}
-}
-
 .app-match-list {
-	// min-height: 100%;
-	// padding-bottom: 250px;
-	// background-color: #eaefed;
-
 	.back-top {
 		position: fixed;
 		right: calc(35 * var(--h5-px));
@@ -46,161 +20,7 @@
 	}
 
 	>.inner {
-		// padding-top: 161px;
 		padding-top: calc(148 * var(--h5-px));
-	}
-}
-
-.app-header {
-	z-index: 10;
-	height: calc(300 * var(--h5-px));
-	padding: 0 calc(30 * var(--h5-px));
-	padding-top: calc(20 * var(--h5-px));
-	background-image: linear-gradient(#8eddfd 0%, #5cb3f9 100%);
-	border-radius: 0 0 calc(100 * var(--h5-px)) calc(100 * var(--h5-px));
-
-	// border-radius: 150px;
-
-	.user-control {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-
-		.left-control {
-			display: flex;
-			align-items: center;
-		}
-
-		.left-bar {
-			width: calc(45 * var(--h5-px));
-			height: calc(30 * var(--h5-px));
-		}
-
-		.sport-logo {
-			width: calc(96 * var(--h5-px));
-			height: calc(42 * var(--h5-px));
-			margin-left: calc(25 * var(--h5-px));
-		}
-
-		.right-control {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-
-			.user-action {
-				display: flex;
-				align-items: center;
-				color: white;
-
-				.user-login {
-					width: calc(192 * var(--h5-px));
-					height: calc(57 * var(--h5-px));
-					margin-right: calc(7 * var(--h5-px));
-					line-height: calc(57 * var(--h5-px));
-					text-align: center;
-
-					// box-shadow: -7px 4px 8px 0px #D7FAFF8C inset;
-					background: var(--gradient-primary);
-
-					// background-image: url('../../../assets/images/sports/img/SportsList/login.png');
-					// background-repeat: no-repeat;
-					// background-size: cover;
-					border-radius: calc(58 * var(--h5-px));
-					box-shadow: calc(18 * var(--h5-px)) calc(4 * var(--h5-px)) calc(30 * var(--h5-px)) 0 #bafcf8bf inset;
-
-					&:active {
-						opacity: 0.8;
-					}
-				}
-
-				.user-register {
-					width: calc(177 * var(--h5-px));
-					height: calc(57 * var(--h5-px));
-					line-height: calc(57 * var(--h5-px));
-					text-align: center;
-					background: linear-gradient(0deg, #2ccc59 -14.06%, #89e810 148.44%);
-
-					// background-image: url('../../../assets/images/sports/img/SportsList/register.png');
-					// background-size: cover;
-					border-radius: calc(58 * var(--h5-px));
-					box-shadow: calc(13 * var(--h5-px)) calc(4 * var(--h5-px)) calc(30 * var(--h5-px)) 0 #28ee9b inset;
-
-					&:active {
-						opacity: 0.8;
-					}
-				}
-
-				.wallet-img {
-					width: calc(39 * var(--h5-px));
-					height: calc(30 * var(--h5-px));
-					margin-right: calc(5 * var(--h5-px));
-				}
-
-				.wallet-availbleMount {
-					margin-right: calc(5 * var(--h5-px));
-					font-size: calc(32 * var(--h5-px));
-					font-weight: 600;
-				}
-
-				.refresh-img {
-					width: calc(15 * var(--h5-px));
-					height: calc(15 * var(--h5-px));
-
-					&.refresh-img-rotation {
-						animation: rotation 1s linear infinite;
-					}
-				}
-
-				.user-logout {
-					display: flex;
-					align-items: center;
-					justify-content: center;
-					width: calc(180 * var(--h5-px));
-					height: calc(57 * var(--h5-px));
-					margin-left: calc(15 * var(--h5-px));
-					font-size: calc(24 * var(--h5-px));
-					font-weight: 600;
-					color: #fff;
-					background: var(--gradient-primary);
-					border-radius: calc(58 * var(--h5-px));
-					box-shadow: calc(12 * var(--h5-px)) calc(4 * var(--h5-px)) calc(30 * var(--h5-px)) 0 #bafcf8bf inset;
-				}
-			}
-
-			.right-icon {
-				display: flex;
-				align-items: center;
-
-				.notification-logo {
-					width: calc(53 * var(--h5-px));
-					height: calc(53 * var(--h5-px));
-					margin-left: calc(5 * var(--h5-px));
-				}
-
-				.service-logo {
-					width: calc(36.52 * var(--h5-px));
-					height: calc(42.86 * var(--h5-px));
-					margin-left: calc(10 * var(--h5-px));
-				}
-			}
-		}
-	}
-
-	.notice-container {
-		display: flex;
-		align-items: center;
-		margin-top: calc(20 * var(--h5-px));
-		overflow: hidden;
-		color: white;
-
-		.notice-icon {
-			width: calc(20 * var(--h5-px));
-			height: calc(19 * var(--h5-px));
-		}
-
-		.notice-content {
-			margin-left: calc(5 * var(--h5-px));
-		}
 	}
 }
 
@@ -216,10 +36,7 @@
 		width: 100%;
 		height: calc(10 * var(--h5-px));
 		content: "";
-		// background-color: #eaefed;
 	}
-
-	// background-color: #eaefed;
 
 	.sports-nav-tabs {
 		border-radius: calc(20 * var(--h5-px));
@@ -234,11 +51,6 @@
 		.adm-tabs-tab-list {
 			height: 100%;
 
-			.adm-tabs-tab-line {
-				display: none;
-				background-color: white;
-			}
-
 			.adm-tabs-tab-wrapper {
 				height: 100%;
 				margin-top: 0;
@@ -252,17 +64,12 @@
 		}
 	}
 
-	.adm-tabs-header-mask {
-		display: none;
-	}
-
 	.adm-tabs-header {
 		background-color: var(--color-primary);
 		border-radius: calc(20 * var(--h5-px)) calc(20 * var(--h5-px)) 0 0;
 	}
 
 	.adm-tabs-tab-wrapper {
-		// min-width: 175px;
 		padding: 0;
 
 		.adm-tabs-tab {
@@ -281,33 +88,12 @@
 				transform: translate(-50%, -50%);
 			}
 
-			/* 定义持续旋转动画 */
-			// @keyframes rotate {
-			// 	from {
-			// 		transform: rotateY(0deg);
-			// 	}
-
-			// 	to {
-			// 		transform: rotateY(360deg);
-			// 	}
-			// }
-
 			.tab-header {
 				display: flex;
 				align-items: center;
 				font-size: calc(24 * var(--h5-px));
 				font-weight: 700;
 				color: white;
-
-				.euro-logo-wrap {
-					width: calc(43 * var(--h5-px));
-					height: calc(54 * var(--h5-px));
-					background-size: 100% 100%;
-					// animation: rotate 5s linear infinite;
-					/* 持续旋转5秒，线性变化，无限循环 */
-					margin-bottom: calc(16 * var(--h5-px));
-					margin-right: calc(4 * var(--h5-px));
-				}
 
 				.tab-header-content {
 					flex: 1;
@@ -323,26 +109,11 @@
 
 				.tab-header {
 					color: #40b2d8;
-
-					.euro-logo-wrap {
-						// background-image: url("https://thang.2qwin.top/file/static/sports/images/sports/img/SportsList/euro-logo-active.png");
-					}
 				}
 
 				&::after {
 					display: none;
 				}
-
-				// &::before {
-				// 	position: absolute;
-				// 	bottom: -10px;
-				// 	left: 0;
-				// 	width: 100%;
-				// 	height: 10px;
-				// 	content: '';
-				// 	background-color: white;
-				// 	border: 1px solid red;
-				// }
 			}
 		}
 
@@ -359,7 +130,6 @@
 		z-index: 5;
 		padding: 0;
 
-		// background-color: #eaefed;
 		background-color: var(--color-primary);
 		border-bottom-right-radius: calc(20 * var(--h5-px));
 		border-bottom-left-radius: calc(20 * var(--h5-px));
@@ -410,10 +180,8 @@
 				display: flex;
 				height: calc(83 * var(--h5-px));
 
-				// padding: 0 10px;
 				overflow-x: scroll;
 
-				// background-color: #bae0e8;
 				background: #def8fa;
 				border-radius: calc(50 * var(--h5-px));
 				box-shadow: 0 0 calc(15 * var(--h5-px)) 0 #087f8f33 inset;
@@ -427,7 +195,6 @@
 					flex-shrink: 0;
 					align-items: center;
 
-					// width: 280px;
 					padding: 0 calc(20 * var(--h5-px));
 					font-weight: 700;
 					color: white;
@@ -468,17 +235,11 @@
 	z-index: 1;
 	padding: calc(14 * var(--h5-px)) calc(20 * var(--h5-px));
 	overflow: hidden;
-	// background-color: #eaefed;
-
-	&.fliter-bar-holiday {
-		background-color: transparent;
-	}
 
 	.fliter-bar-wrap {
 		&.show-date {
 			background-color: white;
 
-			// border-radius: 42.5px;
 			border-radius: calc(42.5 * var(--h5-px)) calc(42.5 * var(--h5-px)) calc(11 * var(--h5-px)) calc(11 * var(--h5-px));
 		}
 
@@ -492,12 +253,8 @@
 			font-weight: 700;
 			background-color: white;
 
-			// background-color: white;
-
 			border-radius: calc(85 * var(--h5-px));
 
-			// box-shadow: 0 2px 21px 1px #6cd2e752;
-			// box-shadow: 0 2px 21px 1px #6cd2e752;
 			box-shadow:
 				0 calc(2 * var(--h5-px)) calc(4 * var(--h5-px)) #6cd2e752,
 				0 calc(4 * var(--h5-px)) calc(8 * var(--h5-px)) #6cd2e71f,
@@ -543,32 +300,11 @@
 				display: flex;
 				align-items: center;
 
-				.filter-item-date {
-					display: flex;
-					align-items: center;
-					font-size: calc(24 * var(--h5-px));
-					font-weight: 600;
-					color: #4bbbeb;
-
-					.filter-item-date-svg {
-						width: calc(26 * var(--h5-px));
-						height: calc(26 * var(--h5-px));
-						// margin-right: 19px;
-						margin-left: calc(10 * var(--h5-px));
-
-						svg {
-							width: 100%;
-							height: 100%;
-						}
-					}
-				}
-
 				.filter-item-filter {
 					display: flex;
 					align-items: center;
 				}
 
-				.toogle-title,
 				.leagueIds {
 					font-family: Montserrat;
 					font-size: calc(24 * var(--h5-px));
@@ -581,7 +317,6 @@
 					font-weight: 500;
 				}
 
-				.switch-icon,
 				.filter-icon,
 				.toogle-icon {
 					width: calc(20 * var(--h5-px));
@@ -628,15 +363,11 @@
 				.date-item {
 					min-width: calc(140 * var(--h5-px));
 					display: flex;
-					// flex-basis: 140px;
-					// flex-direction: column;
 					flex-shrink: 0;
 					align-items: center;
 					justify-content: center;
 					column-gap: calc(6 * var(--h5-px));
-					// height: 84px;
 					padding: calc(8 * var(--h5-px));
-					// margin-right: 9px;
 					font-size: calc(24 * var(--h5-px));
 					font-weight: 700;
 					line-height: calc(30 * var(--h5-px));
@@ -664,16 +395,5 @@
 				}
 			}
 		}
-	}
-}
-// 关注成功等自定义 toast 的外层（来自 h5 src/index.scss）
-.fix-toast-container {
-	max-width: unset !important;
-	background-color: unset !important;
-	box-shadow: unset !important;
-
-	div:first-child {
-		margin: 0 !important;
-		box-shadow: unset !important;
 	}
 }

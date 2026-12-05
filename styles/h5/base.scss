@@ -22,3 +22,16 @@
     font-style: normal;
   }
 }
+
+// 自定义内容的 toast 外层（来自 h5 src/index.scss）：去掉 react-hot-toast 自带的底色、投影和边距。
+// 下单、关注、提前结算三个模块都在用，所以放在全局
+.fix-toast-container {
+  max-width: unset !important;
+  background-color: unset !important;
+  box-shadow: unset !important;
+
+  div:first-child {
+    margin: 0 !important;
+    box-shadow: unset !important;
+  }
+}

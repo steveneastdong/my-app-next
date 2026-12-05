@@ -12,7 +12,6 @@
 
     .matchItem {
         width: calc(540 * var(--h5-px));
-        // height: 260px;
         flex-shrink: 0;
         border-radius: calc(12 * var(--h5-px));
         border: calc(2 * var(--h5-px)) solid #D6EEFF;
@@ -67,7 +66,6 @@
 
         .playTotal {
             width: calc(10 * var(--h5-px));
-            // height: 7px;
         }
     }
 

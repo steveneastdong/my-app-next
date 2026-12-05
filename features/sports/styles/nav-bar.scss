@@ -124,16 +124,6 @@
 		}
 	}
 
-	.adm-dropdown-item {
-		.adm-dropdown-item-title {
-			padding: 0;
-
-			.adm-dropdown-item-title-text {
-				overflow: unset;
-			}
-		}
-	}
-
 	.tab-content {
 		flex: 1;
 	}
@@ -143,53 +133,6 @@
 		align-items: center;
 		width: calc(30 * var(--h5-px));
 		height: calc(83 * var(--h5-px));
-	}
-}
-
-.date-content {
-	flex: 1;
-	overflow-x: auto;
-	display: flex;
-	align-items: center;
-	column-gap: calc(4 * var(--h5-px));
-	padding-bottom: calc(2 * var(--h5-px));
-	padding-right: calc(2 * var(--h5-px));
-
-	&::-webkit-scrollbar {
-		display: none;
-	}
-
-	.date-item {
-		flex-shrink: 0;
-		width: calc(126 * var(--h5-px));
-		height: calc(55 * var(--h5-px));
-		line-height: calc(55 * var(--h5-px));
-		border-radius: calc(36.5 * var(--h5-px));
-		background: white;
-		color: var(--color-primary);
-		text-align: center;
-		font-family: Montserrat;
-		font-size: calc(24 * var(--h5-px));
-		font-style: normal;
-		font-weight: 600;
-		border: calc(1 * var(--h5-px)) solid var(--color-primary);
-		&.date-item-active {
-			background: var(--color-primary);
-			color: white;
-		}
-	}
-}
-
-.adm-dropdown-all-sports {
-	position: absolute;
-	width: 100vw;
-	padding: calc(10 * var(--h5-px)) calc(20 * var(--h5-px));
-
-	.adm-dropdown-all-sports-container {
-		background: var(--gradient-panel);
-		background-color: white;
-		border-radius: calc(15 * var(--h5-px));
-		box-shadow: var(--shadow-card);
 	}
 }
 

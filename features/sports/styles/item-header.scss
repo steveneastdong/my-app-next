@@ -9,7 +9,6 @@
 		font-style: normal;
 		font-weight: 400;
 
-		// line-height: 42px;
 		color: #1f2022;
 		text-align: left;
 		text-overflow: ellipsis;
@@ -62,11 +61,6 @@
 					transition: transform 0.3s ease-in-out;
 					transform: rotate(360deg);
 				}
-			}
-
-			.collect-img {
-				width: calc(34 * var(--h5-px));
-				margin-right: calc(20 * var(--h5-px));
 			}
 		}
 	}
