@@ -1,14 +1,14 @@
 ---
-title: 颜色和投影用设计变量，不写字面量
+title: 颜色、渐变和投影用设计变量，不写字面量
 impact: MEDIUM
 tags: quality, styles, design-tokens, scss, tailwind
 ---
 
-## 颜色和投影用设计变量，不写字面量
+## 颜色、渐变和投影用设计变量，不写字面量
 
 **Impact: MEDIUM**
 
-设计变量只在 `app/globals.css` 的 `@theme` 里定义一次，SCSS、Tailwind、TSX 里的内联样式读的是同一份。同一个颜色以前有十六进制、`rgb()`、Sass 变量好几种写法，改一个颜色要全项目搜。现在等于某个变量的颜色必须写变量，`styles/design-tokens.test.ts` 会检查，`pnpm test` 会跑。
+设计变量只在 `app/globals.css` 的 `@theme` 里定义一次，SCSS、Tailwind、TSX 里的内联样式读的是同一份。同一个颜色以前有十六进制、`rgb()`、Sass 变量好几种写法，改一个颜色要全项目搜。现在等于某个变量的颜色、渐变、投影必须写变量，`styles/design-tokens.test.ts` 会检查，`pnpm test` 会跑。
 
 ### 现有的变量
 
@@ -27,6 +27,13 @@ tags: quality, styles, design-tokens, scss, tailwind
 | `--color-mask` | `#0000008c` | 弹层后面的遮罩 | `bg-mask` |
 | `--color-glow` | `#0066ff40` | 卡片下面的蓝色投影 | 写在投影的任意值里 |
 | `--shadow-card` | 见 `app/globals.css` | 卡片投影 | `shadow-card` |
+| `--shadow-inner-glow` | 见 `app/globals.css` | 面板、输入框、数字键盘内侧的一圈蓝色光晕 | `shadow-inner-glow` |
+| `--gradient-card` | 白 → 透明 | 卡片底：上白下透，露出页面底色 | `bg-(image:--gradient-card)` |
+| `--gradient-panel` | 白 → 页面底色 | 弹层、面板的底 | `bg-(image:--gradient-panel)` |
+| `--gradient-primary` | `#02b7f0` → `#8cc4f8` | 蓝色按钮、选中的页签 | `bg-(image:--gradient-primary)` |
+| `--gradient-button` | `#5de1ff` → `#3075f2` | 确认按钮 | `bg-(image:--gradient-button)` |
+| `--gradient-button-active` | `#0084fc` → `#0048cb` | 确认按钮按下 | `bg-(image:--gradient-button-active)` |
+| `--gradient-button-light` | `#fefeff` → `#c1dcff` | 取消按钮、禁用的确认按钮 | `bg-(image:--gradient-button-light)` |
 
 前 9 个颜色沿用 h5 的变量名（h5 里是 `$color-primary`、`$xnah-title` 这样的 Sass 变量），从 h5 搬样式时把 `$名字` 换成 `var(--color-名字)`。
 
@@ -34,21 +41,20 @@ tags: quality, styles, design-tokens, scss, tailwind
 
 ### 怎么写
 
-- SCSS：`color: var(--color-primary)`、`box-shadow: var(--shadow-card)`。
+- SCSS：`color: var(--color-primary)`、`box-shadow: var(--shadow-card)`、`background: var(--gradient-card)`。渐变变量可以和图片一起写在多层背景里。
 - Tailwind：`text-primary`、`bg-bg-chung`、`shadow-card`。任意值里写 `var(--color-glow)`。
 - TSX 里按状态算出来的颜色：`style={{ color: "var(--color-red-2q)" }}`。
 - 白色、黑色直接写 `#fff`、`#000`。
 
 ### 什么时候加变量
 
-一个颜色有明确的用途、并且不止一个模块在用，才加变量：在 `@theme` 里加一行并注释用途，在上面的表里加一行。加完后单测会把所有等于它的字面量列出来，一起换掉。
+一个颜色、渐变或投影有明确的用途、并且不止一个模块在用，才加变量（渐变和投影以出现三次为准）：在 `@theme` 里加一行并注释用途，在上面的表里加一行。加完后单测会把所有等于它的字面量列出来，一起换掉。
 
 只用一两次的颜色照 h5 的值写字面量。项目里还有 170 种左右这样的颜色，一多半只出现一次，不要把它们“就近”换成某个变量：那会改变画面，和 h5 不一致。字号、圆角也还没有收成变量。层级有单独的一套变量，见 [quality-z-index](quality-z-index.md)。
 
 ### 例外
 
 - `app/global-error.tsx` 替换的是整个根布局，样式表可能没加载，颜色只能写死。
-- `styles/h5/_variables.scss` 里的 `$background-linear` 是渐变，仍是 Sass 变量。
 
 **错误（等于变量的值又写了一遍）：**
 

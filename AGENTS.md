@@ -111,7 +111,7 @@ agents/             Agent 文档：规则、命令、业务知识、技能包
 - **语言**：TypeScript（strict），React 19
 - **状态**：zustand
 - **浏览器端取数**：@tanstack/react-query，只用于一次性取数，见 [data-client-query](agents/rules/data-client-query.md)
-- **样式**：从 h5 迁移来的是 SCSS Modules（设计稿 750 宽，长度写 `calc(N * var(--h5-px))`，直接写的 px 是真实像素）；新写的组件可以用 Tailwind，数字按设计稿 px 写，见 [quality-styles](agents/rules/quality-styles.md)；颜色、投影、全局层级用 `app/globals.css` 里的设计变量，见 [quality-design-tokens](agents/rules/quality-design-tokens.md)、[quality-z-index](agents/rules/quality-z-index.md)
+- **样式**：从 h5 迁移来的是 SCSS Modules（设计稿 750 宽，长度写 `calc(N * var(--h5-px))`，直接写的 px 是真实像素）；新写的组件可以用 Tailwind，数字按设计稿 px 写，见 [quality-styles](agents/rules/quality-styles.md)；颜色、渐变、投影、全局层级用 `app/globals.css` 里的设计变量，见 [quality-design-tokens](agents/rules/quality-design-tokens.md)、[quality-z-index](agents/rules/quality-z-index.md)
 - **测试**：vitest（node 环境，只测纯函数和请求层）
 - **包管理**：pnpm
 

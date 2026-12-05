@@ -100,7 +100,7 @@
 					text-align: center;
 
 					// box-shadow: -7px 4px 8px 0px #D7FAFF8C inset;
-					background: linear-gradient(0deg, #02b7f0 -14.06%, #8cc4f8 148.44%);
+					background: var(--gradient-primary);
 
 					// background-image: url('../../../assets/images/sports/img/SportsList/login.png');
 					// background-repeat: no-repeat;
@@ -161,7 +161,7 @@
 					font-size: calc(24 * var(--h5-px));
 					font-weight: 600;
 					color: #fff;
-					background: linear-gradient(0deg, #02b7f0 -14.06%, #8cc4f8 148.44%);
+					background: var(--gradient-primary);
 					border-radius: calc(58 * var(--h5-px));
 					box-shadow: calc(12 * var(--h5-px)) calc(4 * var(--h5-px)) calc(30 * var(--h5-px)) 0 #bafcf8bf inset;
 				}

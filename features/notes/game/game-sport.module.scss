@@ -126,7 +126,7 @@
         .item {
             //height: 461px;
             border-radius: calc(15 * var(--h5-px));
-            background: $background-linear;
+            background: var(--gradient-card);
             box-shadow: var(--shadow-card);
             padding: calc(16 * var(--h5-px));
 

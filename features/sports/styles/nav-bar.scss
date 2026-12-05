@@ -17,7 +17,7 @@
 		.tab-content-all-sports {
 			padding: calc(20 * var(--h5-px)) 0;
 			margin-top: calc(20 * var(--h5-px));
-			background: linear-gradient(180deg, #fff 0%, var(--color-bg-chung) 100%);
+			background: var(--gradient-panel);
 			background-color: white;
 			border-radius: calc(15 * var(--h5-px));
 			box-shadow: var(--shadow-card);
@@ -185,7 +185,7 @@
 	padding: calc(10 * var(--h5-px)) calc(20 * var(--h5-px));
 
 	.adm-dropdown-all-sports-container {
-		background: linear-gradient(180deg, #fff 0%, var(--color-bg-chung) 100%);
+		background: var(--gradient-panel);
 		background-color: white;
 		border-radius: calc(15 * var(--h5-px));
 		box-shadow: var(--shadow-card);

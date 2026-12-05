@@ -55,7 +55,7 @@
 			justify-content: center;
 			height: calc(74 * var(--h5-px));
 			margin-top: calc(10 * var(--h5-px));
-			background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+			background: var(--gradient-card);
 			border-radius: calc(15 * var(--h5-px));
 			box-shadow: var(--shadow-card);
 

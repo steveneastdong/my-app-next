@@ -28,6 +28,16 @@
 
   /* 卡片投影 */
   --shadow-card: 0 calc(var(--spacing) * 3) calc(var(--spacing) * 20) 0 var(--color-glow);
+  /* 面板、输入框、数字键盘内侧的一圈蓝色光晕 */
+  --shadow-inner-glow: 0 0 calc(var(--spacing) * 5) 0 var(--color-glow) inset;
+
+  /* 渐变。只收出现三次以上、用途明确的 */
+  --gradient-card: linear-gradient(180deg, #fff 0%, #fff0 100%); /* 卡片底：上白下透，露出页面底色 */
+  --gradient-panel: linear-gradient(180deg, #fff 0%, var(--color-bg-chung) 100%); /* 弹层、面板的底 */
+  --gradient-primary: linear-gradient(0deg, #02b7f0 -14.06%, #8cc4f8 148.44%); /* 蓝色按钮、选中的页签 */
+  --gradient-button: linear-gradient(180deg, #5de1ff 0%, #3075f2 100%); /* 确认按钮 */
+  --gradient-button-active: linear-gradient(180deg, #0084fc 0%, #0048cb 108.4%); /* 确认按钮按下 */
+  --gradient-button-light: linear-gradient(180deg, #fefeff 0%, #c1dcff 108.4%); /* 取消按钮、禁用的确认按钮 */
 
   /*
    * 层级：盖在页面上的东西（固定的栏、悬浮按钮、弹层）从下到上排在这里，数值沿用 h5。

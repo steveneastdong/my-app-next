@@ -82,7 +82,7 @@
     width: calc(660 * var(--h5-px));
     min-height: calc(380 * var(--h5-px));
     padding: calc(33 * var(--h5-px)) calc(16 * var(--h5-px));
-    background: linear-gradient(180deg, #fff 0%, var(--color-bg-chung) 100%);
+    background: var(--gradient-panel);
     border-radius: calc(15 * var(--h5-px));
     box-shadow: var(--shadow-card);
 
@@ -109,7 +109,7 @@
       margin-bottom: calc(34 * var(--h5-px));
 
       &.contentActive {
-        background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+        background: var(--gradient-card);
         border-radius: calc(36 * var(--h5-px)) calc(36 * var(--h5-px)) calc(14 * var(--h5-px)) calc(14 * var(--h5-px));
         box-shadow: var(--shadow-card);
       }
@@ -127,7 +127,7 @@
         font-weight: 600;
         color: var(--color-xnah-title);
         cursor: pointer;
-        background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+        background: var(--gradient-card);
         border-radius: calc(36 * var(--h5-px));
         box-shadow: var(--shadow-card);
 
@@ -160,14 +160,14 @@
           font-weight: 600;
           color: var(--color-text-thuong);
           cursor: pointer;
-          background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+          background: var(--gradient-card);
           border-radius: calc(36 * var(--h5-px));
-          box-shadow: 0 0 calc(5 * var(--h5-px)) 0 var(--color-glow) inset;
+          box-shadow: var(--shadow-inner-glow);
         }
 
         .select {
           color: #fff;
-          background: linear-gradient(0deg, var(--color-primary), var(--color-primary)), linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+          background: linear-gradient(0deg, var(--color-primary), var(--color-primary)), var(--gradient-card);
         }
 
         .selectTime {
@@ -178,9 +178,9 @@
           width: calc(602 * var(--h5-px));
           height: calc(60 * var(--h5-px));
           margin-bottom: calc(20 * var(--h5-px));
-          background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+          background: var(--gradient-card);
           border-radius: calc(36 * var(--h5-px));
-          box-shadow: 0 0 calc(5 * var(--h5-px)) 0 var(--color-glow) inset;
+          box-shadow: var(--shadow-inner-glow);
 
           .selecTimeItem {
             display: flex;
@@ -198,7 +198,7 @@
         width: 100%;
         min-height: calc(144 * var(--h5-px));
         padding: calc(70 * var(--h5-px)) calc(18 * var(--h5-px)) 0;
-        background: $background-linear;
+        background: var(--gradient-card);
         border-radius: calc(36 * var(--h5-px)) calc(36 * var(--h5-px)) calc(14 * var(--h5-px)) calc(14 * var(--h5-px));
         box-shadow: var(--shadow-card);
 
@@ -284,7 +284,7 @@
   width: calc(680 * var(--h5-px));
   height: initial;
   padding: calc(24 * var(--h5-px)) calc(32 * var(--h5-px));
-  background: linear-gradient(180deg, #fff 0%, var(--color-bg-chung) 100%);
+  background: var(--gradient-panel);
   border-radius: calc(16 * var(--h5-px));
   box-shadow: var(--shadow-card);
 
@@ -353,7 +353,7 @@
   @include flex-column-center;
   height: calc(187 * var(--h5-px));
   padding: calc(38 * var(--h5-px)) 0;
-  background: linear-gradient(180deg, #fff 0%, var(--color-bg-chung) 100%);
+  background: var(--gradient-panel);
   border-radius: calc(16 * var(--h5-px));
   box-shadow: var(--shadow-card);
 
@@ -445,7 +445,7 @@
   flex-direction: column;
   padding: calc(18 * var(--h5-px)) 0;
   margin: 0 calc(28 * var(--h5-px)) calc(23 * var(--h5-px));
-  background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+  background: var(--gradient-card);
   border-radius: calc(15 * var(--h5-px));
   box-shadow: var(--shadow-card);
 
@@ -598,7 +598,7 @@
   flex-direction: column;
   padding: calc(18 * var(--h5-px)) 0;
   margin: 0 calc(28 * var(--h5-px)) calc(23 * var(--h5-px));
-  background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+  background: var(--gradient-card);
   border-radius: calc(15 * var(--h5-px));
   box-shadow: var(--shadow-card);
 

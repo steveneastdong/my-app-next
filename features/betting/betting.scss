@@ -88,7 +88,7 @@
 		display: flex;
 		flex-direction: column;
 		padding: 0 calc(20 * var(--h5-px));
-		background: linear-gradient(180deg, #fff 0%, var(--color-bg-chung) 100%);
+		background: var(--gradient-panel);
 		box-shadow: var(--shadow-card);
 
 		.popup-title-container {
@@ -350,7 +350,7 @@
 
 			.match-odd-item.straight-bet-item-info {
 				position: relative;
-				background: linear-gradient(180deg, #fff 0%, var(--color-bg-chung) 100%);
+				background: var(--gradient-panel);
 				border-radius: calc(15 * var(--h5-px));
 				box-shadow: var(--shadow-card);
 
@@ -485,7 +485,7 @@
 	}
 
 	.straight-bet-bottom-wrap {
-		background: linear-gradient(180deg, #fff 0%, var(--color-bg-chung) 100%);
+		background: var(--gradient-panel);
 		border-radius: calc(15 * var(--h5-px));
 		box-shadow: var(--shadow-card);
 
@@ -548,11 +548,11 @@
 	text-align: center;
 	white-space: nowrap;
 	cursor: pointer;
-	background: linear-gradient(180deg, #5de1ff 0%, #3075f2 100%);
+	background: var(--gradient-button);
 	border-radius: calc(8 * var(--h5-px));
 
 	&:active {
-		background: linear-gradient(180deg, #0084fc 0%, #0048cb 108.4%);
+		background: var(--gradient-button-active);
 		opacity: 0.95;
 	}
 
@@ -560,7 +560,7 @@
 		color: #afafaf;
 		pointer-events: none;
 		cursor: not-allowed;
-		background: linear-gradient(180deg, #fefeff 0%, #c1dcff 108.4%);
+		background: var(--gradient-button-light);
 	}
 }
 

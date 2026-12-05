@@ -40,7 +40,7 @@
     margin: calc(5 * var(--h5-px)) 0 calc(25 * var(--h5-px));
     background-color: white;
     border-radius: calc(15 * var(--h5-px));
-    box-shadow: 0 0 calc(5 * var(--h5-px)) 0 var(--color-glow) inset;
+    box-shadow: var(--shadow-inner-glow);
 
     input {
       width: 100%;

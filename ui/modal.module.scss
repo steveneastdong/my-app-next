@@ -77,12 +77,12 @@
     font-weight: 800;
     color: #fff;
     white-space: nowrap;
-    background: linear-gradient(180deg, #5de1ff 0%, #3075f2 100%);
+    background: var(--gradient-button);
     border: none;
     border-radius: calc(8 * var(--h5-px));
 
     &:active {
-        background: linear-gradient(180deg, #0084fc 0%, #0048cb 108.4%);
+        background: var(--gradient-button-active);
         opacity: 0.95;
     }
 }

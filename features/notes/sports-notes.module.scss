@@ -38,7 +38,7 @@
       display: flex;
       width: 50%;
       height: 100%;
-      background: linear-gradient(0deg, #02b7f0 -14.06%, #8cc4f8 148.44%);
+      background: var(--gradient-primary);
       border-radius: calc(58 * var(--h5-px));
       box-shadow: calc(18 * var(--h5-px)) calc(4 * var(--h5-px)) calc(30 * var(--h5-px)) 0 #bafcf8bf inset;
       transition: 0.1s ease-in-out;

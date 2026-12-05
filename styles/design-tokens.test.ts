@@ -48,6 +48,7 @@ describe("设计变量", () => {
   it("规范文档的表格和主题里的定义一致", () => {
     const doc = read("agents/rules/quality-design-tokens.md").split("\n");
     const rows = colorTokens.map((t) => `| \`--color-${t.name}\` | \`${t.value}\` |`);
+    for (const m of read(THEME_FILE).matchAll(/--((?:gradient|shadow)-[\w-]+):/g)) rows.push(`| \`--${m[1]}\` |`);
     expect(rows.filter((row) => !doc.some((line) => line.startsWith(row)))).toEqual([]);
   });
 
@@ -63,9 +64,24 @@ describe("设计变量", () => {
     expect(found).toEqual([]);
   });
 
-  it("卡片投影用 var(--shadow-card)，不照着数值再写一遍", () => {
-    const shadow = /0 calc\(3 \* var\(--h5-px\)\) calc\(20 \* var\(--h5-px\)\) 0 var\(--color-glow\)/;
-    expect(sources.filter((file) => shadow.test(read(file)))).toEqual([]);
+  it("主题里已有的渐变和投影不照着数值再写一遍", () => {
+    // 颜色写法、大小写、空格不同也算同一个值
+    const canon = (value: string) =>
+      value
+        .replace(COLOR, (c) => toHex8(c) ?? c)
+        .replaceAll("var(--h5-px)", "var(--spacing)")
+        .replace(/calc\(([\d.]+) \* var\(--spacing\)\)/g, "calc(var(--spacing) * $1)")
+        .toLowerCase()
+        .replace(/\s+/g, "");
+    const tokens = [...read(THEME_FILE).matchAll(/--((?:gradient|shadow)-[\w-]+):\s*([^;]+);/g)].map((m) => ({ name: m[1], value: canon(m[2]) }));
+    expect(tokens.length).toBeGreaterThan(0);
+    const found = sources
+      .filter((file) => !LITERALS_ALLOWED.has(file))
+      .flatMap((file) => {
+        const text = canon(withoutComments(file, read(file)));
+        return tokens.filter((t) => text.includes(t.value)).map((t) => `${file}: 应写成 var(--${t.name})`);
+      });
+    expect(found).toEqual([]);
   });
 
   it("设计稿 px 的换算系数只在主题里定义一次", () => {

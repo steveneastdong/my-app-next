@@ -93,6 +93,6 @@ features/<模块>/
 - **数据获取**：不需要登录的公开数据在各模块的 `core/server.ts` 里用 `"use cache"` + `cacheLife` + `cacheTag` 取，失败返回 `null`，页面再让浏览器请求一次。需要登录的数据只在浏览器里请求（token 在 localStorage，服务端拿不到）。
 - **缓存标签**：`h5-shell`、`h5-games`、`h5-games-{类型}-{厂商}`、`h5-sports`、`h5-sports-language`、`h5-sport-detail`、`h5-fb-api-url`。
 - **登录态**：与 h5 一致，`token` / `userName` 存在 localStorage，读写走 `lib/session.ts`。需要登录的页面用 `RequireLogin` 包住，在浏览器里判断后跳转。
-- **样式**：h5 的设计稿宽 750，SCSS 里设计稿上的 28px 写成 `calc(28 * var(--h5-px))`，直接写的 px 是真实像素；`fontStyle` 等 mixin 可以直接用。颜色、投影等设计变量只在 `app/globals.css` 的 `@theme` 里定义，SCSS 里写 `var(--color-primary)`、`var(--shadow-card)`。新写的组件也可以用 Tailwind：主题在 `app/globals.css`，`p-24`、`fs-28`、`radius-8` 等数字同样是设计稿上的 px，颜色用同一套变量名（`text-primary`、`bg-bg-chung`）。
+- **样式**：h5 的设计稿宽 750，SCSS 里设计稿上的 28px 写成 `calc(28 * var(--h5-px))`，直接写的 px 是真实像素；`fontStyle` 等 mixin 可以直接用。颜色、渐变、投影等设计变量只在 `app/globals.css` 的 `@theme` 里定义，SCSS 里写 `var(--color-primary)`、`var(--shadow-card)`。新写的组件也可以用 Tailwind：主题在 `app/globals.css`，`p-24`、`fs-28`、`radius-8` 等数字同样是设计稿上的 px，颜色用同一套变量名（`text-primary`、`bg-bg-chung`）。
 - **与 h5 对照**：迁移来的代码在注释里写了对应的 h5 文件（“对应 h5 xxx”）。行为以 h5 为准，有意不一致的地方在注释里说明。
 - **本地存储键名**：不要手写字符串，用 `lib/storage.ts` 里的常量；键名的值要和 h5 一致，不能改。

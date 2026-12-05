@@ -21,7 +21,7 @@
 
     .current {
         border-radius: calc(58 * var(--h5-px));
-        background: linear-gradient(0deg, #02B7F0 -14.06%, #8CC4F8 148.44%);
+        background: var(--gradient-primary);
         box-shadow: calc(-7 * var(--h5-px)) calc(4 * var(--h5-px)) calc(8 * var(--h5-px)) 0 rgba(215, 250, 255, 0.55) inset;
         color: #fff;
     }

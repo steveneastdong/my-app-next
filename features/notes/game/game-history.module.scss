@@ -70,7 +70,7 @@
             padding: calc(10 * var(--h5-px));
             border-radius: calc(15 * var(--h5-px));
             margin-bottom: calc(12 * var(--h5-px));
-            background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+            background: var(--gradient-card);
             box-shadow: 0 calc(3 * var(--h5-px)) calc(8 * var(--h5-px)) 0 var(--color-glow);
 
             .itemImage {
@@ -155,7 +155,7 @@
             min-height: calc(479 * var(--h5-px));
             display: flex;
             flex-direction: column;
-            background: $background-linear;
+            background: var(--gradient-card);
             box-shadow: var(--shadow-card);
             border-radius: calc(15 * var(--h5-px));
             padding: calc(25 * var(--h5-px)) calc(16 * var(--h5-px)) calc(34 * var(--h5-px)) calc(16 * var(--h5-px));
@@ -192,7 +192,7 @@
                         padding: 0 calc(21 * var(--h5-px));
                         height: calc(77 * var(--h5-px));
                         border-radius: calc(36 * var(--h5-px));
-                        background: $background-linear;
+                        background: var(--gradient-card);
                         box-shadow: var(--shadow-card);
 
                         p {
@@ -218,7 +218,7 @@
                         min-height: calc(254 * var(--h5-px));
                         width: 100%;
                         padding: calc(77 * var(--h5-px)) calc(18 * var(--h5-px)) 0;
-                        background: $background-linear;
+                        background: var(--gradient-card);
                         box-shadow: var(--shadow-card);
 
                         .dateList {
@@ -237,8 +237,8 @@
                                 border-radius: calc(36 * var(--h5-px));
                                 padding: 0 calc(16 * var(--h5-px));
                                 white-space: nowrap;
-                                background: $background-linear;
-                                box-shadow: 0 0 calc(5 * var(--h5-px)) 0 var(--color-glow) inset;
+                                background: var(--gradient-card);
+                                box-shadow: var(--shadow-inner-glow);
                                 color: var(--color-text-thuong);
                             }
 
@@ -256,8 +256,8 @@
                                 flex-shrink: 0;
 
                                 border-radius: calc(36 * var(--h5-px));
-                                background: linear-gradient(180deg, #FFF 0%, rgba(255, 255, 255, 0.00) 100%);
-                                box-shadow: 0 0 calc(5 * var(--h5-px)) 0 var(--color-glow) inset;
+                                background: var(--gradient-card);
+                                box-shadow: var(--shadow-inner-glow);
 
                                 .selecTimeItem {
                                     flex: 2;

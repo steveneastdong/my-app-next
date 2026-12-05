@@ -1,4 +1,4 @@
-// 颜色、阴影等设计变量在 app/globals.css 的 @theme 里，SCSS 里写 var(--color-primary)。这里只放 mixin、函数和一个渐变
+// 颜色、阴影等设计变量在 app/globals.css 的 @theme 里，SCSS 里写 var(--color-primary)。这里只放 mixin 和函数
 
 @mixin flex-row-center {
     display: flex;
@@ -44,6 +44,3 @@
 @function remoteImgPage($url) {
     @return url('https://thang.2qwin.top/file' + $url);
 }
-
-//渐变色
-$background-linear: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
